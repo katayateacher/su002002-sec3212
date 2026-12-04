@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pair Speaking Quest: Unit 1.2 Movies &amp; Songs | SU002002 Section 3212 (7 ธ.ค. 2569)</title>
+  <meta name="description" content="ใบงานเกมจับคู่ฝึกพูดภาษาอังกฤษ การสอนชดเชย วันจันทร์ที่ 7 ธันวาคม 2569 รายวิชา SU002002 (SU202) English for International Communication Section 3212 มหาวิทยาลัยศิลปากร" />
+
+  <!-- Google Fonts: Prompt (Headings/Thai UI), Plus Jakarta Sans (English), Sarabun (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & Cinema Arcade Theme -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            arcade: {
+              midnight: '#0f172a',
+              indigo: '#1e1b4b',
+              canvas: '#f8fafc',
+              card: '#ffffff',
+              border: '#e2e8f0',
+              coral: '#f43f5e',
+              amber: '#f59e0b',
+              cyan: '#06b6d4',
+              emerald: '#10b981',
+              violet: '#7c3aed'
+            }
+          },
+          fontFamily: {
+            heading: ['Prompt', 'sans-serif'],
+            en: ['"Plus Jakarta Sans"', 'Prompt', 'sans-serif'],
+            sans: ['Sarabun', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float { animation: floatSlow 3s ease-in-out infinite; }
+
+    .speaking-pulse {
+      outline: 3px solid #f59e0b !important;
+      background-color: #fef3c7 !important;
+      transition: all 0.2s ease;
+    }
+
+    .word-token {
+      cursor: pointer;
+      padding: 1px 4px;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+      display: inline-block;
+    }
+    .word-token:hover {
+      background-color: #fef3c7;
+    }
+    .word-token.highlighted {
+      background-color: #fde047;
+      color: #0f172a;
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(245, 158, 11, 0.4);
+    }
+
+    /* Clean Print / PDF Backup Styles */
+    @page { size: A4 portrait; margin: 14mm; }
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .print-break-avoid { break-inside: avoid; page-break-inside: avoid; }
+      .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl { box-shadow: none !important; }
+      iframe { display: none !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-arcade-canvas text-slate-800 font-sans antialiased leading-relaxed selection:bg-arcade-amber selection:text-arcade-midnight pb-16">
+
+  <!-- ==================== CONFETTI CANVAS (VICTORY MODAL) ==================== -->
+  <canvas id="confetti-canvas" class="pointer-events-none fixed inset-0 z-[60] hidden"></canvas>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92vw] px-4 py-3 rounded-2xl bg-arcade-midnight text-white text-sm font-heading shadow-2xl border border-arcade-amber/60 flex items-center justify-between gap-3 no-print">
+    <span id="toast-text">Notification</span>
+    <button type="button" onclick="hideToast()" class="px-2 py-0.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs">ปิด</button>
+  </div>
+
+  <!-- ==================== STICKY GAMIFIED HUD TOP BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-arcade-midnight/95 backdrop-blur-md text-white border-b-2 border-arcade-amber/60 shadow-xl no-print">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 space-y-2">
+      <!-- Top Row: Back, Rank & XP, Sound & Auto-save -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs sm:text-sm font-heading font-semibold text-amber-200 transition-colors shrink-0">
+            <span>←</span>
+            <span>กลับหน้าบทเรียน</span>
+          </a>
+          <div class="hidden sm:block h-5 w-px bg-white/20"></div>
+          <div id="hud-rank-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500/25 to-rose-500/25 border border-amber-400/50 text-xs sm:text-sm font-heading font-bold text-amber-300 truncate">
+            🎬 Studio Rookie
+          </div>
+        </div>
+
+        <!-- Mission Tracker Badges (M1-M5) -->
+        <div class="hidden md:flex items-center gap-1.5 font-heading text-xs font-bold" aria-label="สถานะภารกิจ">
+          <a href="#mission-1" id="badge-m1" class="px-2.5 py-1 rounded-lg bg-white/10 text-slate-300 border border-white/15 hover:bg-white/20 transition-all">M1</a>
+          <a href="#mission-2" id="badge-m2" class="px-2.5 py-1 rounded-lg bg-white/10 text-slate-300 border border-white/15 hover:bg-white/20 transition-all">M2</a>
+          <a href="#mission-3" id="badge-m3" class="px-2.5 py-1 rounded-lg bg-white/10 text-slate-300 border border-white/15 hover:bg-white/20 transition-all">M3</a>
+          <a href="#mission-4" id="badge-m4" class="px-2.5 py-1 rounded-lg bg-white/10 text-slate-300 border border-white/15 hover:bg-white/20 transition-all">M4</a>
+          <a href="#mission-5" id="badge-m5" class="px-2.5 py-1 rounded-lg bg-white/10 text-slate-300 border border-white/15 hover:bg-white/20 transition-all">M5</a>
+        </div>
+
+        <!-- Sound Toggle & Auto-save Pill -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button type="button" id="btn-sfx-toggle" onclick="toggleSfx()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-heading font-semibold text-cyan-200 transition-colors" title="เปิด/ปิดเสียงเอฟเฟกต์เกม">
+            <span id="sfx-icon">🔊</span>
+            <span class="hidden sm:inline" id="sfx-label">SFX เปิด</span>
+          </button>
+          <span id="autosave-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-[11px] sm:text-xs font-heading font-medium text-emerald-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="autosave-text">บันทึกร่างอัตโนมัติ</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Animated XP Bar + Mobile Mission Badges -->
+      <div class="flex items-center gap-3">
+        <div class="flex-1 flex items-center gap-2.5">
+          <span class="font-heading font-extrabold text-xs sm:text-sm text-amber-300 whitespace-nowrap" id="hud-xp-text">0 / 600 XP</span>
+          <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-white/10">
+            <div id="hud-xp-bar" class="h-full bg-gradient-to-r from-cyan-400 via-amber-400 to-rose-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+        <div class="flex md:hidden items-center gap-1 font-heading text-[11px] font-bold">
+          <a href="#mission-1" id="mbadge-m1" class="px-1.5 py-0.5 rounded bg-white/10 text-slate-300">M1</a>
+          <a href="#mission-2" id="mbadge-m2" class="px-1.5 py-0.5 rounded bg-white/10 text-slate-300">M2</a>
+          <a href="#mission-3" id="mbadge-m3" class="px-1.5 py-0.5 rounded bg-white/10 text-slate-300">M3</a>
+          <a href="#mission-4" id="mbadge-m4" class="px-1.5 py-0.5 rounded bg-white/10 text-slate-300">M4</a>
+          <a href="#mission-5" id="mbadge-m5" class="px-1.5 py-0.5 rounded bg-white/10 text-slate-300">M5</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO BANNER ==================== -->
+  <section class="bg-gradient-to-br from-arcade-midnight via-arcade-indigo to-[#2e1065] text-white border-b-4 border-arcade-amber">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-4">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-heading">
+        <span class="px-3 py-1 rounded-full bg-arcade-amber/20 text-amber-300 border border-amber-400/40 font-semibold">
+          📅 การสอนชดเชย วันจันทร์ที่ 7 ธันวาคม 2569 (Makeup Class)
+        </span>
+        <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 font-semibold">
+          SU002002 (SU202) Section 3212
+        </span>
+        <span class="px-3 py-1 rounded-full bg-white/10 text-indigo-100 border border-white/20">
+          Silpakorn University
+        </span>
+      </div>
+
+      <div class="space-y-2">
+        <h1 class="font-heading text-2xl sm:text-4xl font-extrabold leading-tight">
+          🎮 Entertainment Quest: <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-rose-300 to-cyan-300">Movies &amp; Songs</span>
+        </h1>
+        <p class="font-heading text-sm sm:text-base text-indigo-100">
+          ใบงานเกมจับคู่ฝึกพูดภาษาอังกฤษ (Pair Mission) • Unit 1.2 SPEAKING — English for International Communication
+        </p>
+        <p class="text-xs sm:text-sm text-amber-200/90 font-heading">
+          อาจารย์ผู้สอน: อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN WORKSHEET FORM ==================== -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-7 space-y-8">
+    <form id="quest-form" novalidate class="space-y-8">
+
+      <!-- ==================== SECTION 0: TEAM REGISTRATION CARD ==================== -->
+      <section id="sec-team" class="bg-white rounded-3xl border-2 border-arcade-indigo/15 shadow-md overflow-hidden print-break-avoid">
+        <!-- Custom SVG Cinema Ticket / Player Pass Header -->
+        <div class="bg-gradient-to-r from-arcade-midnight via-arcade-indigo to-slate-900 p-4 sm:p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <svg viewBox="0 0 92 56" class="w-16 h-10 shrink-0" role="img" aria-label="Cinema Player Pass Ticket">
+              <path d="M4,6 A6,6 0 0,1 10,0 L82,0 A6,6 0 0,1 88,6 L88,20 A8,8 0 0,0 88,36 L88,50 A6,6 0 0,1 82,56 L10,56 A6,6 0 0,1 4,50 L4,36 A8,8 0 0,0 4,20 Z" fill="#f59e0b" />
+              <line x1="62" y1="6" x2="62" y2="50" stroke="#0f172a" stroke-width="2" stroke-dasharray="4 3" />
+              <text x="33" y="23" text-anchor="middle" font-family="Prompt, sans-serif" font-size="9" font-weight="800" fill="#0f172a">PAIR PASS</text>
+              <text x="33" y="39" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11" font-weight="800" fill="#7c2d12">SU202</text>
+              <text x="75" y="32" text-anchor="middle" font-size="16">🎟️</text>
+            </svg>
+            <div>
+              <div class="text-xs font-heading text-amber-300 uppercase tracking-wider font-bold">Section 0 • Player Pass Registration</div>
+              <h2 class="font-heading text-lg sm:text-xl font-bold">ลงทะเบียนทีมคู่หู (Pair Players)</h2>
+            </div>
+          </div>
+          <button type="button" onclick="openResetModal()" class="self-start sm:self-center px-3.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-rose-200 font-heading text-xs font-semibold transition-colors no-print">
+            🗑️ ล้างร่าง (Reset Draft)
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-6">
+          <!-- Team Name, Section, Date -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="teamName" class="block font-heading text-xs sm:text-sm font-bold text-arcade-midnight mb-1.5">
+                ชื่อทีมคู่หู (Team Name) <span class="text-rose-500">*</span>
+              </label>
+              <input id="teamName" name="teamName" type="text" required placeholder="เช่น Popcorn Duo / Cinema Stars" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-arcade-violet text-sm" />
+            </div>
+            <div>
+              <label for="section" class="block font-heading text-xs sm:text-sm font-bold text-arcade-midnight mb-1.5">
+                กลุ่มเรียน (Section)
+              </label>
+              <input id="section" name="section" type="text" value="3212" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-arcade-violet text-sm font-heading font-semibold" />
+            </div>
+            <div>
+              <label for="workDate" class="block font-heading text-xs sm:text-sm font-bold text-arcade-midnight mb-1.5">
+                วันที่สอนชดเชย (Makeup Date)
+              </label>
+              <input id="workDate" name="workDate" type="date" value="2026-12-07" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-arcade-violet text-sm font-heading" />
+            </div>
+          </div>
+
+          <!-- Two Side-by-Side Player Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Player 1 -->
+            <div class="rounded-2xl border-2 border-rose-200 bg-rose-50/40 p-4 sm:p-5 space-y-3.5">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-arcade-coral text-white font-heading font-bold text-xs">Player 1 • สมาชิกคนที่ 1</span>
+                <span id="p1-avatar-display" class="text-2xl">🎬</span>
+              </div>
+              <div>
+                <div class="text-xs font-heading font-semibold text-slate-600 mb-1.5">เลือกอวตาร (Avatar):</div>
+                <div class="flex flex-wrap gap-1.5" id="p1-avatar-picker"></div>
+              </div>
+              <div>
+                <label for="player1Name" class="block font-heading text-xs font-bold text-slate-700 mb-1">ชื่อ-นามสกุล (Full Name) <span class="text-rose-500">*</span></label>
+                <input id="player1Name" name="player1Name" type="text" required placeholder="เช่น นางสาวสมใจ ใจดี" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-arcade-coral" />
+              </div>
+              <div>
+                <label for="player1Id" class="block font-heading text-xs font-bold text-slate-700 mb-1">รหัสนักศึกษา (Student ID) <span class="text-rose-500">*</span></label>
+                <input id="player1Id" name="player1Id" type="text" required placeholder="เช่น 670710XXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-arcade-coral" />
+              </div>
+            </div>
+
+            <!-- Player 2 -->
+            <div class="rounded-2xl border-2 border-cyan-200 bg-cyan-50/40 p-4 sm:p-5 space-y-3.5">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-arcade-cyan text-white font-heading font-bold text-xs">Player 2 • สมาชิกคนที่ 2</span>
+                <span id="p2-avatar-display" class="text-2xl">🎧</span>
+              </div>
+              <div>
+                <div class="text-xs font-heading font-semibold text-slate-600 mb-1.5">เลือกอวตาร (Avatar):</div>
+                <div class="flex flex-wrap gap-1.5" id="p2-avatar-picker"></div>
+              </div>
+              <div>
+                <label for="player2Name" class="block font-heading text-xs font-bold text-slate-700 mb-1">ชื่อ-นามสกุล (Full Name) <span class="text-rose-500">*</span></label>
+                <input id="player2Name" name="player2Name" type="text" required placeholder="เช่น นายสมชาย รักเรียน" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-arcade-cyan" />
+              </div>
+              <div>
+                <label for="player2Id" class="block font-heading text-xs font-bold text-slate-700 mb-1">รหัสนักศึกษา (Student ID) <span class="text-rose-500">*</span></label>
+                <input id="player2Id" name="player2Id" type="text" required placeholder="เช่น 670710YYY" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-arcade-cyan" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Check Submission Status Bar -->
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-200 no-print">
+            <p class="text-xs text-slate-500">กรอกรหัสนักศึกษาของ Player 1 หรือ 2 แล้วกดปุ่มเพื่อตรวจสอบประวัติการส่งงานในระบบ</p>
+            <button type="button" id="btn-check-status" onclick="checkSubmissionStatus()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border-2 border-arcade-indigo text-arcade-indigo hover:bg-arcade-indigo hover:text-white font-heading font-bold text-xs sm:text-sm transition-colors shrink-0">
+              🔍 ตรวจสอบสถานะการส่งงาน (Check Status)
+            </button>
+          </div>
+          <div id="status-box" class="hidden rounded-xl p-3.5 text-sm border no-print" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ==================== MISSION 1 (PART A: WARM-UP TALK SHOW — +100 XP) ==================== -->
+      <section id="mission-1" class="scroll-mt-28 bg-white rounded-3xl border-2 border-amber-300/70 shadow-md overflow-hidden">
+        <div class="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-white text-orange-600 font-heading font-extrabold text-base flex items-center justify-center shadow">M1</span>
+            <div>
+              <div class="text-xs font-heading text-amber-100 uppercase font-semibold">Part A • Warm-up Talk Show</div>
+              <h2 class="font-heading text-lg sm:text-xl font-bold">ภารกิจที่ 1: อุ่นเครื่องทอล์กโชว์เรื่องหนังและเพลง</h2>
+            </div>
+          </div>
+          <span id="xp-m1-pill" class="px-3 py-1 rounded-full bg-black/25 text-amber-100 font-heading font-bold text-xs border border-white/25">
+            ⚡ 0 / 100 XP
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-6">
+          <!-- Custom SVG Illustration + Instructions -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <figure class="md:col-span-4 rounded-2xl bg-amber-50 border border-amber-200 p-3">
+              <svg viewBox="0 0 320 190" class="w-full h-auto" role="img" aria-label="สองนักศึกษาคุยเรื่องหนังและดนตรี">
+                <rect x="6" y="6" width="308" height="178" rx="16" fill="#fef3c7" />
+                <!-- Clapperboard -->
+                <g transform="translate(124, 18)">
+                  <rect x="0" y="14" width="50" height="38" rx="4" fill="#0f172a" />
+                  <g transform="rotate(-12, 0, 14)">
+                    <rect x="0" y="4" width="50" height="10" rx="2" fill="#0f172a" />
+                    <polygon points="8,4 16,4 12,14 4,14" fill="#fff" />
+                    <polygon points="24,4 32,4 28,14 20,14" fill="#fff" />
+                    <polygon points="40,4 48,4 44,14 36,14" fill="#fff" />
+                  </g>
+                  <text x="25" y="38" text-anchor="middle" font-family="Prompt, sans-serif" font-size="9" font-weight="700" fill="#fbbf24">ACTION!</text>
+                </g>
+                <!-- Music Notes -->
+                <text x="224" y="46" font-size="22" fill="#7c3aed">♫</text>
+                <text x="74" y="44" font-size="20" fill="#f43f5e">♪</text>
+                <!-- Student Left -->
+                <circle cx="76" cy="110" r="34" fill="#fecdd3" />
+                <path d="M52 140 C54 118 64 114 76 114 C88 114 98 118 100 140 Z" fill="#f43f5e" />
+                <circle cx="76" cy="96" r="16" fill="#ffd8be" />
+                <path d="M60 94 C60 78 72 74 86 78 C92 80 94 90 90 95 C84 86 70 85 60 94 Z" fill="#1e293b" />
+                <!-- Student Right -->
+                <circle cx="244" cy="110" r="34" fill="#cffafe" />
+                <path d="M220 140 C222 118 232 114 244 114 C256 114 266 118 268 140 Z" fill="#06b6d4" />
+                <circle cx="244" cy="96" r="16" fill="#ffd8be" />
+                <path d="M228 95 C228 78 242 74 256 78 C262 82 262 92 258 96 C250 86 236 86 228 95 Z" fill="#1e293b" />
+                <!-- Speech Bubbles -->
+                <rect x="116" y="88" width="88" height="32" rx="16" fill="#ffffff" stroke="#f59e0b" stroke-width="2" />
+                <text x="160" y="108" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Talk Show!</text>
+                <text x="160" y="168" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11" font-weight="600" fill="#92400e">Discuss all 3 questions together</text>
+              </svg>
+            </figure>
+            <div class="md:col-span-8 space-y-2">
+              <h3 class="font-heading font-bold text-arcade-midnight text-base sm:text-lg">
+                พูดคุยแลกเปลี่ยนกับคู่หูทั้ง 3 คำถาม แล้วบันทึกคำตอบเป็นภาษาอังกฤษ
+              </h3>
+              <p class="text-sm text-slate-600">
+                สามารถคลิกปุ่ม <strong>“Sentence Starter Chips”</strong> สีเหลืองใต้แต่ละข้อเพื่อช่วยเติมโครงสร้างประโยคเริ่มต้นลงในช่องคำตอบได้ทันทีครับ ตอบครบทั้ง 3 ข้อรับไปเลย <strong>+100 XP!</strong>
+              </p>
+            </div>
+          </div>
+
+          <!-- 3 Warm-up Questions -->
+          <div class="space-y-4" id="m1-questions"></div>
+        </div>
+      </section>
+
+      <!-- ==================== MISSION 2 (PART B: VOCABULARY POWER-UP ARENA — +120 XP) ==================== -->
+      <section id="mission-2" class="scroll-mt-28 bg-white rounded-3xl border-2 border-cyan-300/70 shadow-md overflow-hidden">
+        <div class="bg-gradient-to-r from-cyan-600 to-teal-600 text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-white text-cyan-700 font-heading font-extrabold text-base flex items-center justify-center shadow">M2</span>
+            <div>
+              <div class="text-xs font-heading text-cyan-100 uppercase font-semibold">Part B • Vocabulary Power-Up Arena</div>
+              <h2 class="font-heading text-lg sm:text-xl font-bold">ภารกิจที่ 2: สนามฝึกคลังคำคุณศัพท์ 25 คำ (Movies &amp; Songs)</h2>
+            </div>
+          </div>
+          <span id="xp-m2-pill" class="px-3 py-1 rounded-full bg-black/25 text-cyan-100 font-heading font-bold text-xs border border-white/25">
+            ⚡ 0 / 120 XP
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-7">
+          <!-- Interactive 25 Adjectives Bank with Speaker Buttons -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-heading font-bold text-arcade-midnight text-sm sm:text-base">
+                🔊 คลังคำศัพท์ 25 คำจาก Unit 1.2 (คลิกที่คำเพื่อฟังการออกเสียง)
+              </h3>
+              <span class="text-xs font-heading text-slate-500">กดฟังเสียงเจ้าของภาษาได้ทุกคำ</span>
+            </div>
+            <div class="space-y-3" id="m2-vocab-bank"></div>
+          </div>
+
+          <!-- Sub-Quest 2.1: Vibe & Meaning Speed Match Mini-Game (8 Cards) -->
+          <div class="rounded-2xl border-2 border-cyan-200 bg-cyan-50/40 p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-600 text-white font-heading font-bold text-xs">Sub-Quest 2.1 (+60 XP)</span>
+                <h3 class="font-heading font-bold text-arcade-midnight text-base sm:text-lg mt-1">
+                  ⚡ Vibe &amp; Meaning Speed Match (จับคู่ความหมายและโทนอารมณ์ 8 ข้อ)
+                </h3>
+              </div>
+              <div class="flex items-center gap-2 font-heading text-xs sm:text-sm">
+                <span id="vm-score-badge" class="px-3 py-1.5 rounded-xl bg-white border border-cyan-300 font-bold text-cyan-800">คะแนน: 0 / 8</span>
+                <span id="vm-combo-badge" class="px-3 py-1.5 rounded-xl bg-amber-100 border border-amber-300 font-bold text-amber-800">🔥 Combo: 0</span>
+                <button type="button" onclick="resetSpeedMatch()" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white hover:bg-slate-700 font-semibold text-xs transition-colors no-print">
+                  ↻ เล่นใหม่
+                </button>
+              </div>
+            </div>
+
+            <div id="speed-match-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+          </div>
+
+          <!-- Sub-Quest 2.2: Pair Word Vault (4 Favorite Words) -->
+          <div class="rounded-2xl border-2 border-teal-200 bg-teal-50/40 p-4 sm:p-6 space-y-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-teal-600 text-white font-heading font-bold text-xs">Sub-Quest 2.2 (+60 XP)</span>
+              <h3 class="font-heading font-bold text-arcade-midnight text-base sm:text-lg mt-1">
+                💎 Pair Word Vault (เลือกคำศัพท์ที่ชอบ 4 คำ พร้อมความหมายไทยและตัวอย่างหนัง/เพลงจริง)
+              </h3>
+            </div>
+            <div id="word-vault-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MISSION 3 (PART C: SPEAKING MODEL 1 — +120 XP) ==================== -->
+      <section id="mission-3" class="scroll-mt-28 bg-white rounded-3xl border-2 border-violet-300/70 shadow-md overflow-hidden">
+        <div class="bg-gradient-to-r from-violet-600 to-purple-600 text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-white text-violet-700 font-heading font-extrabold text-base flex items-center justify-center shadow">M3</span>
+            <div>
+              <div class="text-xs font-heading text-purple-100 uppercase font-semibold">Part C • Speaking Model 1 — Script Scramble &amp; Remix</div>
+              <h2 class="font-heading text-lg sm:text-xl font-bold">ภารกิจที่ 3: เรียงบทสนทนา ไฮไลต์คำศัพท์ และรีมิกซ์สคริปต์คู่</h2>
+            </div>
+          </div>
+          <span id="xp-m3-pill" class="px-3 py-1 rounded-full bg-black/25 text-purple-100 font-heading font-bold text-xs border border-white/25">
+            ⚡ 0 / 120 XP
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-7">
+          <!-- Model 1 Comic SVG + Dialogue Reference -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-purple-50/50 rounded-2xl border border-purple-200 p-4 sm:p-5">
+            <figure class="lg:col-span-4">
+              <svg viewBox="0 0 300 200" class="w-full h-auto" role="img" aria-label="Barbie and Ken discussing a rom-com">
+                <rect x="6" y="6" width="288" height="188" rx="16" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" />
+                <rect x="14" y="14" width="272" height="120" rx="10" fill="#f3e8ff" />
+                <text x="150" y="42" text-anchor="middle" font-size="20">💕 🎬</text>
+                <!-- Ken -->
+                <circle cx="76" cy="82" r="34" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" />
+                <circle cx="76" cy="74" r="14" fill="#ffd8be" />
+                <path d="M62 72 C62 58 72 54 84 58 C90 60 90 70 86 74 Z" fill="#f59e0b" />
+                <rect x="52" y="108" width="48" height="18" rx="9" fill="#3b82f6" />
+                <text x="76" y="121" text-anchor="middle" font-family="Prompt, sans-serif" font-size="10" font-weight="700" fill="#fff">Ken</text>
+                <!-- Barbie -->
+                <circle cx="224" cy="82" r="34" fill="#fce7f3" stroke="#ec4899" stroke-width="2" />
+                <circle cx="224" cy="74" r="14" fill="#ffd8be" />
+                <path d="M210 72 C210 58 220 54 234 58 C240 62 240 72 236 76 Z" fill="#f59e0b" />
+                <rect x="196" y="108" width="56" height="18" rx="9" fill="#ec4899" />
+                <text x="224" y="121" text-anchor="middle" font-family="Prompt, sans-serif" font-size="10" font-weight="700" fill="#fff">Barbie</text>
+                <text x="150" y="160" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11.5" font-weight="700" fill="#4c1d95">Speaking Model 1: Rom-Com</text>
+                <text x="150" y="178" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="11" fill="#64748b">"I just can't get enough of it!"</text>
+              </svg>
+            </figure>
+
+            <div class="lg:col-span-8 space-y-2.5 text-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-purple-200">
+                <span class="font-heading font-bold text-arcade-midnight">บทสนทนาต้นแบบ (Speaking Model 1)</span>
+                <button type="button" onclick="playModel1()" class="px-3.5 py-1.5 rounded-xl bg-arcade-violet text-white hover:bg-purple-700 font-heading font-semibold text-xs transition-colors no-print">
+                  ▶ Listen to Model 1
+                </button>
+              </div>
+              <p class="font-en"><strong class="text-blue-700">Ken:</strong> Are you <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 font-bold">[1] watching that rom-com again</span>?</p>
+              <p class="font-en"><strong class="text-pink-600">Barbie:</strong> Yeah. It's really good.</p>
+              <p class="font-en"><strong class="text-blue-700">Ken:</strong> What's so good about it?</p>
+              <p class="font-en"><strong class="text-pink-600">Barbie:</strong> Everything! It <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">[2] stars my favorite actor and actress. The plot is quite silly but kind of entertaining.</span></p>
+              <p class="font-en"><strong class="text-blue-700">Ken:</strong> You know, there are plenty of other <span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 font-bold">[3] fascinating feel-good romances</span>.</p>
+              <p class="font-en"><strong class="text-pink-600">Barbie:</strong> Yeah. Maybe, but I just can't get enough of it!</p>
+            </div>
+          </div>
+
+          <!-- Exercise C2: Interactive Ordering & Highlighting Game -->
+          <div class="rounded-2xl border-2 border-violet-200 bg-violet-50/35 p-4 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-violet-600 text-white font-heading font-bold text-xs">Exercise C2 (+60 XP)</span>
+                <h3 class="font-heading font-bold text-arcade-midnight text-base sm:text-lg mt-1">
+                  🧩 เรียงลำดับ [1] [2] [3] และคลิกไฮไลต์คำคุณศัพท์ (Adjectives) ในประโยค
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                  กดเลือกเลข <strong>[1]</strong>, <strong>[2]</strong> หรือ <strong>[3]</strong> หน้าแต่ละวลี แล้ว<strong>คลิกที่คำศัพท์</strong>เพื่อไฮไลต์สีเหลืองคำคุณศัพท์ที่อธิบายสื่อบันเทิง จากนั้นกดปุ่มตรวจคำตอบครับ
+                </p>
+              </div>
+              <button type="button" onclick="checkC2Game()" class="px-4 py-2.5 rounded-xl bg-arcade-violet text-white hover:bg-purple-700 font-heading font-bold text-xs sm:text-sm shadow-sm transition-colors no-print">
+                ✅ Check My Sequence
+              </button>
+            </div>
+
+            <div id="c2-topics-container" class="space-y-4"></div>
+            <div id="c2-result-banner" class="hidden rounded-xl p-3.5 text-sm font-heading font-semibold border"></div>
+          </div>
+
+          <!-- Exercise C4: Pair Remix Builder + Live Preview Script -->
+          <div class="rounded-2xl border-2 border-fuchsia-200 bg-fuchsia-50/30 p-4 sm:p-6 space-y-5">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-600 text-white font-heading font-bold text-xs">Exercise C4 (+60 XP)</span>
+              <h3 class="font-heading font-bold text-arcade-midnight text-base sm:text-lg mt-1">
+                🎛️ Pair Remix Builder (สร้างบทสนทนาเวอร์ชันคู่หูของคุณเอง)
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600">พิมพ์หัวข้อและวลีแทนที่ช่อง [1], [2], [3] แล้วดูสคริปต์จริงที่อัปเดตอัตโนมัติด้านล่างเพื่อฝึกอ่านออกเสียงครับ</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="c4Topic" class="block font-heading text-xs font-bold text-slate-700 mb-1">Topic (หัวข้อหนัง/เพลง/ซีรีส์ที่เลือก) *</label>
+                <input id="c4Topic" name="c4Topic" type="text" placeholder="เช่น K-pop song / Anime / Korean drama" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500" />
+              </div>
+              <div>
+                <label for="c4Slot1" class="block font-heading text-xs font-bold text-sky-800 mb-1">[1] Activity Phrase (ขึ้นต้นด้วย V-ing) *</label>
+                <input id="c4Slot1" name="c4Slot1" type="text" placeholder="เช่น listening to that K-pop song" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              </div>
+              <div>
+                <label for="c4Slot2" class="block font-heading text-xs font-bold text-amber-800 mb-1">[2] Reason / Description (ใช้ Adjectives จาก Part B) *</label>
+                <input id="c4Slot2" name="c4Slot2" type="text" placeholder="เช่น has an upbeat melody and catchy chorus." class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="c4Slot3" class="block font-heading text-xs font-bold text-purple-800 mb-1">[3] Alternative Entertainment (คำนามพหูพจน์) *</label>
+                <input id="c4Slot3" name="c4Slot3" type="text" placeholder="เช่น incredible girl groups" class="w-full px-3.5 py-2.5 rounded-xl border border-purple-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500" />
+              </div>
+            </div>
+
+            <!-- Live Preview Script Box -->
+            <div class="rounded-2xl bg-arcade-midnight text-white p-4 sm:p-5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/15">
+                <span class="font-heading font-bold text-amber-300 text-xs sm:text-sm">🎙️ Live Preview Script (พร้อมซ้อมพูด!)</span>
+                <button type="button" onclick="playC4Remix()" class="px-3 py-1 rounded-lg bg-amber-400 text-arcade-midnight hover:bg-amber-300 font-heading font-bold text-xs no-print">
+                  🔊 ฟังสคริปต์รีมิกซ์
+                </button>
+              </div>
+              <div id="c4-live-preview" class="font-en text-sm space-y-1.5 leading-relaxed text-indigo-100"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MISSION 4 (PART D: SHORT FILM CINEMA & USEFUL PHRASES — +120 XP) ==================== -->
+      <section id="mission-4" class="scroll-mt-28 bg-white rounded-3xl border-2 border-emerald-300/70 shadow-md overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-white text-emerald-700 font-heading font-extrabold text-base flex items-center justify-center shadow">M4</span>
+            <div>
+              <div class="text-xs font-heading text-emerald-100 uppercase font-semibold">Part D • Short Film Cinema &amp; Useful Phrases Lab</div>
+              <h2 class="font-heading text-lg sm:text-xl font-bold">ภารกิจที่ 4: ชมหนังสั้น "The Present" และฝึกแต่งประโยครีวิว</h2>
+            </div>
+          </div>
+          <span id="xp-m4-pill" class="px-3 py-1 rounded-full bg-black/25 text-emerald-100 font-heading font-bold text-xs border border-white/25">
+            ⚡ 0 / 120 XP
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-7">
+          <!-- Embedded YouTube Short Film: The Present (3XA0bB79oGc) -->
+          <div class="rounded-2xl bg-slate-900 p-4 sm:p-5 text-white space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white font-heading font-bold text-[11px]">🎬 Official Short Film (4:19 min)</span>
+                <h3 class="font-heading font-bold text-base sm:text-lg text-amber-300 mt-1">
+                  "The Present" — CGI Awarded Short Film (2014)
+                </h3>
+              </div>
+              <a href="https://www.youtube.com/watch?v=3XA0bB79oGc" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-heading font-semibold text-white transition-colors">
+                <span>📺 เปิดดูบน YouTube (หากวิดีโอไม่เล่น)</span>
+              </a>
+            </div>
+
+            <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black border border-white/15">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/3XA0bB79oGc"
+                title="The Present - CGI Awarded short film (2014)"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+
+          <!-- Collapsible Useful Phrases Toolbox (Page 15) -->
+          <div class="rounded-2xl border border-emerald-200 overflow-hidden">
+            <button type="button" id="btn-toolbox" onclick="toggleToolbox()" aria-expanded="false" class="w-full px-5 py-3.5 bg-emerald-50 hover:bg-emerald-100/80 flex items-center justify-between text-left transition-colors">
+              <span class="font-heading font-bold text-emerald-900 text-sm sm:text-base">
+                🧰 เปิด/ปิด Useful Phrases Toolbox (โครงสร้างประโยคและตัวอย่างจากหน้า 15)
+              </span>
+              <span id="toolbox-chev" class="font-heading font-bold text-emerald-700">▾</span>
+            </button>
+            <div id="toolbox-panel" class="hidden p-4 sm:p-5 bg-white border-t border-emerald-200 space-y-4 text-sm">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-2">
+                  <div class="font-heading font-bold text-amber-700">🎬 Movies Sentence Frames:</div>
+                  <ul class="list-disc pl-5 space-y-1.5 font-en text-slate-700">
+                    <li>"I find the storyline to be <strong>[adj]</strong> and <strong>[adj]</strong>."</li>
+                    <li>"The special effects were <strong>[adj]</strong> and added to the overall experience."</li>
+                    <li>"This film left me feeling <strong>[adj]</strong> long after the credits rolled."</li>
+                  </ul>
+                </div>
+                <div class="space-y-2">
+                  <div class="font-heading font-bold text-purple-700">🎵 Songs Sentence Frames:</div>
+                  <ul class="list-disc pl-5 space-y-1.5 font-en text-slate-700">
+                    <li>"The lyrics of the song are so <strong>[adj]</strong>."</li>
+                    <li>"The melody of this song is <strong>[adj]</strong> and <strong>[adj]</strong>."</li>
+                    <li>"The lead singer has a/an <strong>[adj]</strong> voice."</li>
+                    <li>"The live performance of this band was so <strong>[adj]</strong>."</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1 text-xs sm:text-sm font-en text-slate-700">
+                <div class="font-heading font-bold text-arcade-midnight mb-1">⭐ Textbook Examples:</div>
+                <p>• I really enjoy the series "Wednesday". Jenna Ortega is such a <strong>first-rate</strong> actress.</p>
+                <p>• The song "Super Shy" by New Jeans has a <strong>catchy</strong> chorus that is easy to sing along to.</p>
+                <p>• The <strong>award-winning</strong> movie, "The Shawshank Redemption" is a must-see for any fan of cinema.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercise D1: Create Your Sentences -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-heading font-bold text-xs">Exercise D1 (+60 XP)</span>
+              <h3 class="font-heading font-bold text-arcade-midnight text-base mt-1">
+                ✍️ สร้างประโยครีวิวหนัง เพลง ซีรีส์ หรือนักแสดง (คนละ 1 ประโยค)
+              </h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="d1Player1" class="block font-heading text-xs font-bold text-rose-700 mb-1">Player 1's Sentence (ประโยคของสมาชิกคนที่ 1) *</label>
+                <textarea id="d1Player1" name="d1Player1" rows="3" placeholder="เช่น I really enjoy the movie 'Interstellar'. The special effects were exceptional..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-en focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+              </div>
+              <div>
+                <label for="d1Player2" class="block font-heading text-xs font-bold text-cyan-700 mb-1">Player 2's Sentence (ประโยคของสมาชิกคนที่ 2) *</label>
+                <textarea id="d1Player2" name="d1Player2" rows="3" placeholder="เช่น The melody of 'Super Shy' is upbeat and catchy..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-en focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercise D2: Short Film Reaction — "The Present" -->
+          <div class="rounded-2xl border-2 border-emerald-200 bg-emerald-50/35 p-4 sm:p-5 space-y-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-teal-600 text-white font-heading font-bold text-xs">Exercise D2 (+60 XP)</span>
+              <h3 class="font-heading font-bold text-arcade-midnight text-base mt-1">
+                🐾 Short Film Reaction: ความรู้สึกหลังชม "The Present"
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">คลิกเลือกป้ายคำคุณศัพท์ที่ตรงกับความรู้สึกของทีมอย่างน้อย 2 คำ แล้วเขียนรีวิวสั้นๆ ร่วมกันครับ</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2" id="d2-reaction-chips"></div>
+
+            <div>
+              <label for="d2FilmReview" class="block font-heading text-xs font-bold text-slate-700 mb-1.5">
+                Pair Review of "The Present" (ใช้คำคุณศัพท์อย่างน้อย 2 คำ และโครงสร้างประโยคจาก Toolbox 1 ประโยค) *
+              </label>
+              <textarea id="d2FilmReview" name="d2FilmReview" rows="3" placeholder="เช่น We find the storyline of 'The Present' to be touching and emotional. This film left us feeling unforgettable long after the credits rolled..." class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white text-sm font-en focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== MISSION 5 (PART E: BOSS STAGE — ROLE-PLAY & MP4 SUBMISSION — +140 XP) ==================== -->
+      <section id="mission-5" class="scroll-mt-28 bg-white rounded-3xl border-2 border-rose-300/80 shadow-lg overflow-hidden">
+        <div class="bg-gradient-to-r from-rose-600 via-pink-600 to-arcade-indigo text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-2xl bg-amber-300 text-arcade-midnight font-heading font-extrabold text-base flex items-center justify-center shadow">BOSS</span>
+            <div>
+              <div class="text-xs font-heading text-rose-100 uppercase font-semibold">Part E • Boss Stage: Role-Play &amp; MP4 Pair Recording</div>
+              <h2 class="font-heading text-lg sm:text-xl font-bold">ภารกิจบอส (M5): ฝึกบทสนทนาคู่และส่งลิงก์ไฟล์เสียง/วิดีโอ MP4</h2>
+            </div>
+          </div>
+          <span id="xp-m5-pill" class="px-3 py-1 rounded-full bg-black/25 text-amber-200 font-heading font-bold text-xs border border-white/25">
+            ⚡ 0 / 140 XP
+          </span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-7">
+          <!-- Custom SVG Sofa Movie Night Illustration -->
+          <figure class="rounded-2xl bg-gradient-to-r from-teal-100 via-cyan-50 to-indigo-50 border border-slate-200 p-3">
+            <svg viewBox="0 0 600 170" class="w-full h-auto" role="img" aria-label="เพื่อนๆ ดูหนังบนโซฟาพร้อมป๊อปคอร์น น้ำอัดลม และแว่น 3 มิติ">
+              <rect x="6" y="6" width="588" height="158" rx="16" fill="#e0f2fe" />
+              <!-- Sofa -->
+              <rect x="80" y="88" width="440" height="62" rx="16" fill="#7c5338" />
+              <rect x="96" y="108" width="408" height="36" rx="10" fill="#9a6b4c" />
+              <!-- Friend 1 (Popcorn) -->
+              <g transform="translate(132, 34)">
+                <circle cx="30" cy="36" r="18" fill="#fde2cc" />
+                <path d="M12 34 C12 18 26 14 40 18 C46 22 48 32 44 36 Z" fill="#1e293b" />
+                <path d="M10 74 C12 56 20 52 30 52 C40 52 48 56 50 74 Z" fill="#f43f5e" />
+                <!-- Popcorn -->
+                <polygon points="44,48 68,48 64,76 48,76" fill="#fff" stroke="#dc2626" stroke-width="2" />
+                <circle cx="52" cy="44" r="6" fill="#fef08a" />
+                <circle cx="60" cy="43" r="6" fill="#fde047" />
+              </g>
+              <!-- Friend 2 (3D Glasses) -->
+              <g transform="translate(268, 30)">
+                <circle cx="32" cy="38" r="19" fill="#f7cfa8" />
+                <path d="M14 34 C14 16 28 12 44 18 C50 22 50 32 46 36 Z" fill="#4a3728" />
+                <!-- 3D Glasses -->
+                <rect x="14" y="30" width="36" height="12" rx="3" fill="#fff" stroke="#334155" stroke-width="1.5" />
+                <rect x="17" y="32" width="12" height="8" fill="#2563eb" />
+                <rect x="35" y="32" width="12" height="8" fill="#dc2626" />
+                <path d="M12 78 C14 58 22 54 32 54 C42 54 50 58 52 78 Z" fill="#06b6d4" />
+              </g>
+              <!-- Friend 3 (Soda) -->
+              <g transform="translate(404, 34)">
+                <circle cx="30" cy="36" r="18" fill="#c68652" />
+                <circle cx="22" cy="24" r="10" fill="#1f2937" />
+                <circle cx="38" cy="24" r="10" fill="#1f2937" />
+                <path d="M10 74 C12 56 20 52 30 52 C40 52 48 56 50 74 Z" fill="#7c3aed" />
+                <!-- Soda -->
+                <polygon points="-14,48 4,48 1,76 -11,76" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+                <line x1="-5" y1="48" x2="-2" y2="34" stroke="#f59e0b" stroke-width="3" />
+              </g>
+              <rect x="180" y="12" width="240" height="24" rx="12" fill="#0f172a" />
+              <text x="300" y="28" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11" font-weight="700" fill="#fbbf24">🍿 Movie Night Role-Play Studio</text>
+            </svg>
+          </figure>
+
+          <!-- Speaking Model 2: Smartphone Messenger Chat Bubbles -->
+          <div class="rounded-3xl border-2 border-slate-200 bg-slate-50 overflow-hidden">
+            <div class="bg-arcade-midnight text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2.5">
+              <div class="font-heading font-bold text-sm sm:text-base flex items-center gap-2">
+                <span>📱</span>
+                <span>Speaking Model 2: Barbie &amp; Ken (Wonka &amp; Meg2)</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 no-print">
+                <button type="button" onclick="setRoleFilter('both')" data-role="both" class="role-btn px-2.5 py-1 rounded-lg text-xs font-heading font-bold bg-amber-400 text-arcade-midnight">Both</button>
+                <button type="button" onclick="setRoleFilter('Barbie')" data-role="Barbie" class="role-btn px-2.5 py-1 rounded-lg text-xs font-heading font-semibold bg-white/10 text-pink-200 hover:bg-white/20">Barbie (P1)</button>
+                <button type="button" onclick="setRoleFilter('Ken')" data-role="Ken" class="role-btn px-2.5 py-1 rounded-lg text-xs font-heading font-semibold bg-white/10 text-sky-200 hover:bg-white/20">Ken (P2)</button>
+                <button type="button" onclick="playModel2()" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-heading font-bold text-xs">▶ ฟังทั้งหมด</button>
+                <button type="button" onclick="stopSpeech()" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-heading font-bold text-xs">⏹</button>
+              </div>
+            </div>
+            <div id="m5-chat-container" class="p-4 sm:p-5 space-y-2.5 max-h-[420px] overflow-y-auto"></div>
+          </div>
+
+          <!-- Pair Custom Role-Play Script Planner -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5 space-y-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-heading font-bold text-xs">Part E.1 (+60 XP)</span>
+              <h3 class="font-heading font-bold text-arcade-midnight text-base mt-1">
+                📝 วางแผนสคริปต์บทสนทนาคู่ที่จะใช้อัดเสียง (Pair Role-Play Script Planner)
+              </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-sm">
+              <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-300 bg-white cursor-pointer has-[:checked]:border-rose-500 has-[:checked]:bg-rose-50/60">
+                <input type="radio" name="roleplayMode" value="Model 1 Custom Remix" class="mt-1 accent-rose-600" checked />
+                <span><strong class="font-heading block text-arcade-midnight">(A) Model 1 Remix</strong>ปรับจากบทสนทนาที่ 1 (Exercise C4)</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-300 bg-white cursor-pointer has-[:checked]:border-rose-500 has-[:checked]:bg-rose-50/60">
+                <input type="radio" name="roleplayMode" value="Model 2 Adaptation" class="mt-1 accent-rose-600" />
+                <span><strong class="font-heading block text-arcade-midnight">(B) Model 2 Adaptation</strong>ชวนเพื่อนดูหนัง/ฟังเพลงและต่อรองความชอบ</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-300 bg-white cursor-pointer has-[:checked]:border-rose-500 has-[:checked]:bg-rose-50/60">
+                <input type="radio" name="roleplayMode" value="Original Pair Conversation" class="mt-1 accent-rose-600" />
+                <span><strong class="font-heading block text-arcade-midnight">(C) Original Dialogue</strong>แต่งบทสนทนาใหม่เอง (Plot, Genre, Lyrics, Melody)</span>
+              </label>
+            </div>
+
+            <div>
+              <label for="roleplayScript" class="block font-heading text-xs font-bold text-slate-700 mb-1.5">
+                บทสนทนาที่ทีมใช้อัดคลิป (Write or paste your pair conversation script) *
+              </label>
+              <textarea id="roleplayScript" name="roleplayScript" rows="5" placeholder="Player 1: Hi! How's everything going?&#10;Player 2: All good, thanks! Are you watching that series again?..." class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-sm font-en leading-relaxed focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+            </div>
+          </div>
+
+          <!-- Highlighted Boss Quest Card: MP4 Pair Recording Submission -->
+          <div class="rounded-3xl border-2 border-amber-400 bg-gradient-to-br from-amber-50 via-white to-rose-50 p-5 sm:p-6 space-y-5 shadow-md">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-gradient-to-r from-rose-600 to-amber-500 text-white font-heading font-bold text-xs">
+                  🎬 BOSS QUEST (+80 XP) • MP4 Pair Recording Submission
+                </span>
+                <h3 class="font-heading font-extrabold text-arcade-midnight text-lg sm:text-xl mt-2">
+                  แนบลิงก์ไฟล์เสียง / วิดีโอ MP4 การฝึกบทสนทนาคู่
+                </h3>
+              </div>
+            </div>
+
+            <!-- 3-Step Visual Guide in Thai -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+              <div class="rounded-2xl bg-white border border-amber-200 p-3.5 space-y-1">
+                <div class="font-heading font-bold text-rose-600">ขั้นที่ 1: อัดไฟล์ MP4</div>
+                <p class="text-slate-600">จับคู่อัดเสียง/วิดีโอบทสนทนาเป็นไฟล์ <strong>MP4</strong> (ความยาวประมาณ <strong>1.5–3 นาที</strong>) ให้ได้ยินเสียงสมาชิกทั้ง 2 คนชัดเจน</p>
+              </div>
+              <div class="rounded-2xl bg-white border border-amber-200 p-3.5 space-y-1">
+                <div class="font-heading font-bold text-amber-600">ขั้นที่ 2: อัปโหลดขึ้นคลาวด์</div>
+                <p class="text-slate-600">อัปโหลดไฟล์ MP4 ขึ้น <strong>Google Drive</strong>, <strong>YouTube (Unlisted/ไม่เป็นสาธารณะ)</strong> หรือ <strong>OneDrive</strong></p>
+              </div>
+              <div class="rounded-2xl bg-white border border-amber-200 p-3.5 space-y-1">
+                <div class="font-heading font-bold text-emerald-600">ขั้นที่ 3: เปิดสิทธิ์แล้ววางลิงก์</div>
+                <p class="text-slate-600">ตั้งค่าสิทธิ์แชร์เป็น <strong>“ทุกคนที่มีลิงก์สามารถดูได้ (Anyone with the link)”</strong> แล้วคัดลอกลิงก์มาวางด้านล่าง</p>
+              </div>
+            </div>
+
+            <!-- Platform & MP4 URL Inputs -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+              <div class="md:col-span-4">
+                <label for="mp4Platform" class="block font-heading text-xs font-bold text-slate-700 mb-1.5">
+                  แพลตฟอร์มที่ฝากไฟล์ (Platform)
+                </label>
+                <select id="mp4Platform" name="mp4Platform" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-heading focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <option value="Google Drive">Google Drive</option>
+                  <option value="YouTube (Unlisted)">YouTube (Unlisted / ไม่เป็นสาธารณะ)</option>
+                  <option value="OneDrive">OneDrive</option>
+                  <option value="Canva">Canva</option>
+                  <option value="อื่นๆ">อื่นๆ (Other)</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-8">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="mp4Link" class="font-heading text-xs font-bold text-slate-700">
+                    ลิงก์ไฟล์ MP4 ของทีม (MP4 Link URL) <span class="text-rose-500">*</span>
+                  </label>
+                  <span id="mp4-valid-badge" class="text-[11px] font-heading font-semibold text-slate-400">รอกรอกลิงก์ https://...</span>
+                </div>
+                <div class="flex gap-2">
+                  <input id="mp4Link" name="mp4Link" type="url" required placeholder="https://drive.google.com/file/d/..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  <button type="button" onclick="testMp4Link()" class="px-3.5 py-2.5 rounded-xl bg-arcade-midnight text-amber-300 hover:bg-slate-800 font-heading font-bold text-xs shrink-0 transition-colors no-print">
+                    🔗 ทดลองเปิดลิงก์
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mandatory Confirmation Checkbox -->
+            <div id="mp4-confirm-box" class="rounded-xl bg-white border border-amber-300 p-3.5">
+              <label for="permissionConfirmed" class="flex items-start gap-3 cursor-pointer">
+                <input id="permissionConfirmed" name="permissionConfirmed" type="checkbox" required class="mt-1 w-5 h-5 accent-emerald-600 rounded shrink-0" />
+                <span class="text-sm font-heading font-medium text-arcade-midnight">
+                  ยืนยันว่าไฟล์ MP4 มีเสียงพูดชัดเจนของสมาชิกทั้ง 2 คน และเปิดสิทธิ์แชร์ให้ผู้สอนเข้าถึงได้แล้ว <span class="text-rose-500">*</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FINAL SUBMIT BAR ==================== -->
+      <section class="bg-white rounded-3xl border-2 border-arcade-indigo/20 p-5 sm:p-7 shadow-md space-y-4 no-print">
+        <div id="form-error-box" class="hidden rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-800 font-heading" role="alert"></div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <button type="submit" id="btn-submit-quest" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-gradient-to-r from-arcade-violet via-rose-500 to-amber-500 text-white font-heading font-extrabold text-base sm:text-lg hover:brightness-110 shadow-lg transition-all disabled:opacity-60">
+            <span id="submit-label">🏆 ส่งภารกิจใบงานคู่และลิงก์ MP4 (Submit Pair Quest)</span>
+          </button>
+
+          <button type="button" onclick="window.print()" class="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl border-2 border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-heading font-bold text-sm transition-colors">
+            🖨️ พิมพ์ / บันทึกเป็น PDF สำรอง
+          </button>
+        </div>
+      </section>
+
+    </form>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-slate-200 text-center text-xs sm:text-sm text-slate-500 space-y-1">
+    <div class="font-heading font-bold text-arcade-midnight">
+      SU002002 (SU202) English for International Communication — Section 3212
+    </div>
+    <div>การสอนชดเชย วันจันทร์ที่ 7 ธันวาคม 2569 • อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์</div>
+    <div>มหาวิทยาลัยศิลปากร วิทยาเขตสารสนเทศเพชรบุรี</div>
+  </footer>
+
+  <!-- ==================== RESET DRAFT MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 space-y-4">
+      <h3 class="font-heading text-lg font-bold text-arcade-midnight">ยืนยันการล้างข้อมูลร่าง (Reset Draft)?</h3>
+      <p class="text-sm text-slate-600">คำตอบ คะแนนเกม และลิงก์ทั้งหมดที่พิมพ์ค้างไว้ในเครื่องนี้จะถูกลบออก ต้องการดำเนินการต่อหรือไม่ครับ?</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-heading font-semibold text-sm">ยกเลิก</button>
+        <button type="button" onclick="confirmResetDraft()" class="px-4 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 font-heading font-bold text-sm">ยืนยันล้างร่าง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VICTORY MODAL ==================== -->
+  <div id="victory-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 no-print" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl border-4 border-amber-400 shadow-2xl max-w-lg w-full p-6 sm:p-8 space-y-5 text-center">
+      <div class="text-5xl animate-float">🏆</div>
+      <div class="space-y-1">
+        <h3 class="font-heading text-2xl font-extrabold text-arcade-midnight">Mission Accomplished!</h3>
+        <p id="victory-subtitle" class="text-sm text-slate-600">บันทึกการส่งใบงานคู่เรียบร้อยแล้ว</p>
+      </div>
+
+      <div id="victory-demo-notice" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-3 text-xs sm:text-sm text-amber-900 text-left">
+        <strong>โหมดทดลอง / ฝึกปฏิบัติ (Preview Mode):</strong> ยังไม่ได้เชื่อมต่อลิงก์ Google Apps Script ของรายวิชา ระบบได้บันทึกคำตอบไว้ในเครื่องเรียบร้อยแล้ว แนะนำให้กดปุ่ม <strong>“พิมพ์ / บันทึกเป็น PDF สำรอง”</strong> เก็บไว้เป็นหลักฐานครับ
+      </div>
+
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-left text-sm space-y-1.5">
+        <div class="flex justify-between"><span class="text-slate-500">ทีมคู่หู:</span><strong id="v-team" class="font-heading text-arcade-midnight">-</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">สมาชิก:</span><strong id="v-players" class="font-heading text-arcade-midnight text-right">-</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">คะแนน XP รวม:</span><strong id="v-xp" class="font-heading text-emerald-600">-</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">แรงก์ที่ได้รับ:</span><strong id="v-rank" class="font-heading text-amber-600">-</strong></div>
+        <div class="flex justify-between"><span class="text-slate-500">เวลาที่บันทึก:</span><span id="v-time" class="text-slate-700">-</span></div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <button type="button" onclick="window.print()" class="flex-1 px-4 py-3 rounded-xl bg-arcade-midnight text-amber-300 hover:bg-slate-800 font-heading font-bold text-sm">
+          🖨️ พิมพ์ / บันทึกเป็น PDF สำรอง
+        </button>
+        <button type="button" onclick="closeVictoryModal()" class="px-5 py-3 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-heading font-semibold text-sm">
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // CONFIGURATION (วางลิงก์ Web App URL จาก Google Apps Script ที่นี่)
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+    const DRAFT_KEY = "su002002_sec3212_7dec2026_v1";
+
+    // =========================================================================
+    // 1. WEB AUDIO API — SYNTHESIZED SUBTLE GAME CHIMES (NO EXTERNAL AUDIO)
+    // =========================================================================
+    let sfxEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSfx(type) {
+      if (!sfxEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        const tone = (freq, start, dur, gainVal = 0.08, wave = "sine") => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + start);
+          gain.gain.setValueAtTime(gainVal, now + start);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + start);
+          osc.stop(now + start + dur);
+        };
+
+        if (type === "click") {
+          tone(520, 0, 0.06, 0.05, "triangle");
+        } else if (type === "correct") {
+          tone(587.33, 0, 0.1, 0.08);
+          tone(880, 0.09, 0.16, 0.09);
+        } else if (type === "wrong") {
+          tone(220, 0, 0.15, 0.08, "sawtooth");
+          tone(185, 0.12, 0.18, 0.07, "sawtooth");
+        } else if (type === "fanfare") {
+          tone(523.25, 0, 0.12, 0.09);
+          tone(659.25, 0.11, 0.12, 0.09);
+          tone(783.99, 0.22, 0.14, 0.09);
+          tone(1046.5, 0.35, 0.35, 0.11);
+        }
+      } catch (err) {}
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById("sfx-icon").textContent = sfxEnabled ? "🔊" : "🔇";
+      document.getElementById("sfx-label").textContent = sfxEnabled ? "SFX เปิด" : "SFX ปิด";
+      if (sfxEnabled) playSfx("click");
+    }
+
+    // =========================================================================
+    // 2. WEB SPEECH API (ENGLISH PRONUNCIATION)
+    // =========================================================================
+    let seqAbort = false;
+
+    function speakText(text, pitch = 1.0, onEnd = null) {
+      if (!("speechSynthesis" in window)) {
+        showToast("เบราว์เซอร์นี้ไม่รองรับเสียงอ่านอัตโนมัติ");
+        if (onEnd) onEnd();
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        u.rate = 0.96;
+        u.pitch = pitch;
+        u.onend = () => { if (onEnd) onEnd(); };
+        u.onerror = () => { if (onEnd) onEnd(); };
+        window.speechSynthesis.speak(u);
+      } catch (err) {
+        if (onEnd) onEnd();
+      }
+    }
+
+    function stopSpeech() {
+      seqAbort = true;
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (err) {}
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 3200);
+    }
+    function hideToast() { document.getElementById("toast").classList.add("hidden"); }
+
+    // =========================================================================
+    // 3. DATA DEFINITIONS
+    // =========================================================================
+    const AVATARS = ["🎬", "🎧", "🍿", "🎸", "🎭", "🎤"];
+    let p1Avatar = "🎬";
+    let p2Avatar = "🎧";
+
+    const WARMUP_QS = [
+      {
+        id: "m1_q1",
+        q: "1. What is your favorite movie genre? Why do you like it?",
+        starters: ["My favorite movie genre is ... because it is ...", "We both love ... movies because they are ..."]
+      },
+      {
+        id: "m1_q2",
+        q: "2. Are action movies better than comedies? Why? Why not?",
+        starters: ["I think action movies are better because ...", "Actually, comedies are better because they are ..."]
+      },
+      {
+        id: "m1_q3",
+        q: "3. Do you think watching movies and TV series can help improve your English language skills? How?",
+        starters: ["Yes, watching series helps us improve listening and ...", "Definitely! We can learn natural expressions and ..."]
+      }
+    ];
+
+    const VOCAB_25 = [
+      { id: 1, w: "scary", cat: "movies" }, { id: 2, w: "dramatic", cat: "movies" },
+      { id: 3, w: "silly", cat: "movies" }, { id: 4, w: "hilarious", cat: "movies" },
+      { id: 5, w: "thrilling", cat: "movies" }, { id: 6, w: "tragic", cat: "movies" },
+      { id: 7, w: "predictable", cat: "movies" }, { id: 8, w: "futuristic", cat: "movies" },
+      { id: 9, w: "catchy", cat: "songs" }, { id: 10, w: "upbeat", cat: "songs" },
+      { id: 11, w: "relaxing", cat: "songs" }, { id: 12, w: "groovy", cat: "songs" },
+      { id: 13, w: "first-rate", cat: "both" }, { id: 14, w: "award-winning", cat: "both" },
+      { id: 15, w: "exceptional", cat: "both" }, { id: 16, w: "emotional", cat: "both" },
+      { id: 17, w: "annoying", cat: "both" }, { id: 18, w: "dull", cat: "both" },
+      { id: 19, w: "touching", cat: "both" }, { id: 20, w: "unforgettable", cat: "both" },
+      { id: 21, w: "fascinating", cat: "both" }, { id: 22, w: "memorable", cat: "both" },
+      { id: 23, w: "incredible", cat: "both" }, { id: 24, w: "disappointing", cat: "both" },
+      { id: 25, w: "entertaining", cat: "both" }
+    ];
+
+    const SPEED_MATCH_CARDS = [
+      { id: "vm1", word: "hilarious", vibe: "Positive", options: ["ตลกมาก / ฮาสุดๆ", "น่ากลัว", "น่าเบื่อ"], answer: 0 },
+      { id: "vm2", word: "predictable", vibe: "Negative", options: ["ล้ำยุค", "คาดเดาได้ง่าย", "ได้รับรางวัล"], answer: 1 },
+      { id: "vm3", word: "catchy", vibe: "Positive", options: ["เศร้าสลด", "น่ารำคาญ", "ติดหู / ร้องตามง่าย"], answer: 2 },
+      { id: "vm4", word: "upbeat", vibe: "Positive", options: ["จังหวะสนุกสนานคึกคัก", "น่าผิดหวัง", "ตลกเปิ่นๆ"], answer: 0 },
+      { id: "vm5", word: "first-rate", vibe: "Positive", options: ["จืดชืด", "ยอดเยี่ยมระดับแนวหน้า", "น่ากลัว"], answer: 1 },
+      { id: "vm6", word: "dull", vibe: "Negative", options: ["ซาบซึ้งประทับใจ", "น่าหลงใหล", "น่าเบื่อ / จืดชืด"], answer: 2 },
+      { id: "vm7", word: "touching", vibe: "Positive", options: ["ซาบซึ้งประทับใจ", "น่ารำคาญ", "คาดเดาได้ง่าย"], answer: 0 },
+      { id: "vm8", word: "disappointing", vibe: "Negative", options: ["เหลือเชื่อ", "น่าผิดหวัง", "ผ่อนคลาย"], answer: 1 }
+    ];
+
+    const C2_TOPICS = [
+      {
+        id: "pop",
+        title: "Topic 1: Pop music",
+        items: [
+          { key: "pop_a", text: "has catchy lyrics. I couldn't stop singing along to the music.", correctOrder: 2, targets: ["catchy"] },
+          { key: "pop_b", text: "listening to that song", correctOrder: 1, targets: [] },
+          { key: "pop_c", text: "great bands", correctOrder: 3, targets: ["great"] }
+        ]
+      },
+      {
+        id: "scifi",
+        title: "Topic 2: Sci-fi TV series",
+        items: [
+          { key: "sci_a", text: "binge-watching that series", correctOrder: 1, targets: [] },
+          { key: "sci_b", text: "has exceptional special effects. It is also an award-winning TV series.", correctOrder: 2, targets: ["exceptional", "award-winning"] },
+          { key: "sci_c", text: "first-rate TV series", correctOrder: 3, targets: ["first-rate"] }
+        ]
+      },
+      {
+        id: "scary",
+        title: "Topic 3: Scary movie",
+        items: [
+          { key: "sca_a", text: "haunting films", correctOrder: 3, targets: ["haunting"] },
+          { key: "sca_b", text: "has incredible suspense. The characters are unforgettable, too.", correctOrder: 2, targets: ["incredible", "unforgettable"] },
+          { key: "sca_c", text: "going back to that horror film", correctOrder: 1, targets: [] }
+        ]
+      }
+    ];
+
+    const D2_TAGS = ["touching", "emotional", "unforgettable", "award-winning", "exceptional", "memorable", "heartwarming", "dramatic"];
+
+    const MODEL2_LINES = [
+      { s: "Barbie", t: "Hi, Ken. How's everything going?" },
+      { s: "Ken", t: "Hey there! All good, thanks. How about you?" },
+      { s: "Barbie", t: "Couldn't be better. Any exciting plans for this Saturday?" },
+      { s: "Ken", t: "Not really. Why do you ask?" },
+      { s: "Barbie", t: "I'm in the mood for a movie night." },
+      { s: "Ken", t: "Sounds great! What's on?" },
+      { s: "Barbie", t: "Well, \"Wonka\" is coming out on Saturday. Are you up for it?" },
+      { s: "Ken", t: "It sounds good. What type of film is it?" },
+      { s: "Barbie", t: "It's a fantasy film. The story is about a chocolatier who creates his chocolate with magic. It is so fantastic and entertaining!" },
+      { s: "Ken", t: "Is there an action movie on?" },
+      { s: "Barbie", t: "You don't like fantasy movies?" },
+      { s: "Ken", t: "Nah, I'm more into action movies. They are exciting and thrilling." },
+      { s: "Barbie", t: "But most of them are predictable." },
+      { s: "Ken", t: "I know." },
+      { s: "Barbie", t: "Cool. So, there's a new action film called \"Meg2: The Trench\" coming out next Sunday. Jason Statham is in it. How's that?" },
+      { s: "Ken", t: "Awesome! Alright, I'll join you for \"Wonka\" this Saturday, and then you come see \"Meg2\" with me next Sunday." },
+      { s: "Barbie", t: "Sounds like a plan. See you on Saturday at 6 in front of the cinema." },
+      { s: "Ken", t: "Deal. Bye!" },
+      { s: "Barbie", t: "Bye!" }
+    ];
+
+    // =========================================================================
+    // 4. INTERACTIVE STATE
+    // =========================================================================
+    let vmAnswers = {}; // { vm1: 0, ... }
+    let vmCombo = 0;
+    let c2Orders = {}; // { pop_a: 2, ... }
+    let c2Highlights = {}; // { "pop_a_1": true }
+    let c2CheckedScore = 0;
+    let selectedD2Tags = [];
+    let currentRoleFilter = "both";
+
+    // =========================================================================
+    // 5. RENDERERS
+    // =========================================================================
+    function renderAvatarPickers() {
+      const build = (elId, current, setter) => {
+        document.getElementById(elId).innerHTML = AVATARS.map((em) => `
+          <button type="button" onclick="${setter}('${em}')" class="w-9 h-9 rounded-xl text-lg flex items-center justify-center border transition-all ${em === current ? "bg-arcade-midnight border-amber-400 scale-110 shadow" : "bg-white border-slate-200 hover:bg-slate-100"}">
+            ${em}
+          </button>
+        `).join("");
+      };
+      build("p1-avatar-picker", p1Avatar, "selectP1Avatar");
+      build("p2-avatar-picker", p2Avatar, "selectP2Avatar");
+      document.getElementById("p1-avatar-display").textContent = p1Avatar;
+      document.getElementById("p2-avatar-display").textContent = p2Avatar;
+    }
+
+    function selectP1Avatar(em) { p1Avatar = em; playSfx("click"); renderAvatarPickers(); saveDraft(); }
+    function selectP2Avatar(em) { p2Avatar = em; playSfx("click"); renderAvatarPickers(); saveDraft(); }
+
+    function renderMission1() {
+      document.getElementById("m1-questions").innerHTML = WARMUP_QS.map((item) => `
+        <div class="rounded-2xl border border-amber-200 bg-amber-50/35 p-4 space-y-2.5 print-break-avoid">
+          <div class="flex items-start justify-between gap-2">
+            <label for="${item.id}" class="font-en font-bold text-arcade-midnight text-sm sm:text-base">${item.q}</label>
+            <button type="button" onclick="speakText('${item.q.replace(/'/g, "\\'")}', 1.0)" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-xs font-heading font-bold text-amber-800 shrink-0 no-print">🔊</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 no-print">
+            ${item.starters.map((st) => `
+              <button type="button" onclick="insertStarter('${item.id}', '${st.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-en font-medium transition-colors">
+                + ${st}
+              </button>
+            `).join("")}
+          </div>
+          <textarea id="${item.id}" name="${item.id}" rows="2" placeholder="พิมพ์คำตอบของคู่หูที่นี่..." class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-white text-sm font-en focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+        </div>
+      `).join("");
+    }
+
+    function insertStarter(id, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.value = el.value.trim() ? el.value.trim() + " " + text : text;
+      el.focus();
+      playSfx("click");
+      updateAllXP();
+      saveDraft();
+    }
+
+    function renderVocabBank() {
+      const groups = [
+        { key: "movies", label: "🎬 Movies (1-8)", cls: "bg-amber-100 text-amber-900 border-amber-300" },
+        { key: "songs", label: "🎵 Songs (9-12)", cls: "bg-purple-100 text-purple-900 border-purple-300" },
+        { key: "both", label: "🌟 Both Movies & Songs (13-25)", cls: "bg-cyan-100 text-cyan-900 border-cyan-300" }
+      ];
+      document.getElementById("m2-vocab-bank").innerHTML = groups.map((g) => `
+        <div class="space-y-1.5">
+          <div class="text-xs font-heading font-bold text-slate-600">${g.label}</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${VOCAB_25.filter((v) => v.cat === g.key).map((v) => `
+              <button type="button" onclick="speakText('${v.w}'); playSfx('click');" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-en font-semibold ${g.cls} hover:brightness-95 transition-all">
+                <span>${v.id}. ${v.w}</span>
+                <span class="opacity-70">🔊</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderSpeedMatch() {
+      let correctCount = 0;
+      document.getElementById("speed-match-grid").innerHTML = SPEED_MATCH_CARDS.map((card) => {
+        const picked = vmAnswers[card.id];
+        const isAnswered = picked !== undefined;
+        const isCorrect = isAnswered && picked === card.answer;
+        if (isCorrect) correctCount++;
+
+        const vibeCls = card.vibe === "Positive" ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800";
+
+        return `
+          <div class="rounded-2xl border ${isAnswered ? (isCorrect ? "border-emerald-400 bg-emerald-50/60" : "border-rose-400 bg-rose-50/60") : "border-slate-200 bg-white"} p-4 space-y-2.5 transition-all">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-en font-extrabold text-base text-arcade-midnight">${card.word}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-heading font-semibold ${vibeCls}">${card.vibe}</span>
+              </div>
+              <button type="button" onclick="speakText('${card.word}')" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs no-print">🔊</button>
+            </div>
+            <div class="grid grid-cols-1 gap-1.5">
+              ${card.options.map((opt, idx) => {
+                let btnCls = "bg-slate-50 border-slate-200 text-slate-700 hover:bg-cyan-50";
+                if (isAnswered) {
+                  if (idx === card.answer) btnCls = "bg-emerald-500 border-emerald-600 text-white font-bold";
+                  else if (idx === picked) btnCls = "bg-rose-500 border-rose-600 text-white";
+                }
+                return `
+                  <button type="button" onclick="answerSpeedMatch('${card.id}', ${idx})" class="w-full text-left px-3 py-2 rounded-xl border text-xs sm:text-sm font-heading transition-all ${btnCls}">
+                    ${opt}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("vm-score-badge").textContent = `คะแนน: ${correctCount} / 8`;
+      document.getElementById("vm-combo-badge").textContent = `🔥 Combo: ${vmCombo}`;
+    }
+
+    function answerSpeedMatch(cardId, optIdx) {
+      const card = SPEED_MATCH_CARDS.find((c) => c.id === cardId);
+      if (!card) return;
+      vmAnswers[cardId] = optIdx;
+      if (optIdx === card.answer) {
+        vmCombo++;
+        playSfx("correct");
+      } else {
+        vmCombo = 0;
+        playSfx("wrong");
+      }
+      renderSpeedMatch();
+      updateAllXP();
+      saveDraft();
+    }
+
+    function resetSpeedMatch() {
+      vmAnswers = {};
+      vmCombo = 0;
+      playSfx("click");
+      renderSpeedMatch();
+      updateAllXP();
+      saveDraft();
+    }
+
+    function renderWordVault() {
+      const opts = VOCAB_25.map((v) => `<option value="${v.w}">${v.id}. ${v.w}</option>`).join("");
+      document.getElementById("word-vault-grid").innerHTML = [1, 2, 3, 4].map((n) => `
+        <div class="rounded-2xl border border-teal-200 bg-white p-4 space-y-2.5 print-break-avoid">
+          <div class="font-heading font-bold text-xs text-teal-700">Word #${n}</div>
+          <select id="vault_w${n}" name="vault_w${n}" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-en font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="">-- เลือกคำคุณศัพท์ --</option>
+            ${opts}
+          </select>
+          <input id="vault_th${n}" name="vault_th${n}" type="text" placeholder="ความหมายภาษาไทย" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <input id="vault_ex${n}" name="vault_ex${n}" type="text" placeholder="ตัวอย่างหนังหรือเพลงจริง (เช่น Inception / Super Shy)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+      `).join("");
+    }
+
+    function renderC2Topics() {
+      document.getElementById("c2-topics-container").innerHTML = C2_TOPICS.map((topic) => `
+        <div class="rounded-2xl bg-white border border-violet-200 p-4 space-y-3 print-break-avoid">
+          <div class="font-heading font-bold text-sm text-violet-800">${topic.title}</div>
+          <div class="space-y-2.5">
+            ${topic.items.map((item) => {
+              const selectedNum = c2Orders[item.key] || 0;
+              const tokens = item.text.split(" ").map((word, wIdx) => {
+                const tokKey = `${item.key}_${wIdx}`;
+                const isHl = !!c2Highlights[tokKey];
+                return `<span onclick="toggleWordHighlight('${tokKey}')" class="word-token ${isHl ? "highlighted" : ""}">${word}</span>`;
+              }).join(" ");
+
+              return `
+                <div class="flex flex-col sm:flex-row sm:items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="flex items-center gap-1 shrink-0">
+                    ${[1, 2, 3].map((num) => `
+                      <button type="button" onclick="setC2Order('${item.key}', ${num})" class="w-8 h-8 rounded-lg font-heading font-bold text-xs border transition-all ${selectedNum === num ? "bg-arcade-violet text-white border-violet-700 shadow" : "bg-white text-slate-600 border-slate-300 hover:bg-violet-50"}">
+                        ${num}
+                      </button>
+                    `).join("")}
+                  </div>
+                  <div class="font-en text-sm text-slate-800 leading-relaxed">${tokens}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setC2Order(key, num) {
+      c2Orders[key] = num;
+      playSfx("click");
+      renderC2Topics();
+      saveDraft();
+    }
+
+    function toggleWordHighlight(tokKey) {
+      c2Highlights[tokKey] = !c2Highlights[tokKey];
+      playSfx("click");
+      renderC2Topics();
+      saveDraft();
+    }
+
+    function checkC2Game() {
+      let orderCorrect = 0;
+      let hlCorrect = 0;
+      let totalTargets = 0;
+
+      C2_TOPICS.forEach((topic) => {
+        topic.items.forEach((item) => {
+          if (c2Orders[item.key] === item.correctOrder) orderCorrect++;
+          const words = item.text.split(" ");
+          item.targets.forEach((t) => {
+            totalTargets++;
+            const foundIdx = words.findIndex((w) => w.toLowerCase().replace(/[^a-z-]/g, "") === t);
+            if (foundIdx >= 0 && c2Highlights[`${item.key}_${foundIdx}`]) hlCorrect++;
+          });
+        });
+      });
+
+      c2CheckedScore = orderCorrect + hlCorrect;
+      const maxScore = 9 + totalTargets; // 9 orders + 8 adjectives = 17
+      const banner = document.getElementById("c2-result-banner");
+      banner.classList.remove("hidden");
+      if (orderCorrect === 9 && hlCorrect === totalTargets) {
+        banner.className = "rounded-xl p-3.5 text-sm font-heading font-semibold border border-emerald-400 bg-emerald-50 text-emerald-800";
+        banner.textContent = `🎉 สุดยอด! เรียงลำดับถูกครบ 9/9 และไฮไลต์คำคุณศัพท์ครบ ${hlCorrect}/${totalTargets} คำ รับเต็ม +60 XP!`;
+        playSfx("fanfare");
+      } else {
+        banner.className = "rounded-xl p-3.5 text-sm font-heading font-semibold border border-amber-400 bg-amber-50 text-amber-900";
+        banner.textContent = `📊 ผลตรวจ: เรียงลำดับถูก ${orderCorrect}/9 ข้อ | ไฮไลต์คำคุณศัพท์ถูก ${hlCorrect}/${totalTargets} คำ (ลองปรับแล้วกดตรวจอีกครั้งเพื่อเก็บคะแนนเต็มได้ครับ)`;
+        playSfx("correct");
+      }
+      updateAllXP();
+      saveDraft();
+    }
+
+    function updateC4Preview() {
+      const s1 = document.getElementById("c4Slot1").value.trim() || "[1] watching that movie";
+      const s2 = document.getElementById("c4Slot2").value.trim() || "[2] has an incredible plot and unforgettable characters.";
+      const s3 = document.getElementById("c4Slot3").value.trim() || "[3] entertaining films";
+      document.getElementById("c4-live-preview").innerHTML = `
+        <p><strong class="text-sky-300">Player 1:</strong> Are you <span class="text-amber-300 font-bold">${s1}</span> again?</p>
+        <p><strong class="text-pink-300">Player 2:</strong> Yeah. It's really good.</p>
+        <p><strong class="text-sky-300">Player 1:</strong> What's so good about it?</p>
+        <p><strong class="text-pink-300">Player 2:</strong> Everything! It <span class="text-amber-300 font-bold">${s2}</span></p>
+        <p><strong class="text-sky-300">Player 1:</strong> You know, there are plenty of other <span class="text-amber-300 font-bold">${s3}</span>.</p>
+        <p><strong class="text-pink-300">Player 2:</strong> Yeah. Maybe, but I just can't get enough of it!</p>
+      `;
+    }
+
+    function playModel1() {
+      const script = "Are you watching that rom-com again? Yeah. It's really good. What's so good about it? Everything! It stars my favorite actor and actress. The plot is quite silly but kind of entertaining. You know, there are plenty of other fascinating feel-good romances. Yeah. Maybe, but I just can't get enough of it!";
+      speakText(script);
+    }
+
+    function playC4Remix() {
+      const s1 = document.getElementById("c4Slot1").value.trim() || "watching that movie";
+      const s2 = document.getElementById("c4Slot2").value.trim() || "has an incredible plot.";
+      const s3 = document.getElementById("c4Slot3").value.trim() || "entertaining films";
+      speakText(`Are you ${s1} again? Yeah. It's really good. What's so good about it? Everything! It ${s2} You know, there are plenty of other ${s3}. Yeah. Maybe, but I just can't get enough of it!`);
+    }
+
+    function toggleToolbox() {
+      const p = document.getElementById("toolbox-panel");
+      const btn = document.getElementById("btn-toolbox");
+      const chev = document.getElementById("toolbox-chev");
+      const hidden = p.classList.toggle("hidden");
+      btn.setAttribute("aria-expanded", String(!hidden));
+      chev.textContent = hidden ? "▾" : "▴";
+    }
+
+    function renderD2Tags() {
+      document.getElementById("d2-reaction-chips").innerHTML = D2_TAGS.map((tag) => {
+        const active = selectedD2Tags.includes(tag);
+        return `
+          <button type="button" onclick="toggleD2Tag('${tag}')" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-en font-semibold border transition-all ${active ? "bg-emerald-600 text-white border-emerald-700 shadow" : "bg-white text-emerald-900 border-emerald-300 hover:bg-emerald-100"}">
+            ${active ? "✓ " : "+ "}${tag}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function toggleD2Tag(tag) {
+      if (selectedD2Tags.includes(tag)) selectedD2Tags = selectedD2Tags.filter((t) => t !== tag);
+      else selectedD2Tags.push(tag);
+      playSfx("click");
+      renderD2Tags();
+      updateAllXP();
+      saveDraft();
+    }
+
+    function setRoleFilter(role) {
+      currentRoleFilter = role;
+      document.querySelectorAll(".role-btn").forEach((b) => {
+        const active = b.getAttribute("data-role") === role;
+        b.className = active
+          ? "role-btn px-2.5 py-1 rounded-lg text-xs font-heading font-bold bg-amber-400 text-arcade-midnight"
+          : "role-btn px-2.5 py-1 rounded-lg text-xs font-heading font-semibold bg-white/10 text-slate-200 hover:bg-white/20";
+      });
+      renderModel2Chat();
+    }
+
+    function renderModel2Chat() {
+      document.getElementById("m5-chat-container").innerHTML = MODEL2_LINES.map((m, idx) => {
+        const isBarbie = m.s === "Barbie";
+        const dim = currentRoleFilter !== "both" && currentRoleFilter !== m.s;
+        return `
+          <div class="flex ${isBarbie ? "justify-start" : "justify-end"} transition-opacity ${dim ? "opacity-35" : "opacity-100"}">
+            <div id="m2c-${idx}" class="max-w-[85%] rounded-2xl border px-3.5 py-2.5 text-sm ${isBarbie ? "bg-pink-50 border-pink-200 rounded-tl-sm" : "bg-sky-50 border-sky-200 rounded-tr-sm"}">
+              <div class="flex items-center justify-between gap-3 mb-0.5">
+                <span class="font-heading font-bold text-xs ${isBarbie ? "text-pink-600" : "text-sky-700"}">${m.s}</span>
+                <button type="button" onclick="speakText('${m.t.replace(/'/g, "\\'")}', ${isBarbie ? 1.12 : 0.92})" class="text-xs opacity-70 hover:opacity-100 no-print">🔊</button>
+              </div>
+              <p class="font-en text-slate-800">${m.t}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function playModel2() {
+      stopSpeech();
+      seqAbort = false;
+      let i = 0;
+      const next = () => {
+        if (seqAbort || i >= MODEL2_LINES.length) return;
+        const line = MODEL2_LINES[i];
+        const el = document.getElementById("m2c-" + i);
+        if (el) {
+          el.classList.add("speaking-pulse");
+          el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        const curEl = el;
+        i++;
+        speakText(line.t, line.s === "Barbie" ? 1.12 : 0.92, () => {
+          if (curEl) curEl.classList.remove("speaking-pulse");
+          if (!seqAbort) setTimeout(next, 220);
+        });
+      };
+      next();
+    }
+
+    function validateMp4UrlLive() {
+      const val = document.getElementById("mp4Link").value.trim();
+      const badge = document.getElementById("mp4-valid-badge");
+      if (!val) {
+        badge.textContent = "รอกรอกลิงก์ https://...";
+        badge.className = "text-[11px] font-heading font-semibold text-slate-400";
+        return false;
+      }
+      try {
+        const u = new URL(val);
+        if (u.protocol === "http:" || u.protocol === "https:") {
+          badge.textContent = "✅ รูปแบบลิงก์ถูกต้อง";
+          badge.className = "text-[11px] font-heading font-bold text-emerald-600";
+          return true;
+        }
+      } catch (e) {}
+      badge.textContent = "⚠️ กรุณาใส่ลิงก์ที่ขึ้นต้นด้วย https://";
+      badge.className = "text-[11px] font-heading font-bold text-rose-600";
+      return false;
+    }
+
+    function testMp4Link() {
+      const val = document.getElementById("mp4Link").value.trim();
+      if (!validateMp4UrlLive()) {
+        showToast("กรุณาวางลิงก์ที่ขึ้นต้นด้วย https:// ก่อนทดลองเปิดครับ");
+        return;
+      }
+      window.open(val, "_blank", "noopener,noreferrer");
+    }
+
+    // =========================================================================
+    // 6. XP & RANK CALCULATION (MAX 600 XP)
+    // =========================================================================
+    function updateAllXP() {
+      // M1 (100 XP)
+      const m1Filled = WARMUP_QS.filter((q) => (document.getElementById(q.id)?.value || "").trim().length > 3).length;
+      const xpM1 = Math.round((m1Filled / 3) * 100);
+
+      // M2 (120 XP = 60 Speed Match + 60 Word Vault)
+      const vmCorrect = SPEED_MATCH_CARDS.filter((c) => vmAnswers[c.id] === c.answer).length;
+      const xpM2a = Math.round((vmCorrect / 8) * 60);
+      let vaultFilled = 0;
+      for (let n = 1; n <= 4; n++) {
+        if (document.getElementById(`vault_w${n}`)?.value && document.getElementById(`vault_th${n}`)?.value.trim()) vaultFilled++;
+      }
+      const xpM2b = Math.round((vaultFilled / 4) * 60);
+      const xpM2 = xpM2a + xpM2b;
+
+      // M3 (120 XP = 60 C2 + 60 C4)
+      const xpM3a = Math.min(60, Math.round((c2CheckedScore / 17) * 60));
+      const c4Fields = ["c4Topic", "c4Slot1", "c4Slot2", "c4Slot3"].filter((id) => (document.getElementById(id)?.value || "").trim().length > 1).length;
+      const xpM3b = Math.round((c4Fields / 4) * 60);
+      const xpM3 = xpM3a + xpM3b;
+
+      // M4 (120 XP = 60 D1 + 60 D2)
+      const d1Filled = ["d1Player1", "d1Player2"].filter((id) => (document.getElementById(id)?.value || "").trim().length > 5).length;
+      const xpM4a = Math.round((d1Filled / 2) * 60);
+      const d2Done = (selectedD2Tags.length >= 2 ? 30 : Math.min(20, selectedD2Tags.length * 15)) + ((document.getElementById("d2FilmReview")?.value || "").trim().length > 10 ? 30 : 0);
+      const xpM4 = xpM4a + d2Done;
+
+      // M5 (140 XP = 60 Script + 80 MP4 Link & Confirm)
+      const scriptDone = (document.getElementById("roleplayScript")?.value || "").trim().length > 15 ? 60 : 0;
+      const mp4Done = (validateMp4UrlLive() ? 50 : 0) + (document.getElementById("permissionConfirmed")?.checked ? 30 : 0);
+      const xpM5 = scriptDone + mp4Done;
+
+      const totalXP = xpM1 + xpM2 + xpM3 + xpM4 + xpM5;
+      const pct = Math.min(100, Math.round((totalXP / 600) * 100));
+
+      document.getElementById("hud-xp-text").textContent = `${totalXP} / 600 XP`;
+      document.getElementById("hud-xp-bar").style.width = pct + "%";
+
+      document.getElementById("xp-m1-pill").textContent = `⚡ ${xpM1} / 100 XP`;
+      document.getElementById("xp-m2-pill").textContent = `⚡ ${xpM2} / 120 XP`;
+      document.getElementById("xp-m3-pill").textContent = `⚡ ${xpM3} / 120 XP`;
+      document.getElementById("xp-m4-pill").textContent = `⚡ ${xpM4} / 120 XP`;
+      document.getElementById("xp-m5-pill").textContent = `⚡ ${xpM5} / 140 XP`;
+
+      // Rank
+      let rank = "🎬 Studio Rookie";
+      if (totalXP >= 500) rank = "🏆 Box Office Legend";
+      else if (totalXP >= 330) rank = "🍿 Film Buff";
+      else if (totalXP >= 150) rank = "🎧 Sound Seeker";
+      document.getElementById("hud-rank-badge").textContent = rank;
+
+      // Mission Tracker Badges
+      const doneFlags = [xpM1 >= 100, xpM2 >= 100, xpM3 >= 90, xpM4 >= 100, xpM5 >= 140];
+      doneFlags.forEach((done, idx) => {
+        const n = idx + 1;
+        const dBadge = document.getElementById(`badge-m${n}`);
+        const mBadge = document.getElementById(`mbadge-m${n}`);
+        if (dBadge) {
+          dBadge.textContent = done ? `✓ M${n}` : `M${n}`;
+          dBadge.className = done
+            ? "px-2.5 py-1 rounded-lg bg-emerald-500 text-white border border-emerald-400 shadow transition-all"
+            : "px-2.5 py-1 rounded-lg bg-white/10 text-slate-300 border border-white/15 hover:bg-white/20 transition-all";
+        }
+        if (mBadge) {
+          mBadge.textContent = done ? `✓M${n}` : `M${n}`;
+          mBadge.className = done ? "px-1.5 py-0.5 rounded bg-emerald-500 text-white" : "px-1.5 py-0.5 rounded bg-white/10 text-slate-300";
+        }
+      });
+
+      return { totalXP, rank, vmCorrect };
+    }
+
+    // =========================================================================
+    // 7. AUTO-SAVE, COLLECT PAYLOAD & RESET DRAFT
+    // =========================================================================
+    function collectPayload() {
+      const stats = updateAllXP();
+      const vocabVault = [1, 2, 3, 4].map((n) => ({
+        word: document.getElementById(`vault_w${n}`).value,
+        thai: document.getElementById(`vault_th${n}`).value.trim(),
+        example: document.getElementById(`vault_ex${n}`).value.trim()
+      }));
+
+      const roleplayModeEl = document.querySelector('input[name="roleplayMode"]:checked');
+
+      return {
+        teamName: document.getElementById("teamName").value.trim(),
+        section: document.getElementById("section").value.trim(),
+        workDate: document.getElementById("workDate").value,
+        player1Avatar: p1Avatar,
+        player1Name: document.getElementById("player1Name").value.trim(),
+        player1Id: document.getElementById("player1Id").value.trim(),
+        player2Avatar: p2Avatar,
+        player2Name: document.getElementById("player2Name").value.trim(),
+        player2Id: document.getElementById("player2Id").value.trim(),
+        xpScore: stats.totalXP,
+        rank: stats.rank,
+        mission1Answers: {
+          q1: document.getElementById("m1_q1").value.trim(),
+          q2: document.getElementById("m1_q2").value.trim(),
+          q3: document.getElementById("m1_q3").value.trim()
+        },
+        vocabMatchScore: stats.vmCorrect,
+        vmAnswers: vmAnswers,
+        vocabVault: vocabVault,
+        c2OrderScore: c2CheckedScore,
+        c2OrderAnswers: { orders: c2Orders, highlights: c2Highlights },
+        c4Remix: {
+          topic: document.getElementById("c4Topic").value.trim(),
+          slot1: document.getElementById("c4Slot1").value.trim(),
+          slot2: document.getElementById("c4Slot2").value.trim(),
+          slot3: document.getElementById("c4Slot3").value.trim()
+        },
+        d1Sentences: {
+          player1: document.getElementById("d1Player1").value.trim(),
+          player2: document.getElementById("d1Player2").value.trim()
+        },
+        d2FilmTags: selectedD2Tags,
+        d2FilmReview: document.getElementById("d2FilmReview").value.trim(),
+        roleplayMode: roleplayModeEl ? roleplayModeEl.value : "Model 1 Custom Remix",
+        roleplayScript: document.getElementById("roleplayScript").value.trim(),
+        mp4Platform: document.getElementById("mp4Platform").value,
+        mp4Link: document.getElementById("mp4Link").value.trim(),
+        permissionConfirmed: document.getElementById("permissionConfirmed").checked
+      };
+    }
+
+    function saveDraft() {
+      try {
+        const data = collectPayload();
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+        const now = new Date();
+        const t = `${String(now.getHours()).padStart(2, "0")}.${String(now.getMinutes()).padStart(2, "0")}`;
+        document.getElementById("autosave-text").textContent = `บันทึกร่างแล้ว (${t})`;
+      } catch (e) {}
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (!d) return;
+
+        if (d.teamName) document.getElementById("teamName").value = d.teamName;
+        if (d.section) document.getElementById("section").value = d.section;
+        if (d.workDate) document.getElementById("workDate").value = d.workDate;
+        if (d.player1Avatar) p1Avatar = d.player1Avatar;
+        if (d.player2Avatar) p2Avatar = d.player2Avatar;
+        if (d.player1Name) document.getElementById("player1Name").value = d.player1Name;
+        if (d.player1Id) document.getElementById("player1Id").value = d.player1Id;
+        if (d.player2Name) document.getElementById("player2Name").value = d.player2Name;
+        if (d.player2Id) document.getElementById("player2Id").value = d.player2Id;
+
+        if (d.mission1Answers) {
+          if (d.mission1Answers.q1) document.getElementById("m1_q1").value = d.mission1Answers.q1;
+          if (d.mission1Answers.q2) document.getElementById("m1_q2").value = d.mission1Answers.q2;
+          if (d.mission1Answers.q3) document.getElementById("m1_q3").value = d.mission1Answers.q3;
+        }
+        if (d.vmAnswers) vmAnswers = d.vmAnswers;
+        if (Array.isArray(d.vocabVault)) {
+          d.vocabVault.forEach((v, i) => {
+            const n = i + 1;
+            if (v.word) document.getElementById(`vault_w${n}`).value = v.word;
+            if (v.thai) document.getElementById(`vault_th${n}`).value = v.thai;
+            if (v.example) document.getElementById(`vault_ex${n}`).value = v.example;
+          });
+        }
+        if (d.c2OrderAnswers) {
+          c2Orders = d.c2OrderAnswers.orders || {};
+          c2Highlights = d.c2OrderAnswers.highlights || {};
+          c2CheckedScore = d.c2OrderScore || 0;
+        }
+        if (d.c4Remix) {
+          if (d.c4Remix.topic) document.getElementById("c4Topic").value = d.c4Remix.topic;
+          if (d.c4Remix.slot1) document.getElementById("c4Slot1").value = d.c4Remix.slot1;
+          if (d.c4Remix.slot2) document.getElementById("c4Slot2").value = d.c4Remix.slot2;
+          if (d.c4Remix.slot3) document.getElementById("c4Slot3").value = d.c4Remix.slot3;
+        }
+        if (d.d1Sentences) {
+          if (d.d1Sentences.player1) document.getElementById("d1Player1").value = d.d1Sentences.player1;
+          if (d.d1Sentences.player2) document.getElementById("d1Player2").value = d.d1Sentences.player2;
+        }
+        if (Array.isArray(d.d2FilmTags)) selectedD2Tags = d.d2FilmTags;
+        if (d.d2FilmReview) document.getElementById("d2FilmReview").value = d.d2FilmReview;
+        if (d.roleplayMode) {
+          const r = document.querySelector(`input[name="roleplayMode"][value="${d.roleplayMode}"]`);
+          if (r) r.checked = true;
+        }
+        if (d.roleplayScript) document.getElementById("roleplayScript").value = d.roleplayScript;
+        if (d.mp4Platform) document.getElementById("mp4Platform").value = d.mp4Platform;
+        if (d.mp4Link) document.getElementById("mp4Link").value = d.mp4Link;
+        if (d.permissionConfirmed) document.getElementById("permissionConfirmed").checked = true;
+      } catch (e) {}
+    }
+
+    function openResetModal() { document.getElementById("reset-modal").classList.remove("hidden"); }
+    function closeResetModal() { document.getElementById("reset-modal").classList.add("hidden"); }
+    function confirmResetDraft() {
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      document.getElementById("quest-form").reset();
+      document.getElementById("section").value = "3212";
+      document.getElementById("workDate").value = "2026-12-07";
+      p1Avatar = "🎬"; p2Avatar = "🎧";
+      vmAnswers = {}; vmCombo = 0; c2Orders = {}; c2Highlights = {}; c2CheckedScore = 0; selectedD2Tags = [];
+      renderAvatarPickers(); renderSpeedMatch(); renderC2Topics(); renderD2Tags(); updateC4Preview(); updateAllXP();
+      document.getElementById("c2-result-banner").classList.add("hidden");
+      closeResetModal();
+      showToast("ล้างข้อมูลร่างเรียบร้อยแล้ว");
+    }
+
+    // =========================================================================
+    // 8. CHECK STATUS & FORM SUBMISSION
+    // =========================================================================
+    function isScriptConfigured() {
+      return GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/") && !GOOGLE_SCRIPT_URL.includes("PASTE_YOUR");
+    }
+
+    async function checkSubmissionStatus() {
+      const id = (document.getElementById("player1Id").value.trim() || document.getElementById("player2Id").value.trim());
+      const box = document.getElementById("status-box");
+      if (!id) {
+        box.className = "rounded-xl p-3.5 text-sm border border-rose-300 bg-rose-50 text-rose-800 no-print";
+        box.textContent = "กรุณากรอกรหัสนักศึกษาของ Player 1 หรือ Player 2 ก่อนตรวจสอบสถานะครับ";
+        return;
+      }
+      if (!isScriptConfigured()) {
+        box.className = "rounded-xl p-3.5 text-sm border border-amber-300 bg-amber-50 text-amber-900 no-print";
+        box.textContent = "โหมดฝึกปฏิบัติ (Preview Mode): ยังไม่ได้เชื่อมต่อลิงก์ Google Apps Script ของรายวิชา SU002002";
+        return;
+      }
+      box.className = "rounded-xl p-3.5 text-sm border border-slate-300 bg-slate-50 text-slate-700 no-print";
+      box.textContent = "กำลังตรวจสอบสถานะการส่งงานในระบบ...";
+      try {
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}?studentId=${encodeURIComponent(id)}`);
+        const data = await res.json();
+        if (data.found || data.submitted) {
+          box.className = "rounded-xl p-3.5 text-sm border border-emerald-400 bg-emerald-50 text-emerald-800 no-print";
+          box.textContent = `✅ พบประวัติการส่งงานของรหัส ${id} (ทีม ${data.teamName || "-"}) เมื่อ ${data.submittedAt || "-"}`;
+        } else {
+          box.className = "rounded-xl p-3.5 text-sm border border-slate-300 bg-slate-50 text-slate-700 no-print";
+          box.textContent = `ยังไม่พบประวัติการส่งงานของรหัส ${id} ในระบบ`;
+        }
+      } catch (e) {
+        box.className = "rounded-xl p-3.5 text-sm border border-rose-300 bg-rose-50 text-rose-800 no-print";
+        box.textContent = "ไม่สามารถเชื่อมต่อระบบตรวจสอบสถานะได้ในขณะนี้";
+      }
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const errBox = document.getElementById("form-error-box");
+      errBox.classList.add("hidden");
+
+      const payload = collectPayload();
+      const missing = [];
+      if (!payload.teamName) missing.push("ชื่อทีมคู่หู");
+      if (!payload.player1Name || !payload.player1Id) missing.push("ชื่อ-รหัสนักศึกษา Player 1");
+      if (!payload.player2Name || !payload.player2Id) missing.push("ชื่อ-รหัสนักศึกษา Player 2");
+      if (!validateMp4UrlLive()) missing.push("ลิงก์ไฟล์ MP4 ที่ถูกต้อง");
+      if (!payload.permissionConfirmed) missing.push("ช่องยืนยันสิทธิ์ไฟล์ MP4");
+
+      if (missing.length > 0) {
+        errBox.textContent = `⚠️ กรุณากรอกข้อมูลสำคัญให้ครบก่อนส่ง: ${missing.join(", ")}`;
+        errBox.classList.remove("hidden");
+        playSfx("wrong");
+        errBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const btn = document.getElementById("btn-submit-quest");
+      const label = document.getElementById("submit-label");
+      btn.disabled = true;
+      label.textContent = "⏳ กำลังส่งภารกิจและบันทึกข้อมูล...";
+
+      const nowStr = new Date().toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" });
+
+      if (!isScriptConfigured()) {
+        // Preview / Practice Mode Victory
+        btn.disabled = false;
+        label.textContent = "🏆 ส่งภารกิจใบงานคู่และลิงก์ MP4 (Submit Pair Quest)";
+        showVictoryModal(payload, nowStr, true);
+        return;
+      }
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const result = await res.json();
+        showVictoryModal(payload, result.submittedAt || nowStr, false);
+      } catch (err) {
+        errBox.textContent = `ไม่สามารถส่งข้อมูลออนไลน์ได้ในขณะนี้ (${err.message}) กรุณากด “พิมพ์ / บันทึกเป็น PDF สำรอง” ไว้ก่อนแล้วลองส่งใหม่ครับ`;
+        errBox.classList.remove("hidden");
+        playSfx("wrong");
+      } finally {
+        btn.disabled = false;
+        label.textContent = "🏆 ส่งภารกิจใบงานคู่และลิงก์ MP4 (Submit Pair Quest)";
+      }
+    }
+
+    function showVictoryModal(payload, timeStr, isDemo) {
+      document.getElementById("v-team").textContent = payload.teamName;
+      document.getElementById("v-players").textContent = `${payload.player1Name} (${payload.player1Id}) & ${payload.player2Name} (${payload.player2Id})`;
+      document.getElementById("v-xp").textContent = `${payload.xpScore} / 600 XP`;
+      document.getElementById("v-rank").textContent = payload.rank;
+      document.getElementById("v-time").textContent = timeStr;
+      document.getElementById("victory-demo-notice").classList.toggle("hidden", !isDemo);
+      document.getElementById("victory-modal").classList.remove("hidden");
+      playSfx("fanfare");
+      launchConfetti();
+    }
+
+    function closeVictoryModal() {
+      document.getElementById("victory-modal").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // 9. CANVAS CONFETTI CELEBRATION
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.classList.remove("hidden");
+
+      const colors = ["#f59e0b", "#f43f5e", "#06b6d4", "#10b981", "#7c3aed", "#fde047"];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.5,
+        w: 6 + Math.random() * 6,
+        h: 8 + Math.random() * 8,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        vy: 2.5 + Math.random() * 3.5,
+        vx: (Math.random() - 0.5) * 2.5,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 8
+      }));
+
+      let frames = 0;
+      const tick = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 150) requestAnimationFrame(tick);
+        else canvas.classList.add("hidden");
+      };
+      requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderMission1();
+      renderVocabBank();
+      renderWordVault();
+      loadDraft();
+      renderAvatarPickers();
+      renderSpeedMatch();
+      renderC2Topics();
+      renderD2Tags();
+      renderModel2Chat();
+      updateC4Preview();
+      validateMp4UrlLive();
+      updateAllXP();
+
+      // Bind live input auto-save & XP updates
+      document.getElementById("quest-form").addEventListener("input", () => {
+        updateC4Preview();
+        validateMp4UrlLive();
+        updateAllXP();
+        saveDraft();
+      });
+      document.getElementById("quest-form").addEventListener("change", () => {
+        updateAllXP();
+        saveDraft();
+      });
+      document.getElementById("quest-form").addEventListener("submit", handleSubmit);
+      window.addEventListener("beforeunload", stopSpeech);
+    });
+  </script>
+</body>
+</html>
