@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SU002002 Sec 3212 — Unit 1.3 It's Reel Time! (Music Studio Edition)</title>
+  <title>SU002002 Sec 3212 — Unit 1.3 It's Reel Time! (Week 2 Session 2)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -27,7 +27,6 @@
       --err: #C9372C;
       --err-soft: #FDECEA;
       --shadow-card: 0 6px 0 #E5DAC8;
-      --shadow-soft: 0 10px 24px rgba(29, 36, 43, 0.07);
     }
 
     * { box-sizing: border-box; }
@@ -47,8 +46,8 @@
     .display { font-family: 'Fredoka', 'Sarabun', sans-serif; }
     .serif { font-family: 'Lora', 'Sarabun', serif; }
 
-    /* Sticky Course Bar */
-    .course-nav {
+    /* Standalone Sticky Header (No Cross-Week Links) */
+    .course-bar {
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 2px solid var(--line);
@@ -56,7 +55,7 @@
       top: 0;
       z-index: 95;
     }
-    .course-nav-inner {
+    .course-bar-inner {
       max-width: 980px;
       margin: 0 auto;
       padding: 10px 18px;
@@ -66,27 +65,26 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .nav-links {
+    .bar-title {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      font-size: 0.9rem;
+      gap: 8px;
     }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-weight: 600;
-      transition: all 0.16s;
-    }
-    .nav-links a:hover { background: var(--tint); color: var(--ink); }
-    .nav-links a.current {
+    .bar-badge {
       background: var(--su-teal);
       color: var(--white);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
-    .nav-tools {
+    .bar-sub {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .bar-tools {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -128,8 +126,6 @@
       box-shadow: 6px 6px 0 var(--ink);
       padding: 26px 28px;
       margin-bottom: 24px;
-      position: relative;
-      overflow: hidden;
     }
     .zine-top {
       display: flex;
@@ -391,7 +387,6 @@
       border-radius: 16px;
       padding: 18px;
       border: 2px solid #323D47;
-      position: relative;
       box-shadow: 0 10px 22px rgba(29, 36, 43, 0.18);
     }
     .pass-lanyard {
@@ -1003,7 +998,7 @@
       white-space: pre-wrap;
       margin: 12px 0;
     }
-    .next-preview {
+    .lesson-footer {
       margin-top: 24px;
       padding-top: 14px;
       border-top: 2px dashed var(--line);
@@ -1031,7 +1026,7 @@
     }
 
     @media print {
-      .course-nav, .station-bar, .btn, .action-bar, .spinner-box { display: none !important; }
+      .course-bar, .station-bar, .btn, .action-bar, .spinner-box { display: none !important; }
       body { background: #FFFFFF; }
       .stage-card { box-shadow: none; break-inside: avoid; }
     }
@@ -1039,15 +1034,14 @@
 </head>
 <body>
 
-  <!-- TOP NAVIGATION -->
-  <header class="course-nav">
-    <div class="course-nav-inner">
-      <nav class="nav-links" aria-label="บทเรียน SU002002">
-        <a href="index.html">Unit 1.2 Speaking</a>
-        <a href="worksheet-7dec2026.html">ใบงาน 7 ธ.ค.</a>
-        <a href="w2-s2-lesson.html" class="current">Unit 1.3 Reading (สัปดาห์ที่ 2 ครั้งที่ 2)</a>
-      </nav>
-      <div class="nav-tools">
+  <!-- STANDALONE STICKY BAR -->
+  <header class="course-bar">
+    <div class="course-bar-inner">
+      <div class="bar-title">
+        <span class="bar-badge">SU002002 Sec 3212</span>
+        <span class="bar-sub">สัปดาห์ที่ 2 ครั้งที่ 2 — Unit 1.3 Reading</span>
+      </div>
+      <div class="bar-tools">
         <span id="totalScorePill" class="score-pill">คะแนนกลุ่ม 0 / 100</span>
         <button type="button" class="btn btn-sm" id="sfxBtn" onclick="toggleSfx()">เอฟเฟกต์ เปิด</button>
         <button type="button" class="btn btn-sm" id="rateBtn" onclick="toggleRate()">เสียงอ่าน 1.0x</button>
@@ -1077,7 +1071,7 @@
     <div class="intro-pair">
       <div class="bridge-card">
         <strong>ต่อยอดจาก Unit 1.2 Speaking (Movies &amp; Songs)</strong><br />
-        คาบก่อนเราฝึกเล่าเรื่องหนังและเพลงที่ชอบกันไปแล้ว วันนี้เราจะขยับมาสวมบทบาทนักข่าวสายดนตรี อ่านบทสัมภาษณ์ <strong>Mark Tuan (GOT7)</strong> เก็บคำศัพท์วงการเพลง แล้วปิดท้ายด้วยการทำ <strong>การ์ดแผ่นเสียง Hidden Gem</strong> ประจำกลุ่ม 3 คน
+        คาบก่อนเราฝึกเล่าเรื่องภาพยนตร์และเพลงที่ชอบกันไปแล้ว วันนี้เราจะขยับมาสวมบทบาทนักข่าวสายดนตรี อ่านบทสัมภาษณ์ <strong>Mark Tuan (GOT7)</strong> เก็บคำศัพท์วงการเพลง แล้วปิดท้ายด้วยการทำ <strong>การ์ดแผ่นเสียง Hidden Gem</strong> ประจำกลุ่ม 3 คน
       </div>
       <div class="sticky-note">
         <div class="sticky-note-title">โน้ตจากอาจารย์ กตญ</div>
@@ -1108,7 +1102,7 @@
 
       <div class="pass-layout">
         <div>
-          <label for="groupName">ตั้งชื่อกลุ่มสุดเท่ของพวกเรา (เช่น Team 01 หรือ Ahgase Crew)</label>
+          <label for="groupName">ตั้งชื่อกลุ่มของพวกเรา (เช่น Team 01 หรือ Ahgase Crew)</label>
           <input type="text" id="groupName" placeholder="พิมพ์ชื่อกลุ่มที่นี่" oninput="onTeamChange()" />
 
           <div class="team-grid">
@@ -1185,7 +1179,7 @@
         <div class="spinner-result" id="spinnerResult">
           <strong>มินิเกมฝึกพูดในกลุ่ม (Speaking Roulette)</strong> กดปุ่มสุ่มศิลปิน 1 ชื่อ แล้วให้เพื่อนในกลุ่มช่วยกันพูดตอบ 3 คำถามตามกรอบประโยคด้านล่าง
         </div>
-        <button type="button" class="btn btn-coral" onclick="spinArtist()">สุ่มศิลปินฝึกพูด!</button>
+        <button type="button" class="btn btn-coral" onclick="spinArtist()">สุ่มศิลปินฝึกพูด</button>
       </div>
 
       <table class="ref-table">
@@ -1438,7 +1432,7 @@
 
       <div id="summaryBox" class="summary-box">
         <strong style="color:var(--su-teal-dark);">ใบสรุปผลงานกลุ่ม SU002002 Section 3212 (สัปดาห์ที่ 2 ครั้งที่ 2)</strong>
-        <p style="margin:4px 0 0;font-size:0.9rem;color:var(--muted);">กดคัดลอกข้อความด้านล่างไปวางส่งในแชท MS Teams พร้อมแคปภาพการ์ดแผ่นเสียงของกลุ่มส่งอวดเพื่อนได้เลย</p>
+        <p style="margin:4px 0 0;font-size:0.9rem;color:var(--muted);">กดคัดลอกข้อความด้านล่างไปวางส่งในแชท MS Teams พร้อมแคปภาพการ์ดแผ่นเสียงของกลุ่มส่งให้เพื่อนร่วมชั้นชมได้เลย</p>
         <pre id="summaryPre" class="summary-pre"></pre>
         <div class="action-bar">
           <button type="button" class="btn btn-primary" onclick="copySummary()">คัดลอกรายงานส่งใน MS Teams</button>
@@ -1446,10 +1440,10 @@
         </div>
       </div>
 
-      <div class="next-preview">
-        <span><a href="index.html" style="color:var(--su-teal);text-decoration:none;font-weight:700;">&larr; กลับไปหน้า Unit 1.2 Speaking</a></span>
+      <footer class="lesson-footer">
+        <span>SU002002-166 Section 3212 • อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์</span>
         <span>พบกันคาบถัดไปในหัวข้อ <strong>Unit 1.4 Writing Skill</strong></span>
-      </div>
+      </footer>
     </section>
   </main>
 
@@ -1571,7 +1565,7 @@
       ]
     };
 
-    const STORE_KEY = "su002002_w2s2_studio_v3";
+    const STORE_KEY = "su002002_w2s2_standalone_v4";
     let speechRate = 1.0;
     let sfxEnabled = true;
     let pickedWordId = null;
@@ -1605,7 +1599,6 @@
       try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
-    // Subtle Web Audio API Sound Effects
     function playTone(type) {
       if (!sfxEnabled) return;
       try {
@@ -1664,7 +1657,6 @@
       }
     }
 
-    // TTS
     function speak(text) {
       if (!("speechSynthesis" in window)) { alert("เบราว์เซอร์นี้ไม่รองรับเสียงอ่านอัตโนมัติ"); return; }
       window.speechSynthesis.cancel();
@@ -1682,7 +1674,6 @@
       document.getElementById("rateBtn").textContent = "เสียงอ่าน " + speechRate + "x";
     }
 
-    // Team & Live Backstage Pass
     function renderTeam() {
       ["groupName","m1Name","m1Id","m2Name","m2Id","m3Name","m3Id"].forEach(id => {
         document.getElementById(id).value = state[id] || "";
@@ -1725,7 +1716,6 @@
       if (!prevReady && teamComplete() && state.teamsCheckin) playTone("win");
     }
 
-    // Part A
     function renderArtists() {
       document.getElementById("artistsGrid").innerHTML = ARTISTS.map(a => {
         const chosen = state.artistPick[a.id] || "";
@@ -1772,10 +1762,9 @@
       const a = ARTISTS[Math.floor(Math.random() * ARTISTS.length)];
       playTone("ok");
       document.getElementById("spinnerResult").innerHTML =
-        `<strong>โจทย์สุ่มได้ภาพที่ #${a.id} (${a.name})</strong> — ให้สมาชิกในกลุ่มช่วยกันพูด 3 ประโยค: 1) แนะนำว่าเป็นศิลปินเดี่ยวหรือวง 2) บอกชื่อเพลงฮิต 3) บอกเหตุผลที่โด่งดังระดับโลก`;
+        `<strong>โจทย์สุ่มได้ภาพที่ #${a.id} (${a.name})</strong> — ให้สมาชิกในกลุ่มช่วยกันพูด 3 ประโยค 1) แนะนำว่าเป็นศิลปินเดี่ยวหรือวง 2) บอกชื่อเพลงฮิต 3) บอกเหตุผลที่โด่งดังระดับโลก`;
     }
 
-    // Part B Vocab Match + Combo
     function renderVocab() {
       document.getElementById("vocabLeft").innerHTML = VOCAB.map(v => {
         const ok = state.matched.includes(v.id);
@@ -1835,7 +1824,6 @@
       }
     }
 
-    // Part C.1 Reading & Sticker Clues
     function renderArticles() {
       document.getElementById("articleContainer").innerHTML = ARTICLES.map((art, i) => `
         <div class="article-pane ${i === 0 ? "active" : ""}" id="artPane_${i}">
@@ -1878,7 +1866,6 @@
       updateScores();
     }
 
-    // Part C.2 Quiz
     function renderQuiz() {
       document.getElementById("quizWrap").innerHTML = QUIZ.map(item => {
         const pick = state.quizPick[item.id] || "";
@@ -1932,11 +1919,10 @@
       updateScores();
     }
 
-    // Stage 6 Creative Studio + Click-to-Insert Word Chips + Vinyl Card
     function rollIdea(num) {
       const list = IDEA_PROMPTS[num];
       const pick = list[Math.floor(Math.random() * list.length)];
-      document.getElementById("idea" + num).textContent = "ไอเดียเสริม: " + pick;
+      document.getElementById("idea" + num).textContent = "ไอเดียเสริม " + pick;
       playTone("ok");
     }
 
@@ -1991,7 +1977,6 @@
       updateScores();
     }
 
-    // Integer Scoring (Total = 100)
     function teamComplete() {
       return state.m1Name.trim() && state.m1Id.trim() &&
              state.m2Name.trim() && state.m2Id.trim() &&
@@ -2048,7 +2033,6 @@
       return { t, a, b, c1, c2, tk, total };
     }
 
-    // Build Submission Summary
     async function buildSummary() {
       const msg = document.getElementById("submitMsg");
       if (!teamComplete()) {
