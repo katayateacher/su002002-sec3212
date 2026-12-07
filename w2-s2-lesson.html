@@ -378,7 +378,7 @@
     .chk-line { display: flex; align-items: center; gap: 9px; margin: 0; cursor: pointer; color: var(--ink); font-weight: 600; }
     .chk-line input { width: 19px; height: 19px; accent-color: var(--teal); }
 
-    /* Section 2: Artist Poster Cards */
+    /* Section 2: Artist Photo Cards (with Gradient Fallback) */
     .artist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; margin-bottom: 18px; }
     .artist-card {
       background: #FFFFFF;
@@ -391,29 +391,64 @@
     .artist-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
     .artist-card.is-ok { border-color: var(--ok); background: var(--ok-soft); }
     .artist-card.is-err { border-color: var(--err); background: var(--err-soft); }
-    .poster-box {
-      height: 122px;
+    .photo-frame {
+      height: 174px;
       border-radius: 13px;
-      padding: 12px;
-      color: #FFFFFF;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
       overflow: hidden;
+      position: relative;
       margin-bottom: 10px;
+      background: #0F172A;
     }
-    .poster-top { display: flex; justify-content: space-between; align-items: center; }
-    .poster-num {
-      background: rgba(15, 23, 42, 0.45);
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .artist-card:hover .photo-frame img { transform: scale(1.04); }
+    .photo-num {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      background: rgba(15, 23, 42, 0.82);
       backdrop-filter: blur(4px);
+      color: #FFFFFF;
       font-weight: 700;
       font-size: 0.78rem;
       padding: 2px 10px;
       border-radius: 999px;
     }
-    .poster-tag { font-size: 0.72rem; font-weight: 600; opacity: 0.92; }
-    .poster-clue { font-size: 0.82rem; font-weight: 500; line-height: 1.4; background: rgba(15, 23, 42, 0.34); padding: 6px 9px; border-radius: 9px; }
+    .photo-tag {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      z-index: 2;
+      background: rgba(15, 23, 42, 0.72);
+      color: #F8FAFC;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .photo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 42px 12px 12px;
+      color: #FFFFFF;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .photo-fallback-clue {
+      font-size: 0.82rem;
+      line-height: 1.4;
+      background: rgba(15, 23, 42, 0.38);
+      padding: 7px 10px;
+      border-radius: 10px;
+    }
     .artist-fields { display: flex; flex-direction: column; gap: 7px; }
 
     /* Speaking Outline Builder */
@@ -672,7 +707,7 @@
         <span class="en">SU002002-166 English for Global Communication • Silpakorn University</span>
         <span class="cover-tag">วันพุธที่ 9 ธันวาคม 2569</span>
       </div>
-      <h1 class="en">Unit 1.3 It's Reel Time! — Music &amp; Artist Interview</h1>
+      <h1 class="en">Unit 1.3 It's Reel Time! — Mark Tuan &amp; GOT7</h1>
       <p class="cover-desc">ชวนฝึกอ่านบทสัมภาษณ์ศิลปินระดับโลก Mark Tuan (GOT7) ควบคู่กับหนังสือ <em>Super Plus++</em> หน้า 17–21 พร้อมกิจกรรมกลุ่ม 3 คน ช่องร่างบทพูด และป้ายยาเพลงโปรดประจำกลุ่ม</p>
       <div class="cover-meta">
         <span class="cover-pill">เวลาเรียน 10.20–12.05 น.</span>
@@ -769,16 +804,16 @@
       </div>
     </section>
 
-    <!-- SECTION 2: PART A ARTISTS & SPEAKING OUTLINE BUILDER -->
+    <!-- SECTION 2: PART A ARTISTS (WITH PHOTOS) & SPEAKING OUTLINE BUILDER -->
     <section id="s2" class="panel">
       <div class="panel-head">
         <div>
           <span class="step-label">หน้า 17 • Part A อุ่นเครื่องก่อนอ่าน</span>
-          <h2>เปิดหนังสือหน้า 17 แล้วช่วยกันทายศิลปินทั้ง 8 ภาพ</h2>
+          <h2>ลองช่วยกันทายดูว่าศิลปินทั้ง 8 ภาพนี้คือใครบ้าง</h2>
         </div>
         <span id="pts2" class="pts-tag">0 / 16 คะแนน</span>
       </div>
-      <p class="intro-p">ดูภาพศิลปินหมายเลข 1–8 ในหนังสือหน้า 17 แล้วเลือกชื่อให้ตรงกัน พร้อมนึกชื่อเพลงฮิตใส่ไว้คนละ 1 เพลง (แอบใบ้ว่าสมาชิกของวงภาพที่ 5 คือเจ้าของบทสัมภาษณ์ในบทนี้ค่ะ)</p>
+      <p class="intro-p">ดูภาพศิลปินหมายเลข 1–8 ด้านล่างแล้วเลือกชื่อให้ตรงกัน พร้อมนึกชื่อเพลงฮิตใส่ไว้คนละ 1 เพลง (แอบใบ้ว่าสมาชิกของวงภาพที่ 5 คือเจ้าของบทสัมภาษณ์ในบทนี้ค่ะ)</p>
 
       <div id="artistGrid" class="artist-grid"></div>
 
@@ -979,7 +1014,7 @@
       </div>
     </section>
 
-    <!-- SECTION 5: PART C.2 COMPREHENSION CHECK (ORIGINAL PRACTICE) -->
+    <!-- SECTION 5: PART C.2 COMPREHENSION CHECK -->
     <section id="s5" class="panel">
       <div class="panel-head">
         <div>
@@ -1145,14 +1180,14 @@
     };
 
     const ARTISTS = [
-      { id: 1, name: "Adele", tag: "UK • Pop / Soul", clue: "นักร้องหญิงเสียงทรงพลัง เจ้าของเพลง Hello", bg: "linear-gradient(135deg,#334155,#0F172A)" },
-      { id: 2, name: "Charlie Puth", tag: "US • Pop", clue: "นักร้องและโปรดิวเซอร์หนุ่ม เจ้าของเพลง Attention", bg: "linear-gradient(135deg,#0284C7,#1E3A8A)" },
-      { id: 3, name: "Taylor Swift", tag: "US • Pop / Country", clue: "นักร้องนักแต่งเพลงหญิงระดับโลก เจ้าของเพลง Love Story", bg: "linear-gradient(135deg,#9333EA,#4F46E5)" },
-      { id: 4, name: "BTS", tag: "KR • Boy Band", clue: "บอยแบนด์เกาหลีระดับโลก เจ้าของเพลง Butter", bg: "linear-gradient(135deg,#6366F1,#7C3AED)" },
-      { id: 5, name: "GOT7", tag: "KR • Boy Band", clue: "วง K-pop ที่สมาชิกคนหนึ่งให้สัมภาษณ์ในบทนี้", bg: "linear-gradient(135deg,#0D9488,#065F46)" },
-      { id: 6, name: "BLACKPINK", tag: "KR • Girl Group", clue: "เกิร์ลกรุ๊ป 4 สาวระดับโลก เจ้าของเพลง How You Like That", bg: "linear-gradient(135deg,#E11D48,#1E1B4B)" },
-      { id: 7, name: "Billie Eilish", tag: "US • Alt Pop", clue: "ศิลปินหญิงแนวเอกลักษณ์ เจ้าของเพลง Bad Guy", bg: "linear-gradient(135deg,#059669,#111827)" },
-      { id: 8, name: "Ed Sheeran", tag: "UK • Acoustic Pop", clue: "นักร้องหนุ่มคู่กีตาร์ เจ้าของเพลง Shape of You", bg: "linear-gradient(135deg,#EA580C,#9A3412)" }
+      { id: 1, name: "Adele", tag: "UK • Pop / Soul", clue: "นักร้องหญิงเสียงทรงพลัง เจ้าของเพลง Hello", bg: "linear-gradient(135deg,#334155,#0F172A)", img: "https://cdn.britannica.com/98/163898-050-B2E2A704/British-sensation-Adele.jpg" },
+      { id: 2, name: "Charlie Puth", tag: "US • Pop", clue: "นักร้องและโปรดิวเซอร์หนุ่ม เจ้าของเพลง Attention", bg: "linear-gradient(135deg,#0284C7,#1E3A8A)", img: "https://college.berklee.edu/sites/default/files/styles/scale_and_crop_16_9_large/public/d7/bcm/Charlie-Puth---Pub-2.jpg" },
+      { id: 3, name: "Taylor Swift", tag: "US • Pop / Country", clue: "นักร้องนักแต่งเพลงหญิงระดับโลก เจ้าของเพลง Love Story", bg: "linear-gradient(135deg,#9333EA,#4F46E5)", img: "https://media.wwltv.com/assets/CCT/images/c32fc928-5ebb-414c-bc56-a64ab88a496d/20251007T200341/c32fc928-5ebb-414c-bc56-a64ab88a496d_1140x641.jpg" },
+      { id: 4, name: "BTS", tag: "KR • Boy Band", clue: "บอยแบนด์เกาหลีระดับโลก เจ้าของเพลง Butter", bg: "linear-gradient(135deg,#6366F1,#7C3AED)", img: "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_2560,h_1707,f_webp/media/gmg/HWTW77FOGFFH3P3QIO7VQUNZA4.jpg?api_key=wsls_8c3a4bc35af7684e" },
+      { id: 5, name: "GOT7", tag: "KR • Boy Band", clue: "วง K-pop ที่สมาชิกคนหนึ่งให้สัมภาษณ์ในบทนี้", bg: "linear-gradient(135deg,#0D9488,#065F46)", img: "https://6.soompi.io/wp-content/uploads/image/adb69ef77b5f423d831788f54728ac94.jpeg?s=900x600&e=t" },
+      { id: 6, name: "BLACKPINK", tag: "KR • Girl Group", clue: "เกิร์ลกรุ๊ป 4 สาวระดับโลก เจ้าของเพลง How You Like That", bg: "linear-gradient(135deg,#E11D48,#1E1B4B)", img: "https://cdn.displate.com/artwork/270x380/2026-02-15/576b91e4-6a0d-42ef-8136-beddad2f553e.jpg" },
+      { id: 7, name: "Billie Eilish", tag: "US • Alt Pop", clue: "ศิลปินหญิงแนวเอกลักษณ์ เจ้าของเพลง Bad Guy", bg: "linear-gradient(135deg,#059669,#111827)", img: "https://img.apmcdn.org/129a80af988da1445fee965983a8234d23e408d8/portrait/e4f2f1-20241112-billie-eilish-xcel-henry-hwu-05-600.jpg" },
+      { id: 8, name: "Ed Sheeran", tag: "UK • Acoustic Pop", clue: "นักร้องหนุ่มคู่กีตาร์ เจ้าของเพลง Shape of You", bg: "linear-gradient(135deg,#EA580C,#9A3412)", img: "https://users-photos.b-cdn.net/117249/instagram/thumbnails/1148104_17877238456687418.jpg" }
     ];
 
     const ARTIST_CHOICES = ["Adele", "Billie Eilish", "BLACKPINK", "BTS", "Charlie Puth", "Ed Sheeran", "GOT7", "Taylor Swift"];
@@ -1261,7 +1296,7 @@
       ]
     };
 
-    const STORE_KEY = "su002002_w2s2_clean_v7";
+    const STORE_KEY = "su002002_w2s2_clean_v8";
     const RATES = [1.0, 0.85, 0.75];
     let rateIndex = 0;
     let sfxOn = true;
@@ -1501,7 +1536,7 @@
       if (!wasReady && teamComplete() && state.teamsCheckin) playSound("win");
     }
 
-    /* Section 2: Artists & Speaking Outline */
+    /* Section 2: Artists (Photos + Fallback) & Speaking Outline */
     function renderArtists() {
       document.getElementById("artistGrid").innerHTML = ARTISTS.map(a => {
         const chosen = state.artistPick[a.id] || "";
@@ -1511,12 +1546,14 @@
         const opts = ARTIST_CHOICES.map(c => `<option value="${c}" ${chosen === c ? "selected" : ""}>${c}</option>`).join("");
         return `
           <div class="artist-card ${cls}">
-            <div class="poster-box" style="background:${a.bg};">
-              <div class="poster-top">
-                <span class="poster-num en">Picture #${a.id}</span>
-                <span class="poster-tag en">${a.tag}</span>
+            <div class="photo-frame">
+              <span class="photo-num en">#${a.id}</span>
+              <span class="photo-tag en">${a.tag}</span>
+              <img src="${a.img}" alt="Artist ${a.id}" loading="lazy" referrerpolicy="no-referrer"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+              <div class="photo-fallback" style="background:${a.bg};">
+                <div class="photo-fallback-clue">${a.clue}</div>
               </div>
-              <div class="poster-clue">${a.clue}</div>
             </div>
             <div class="artist-fields">
               <select aria-label="ศิลปินภาพที่ ${a.id}" onchange="pickArtist(${a.id}, this.value)">
