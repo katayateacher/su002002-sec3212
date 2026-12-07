@@ -1,7 +1,1461 @@
-<div style="background:#FFFFFF;border-bottom:1px solid #DCD5C9;padding:10px 18px;font-family:'Sarabun',sans-serif;font-size:15px;">
-  <div style="max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-    <a href="index.html" style="text-decoration:none;color:#004E3D;background:#E6F2EE;border:1px solid #B8DDD1;padding:4px 10px;border-radius:4px;font-weight:700;">Unit 1.2 Speaking (Movies &amp; Songs)</a>
-    <a href="worksheet-7dec2026.html" style="text-decoration:none;color:#57605B;padding:4px 10px;border-radius:4px;">ใบงาน 7 ธ.ค.</a>
-    <a href="w2-s2-lesson.html" style="text-decoration:none;color:#FFFFFF;background:#006B54;padding:4px 12px;border-radius:4px;font-weight:700;">Unit 1.3 Reading (สัปดาห์ที่ 2 ครั้งที่ 2) &rarr;</a>
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 1.2 Speaking: Talking About Movies &amp; Songs | SU002002 Section 3212 (7 ธ.ค. 2569)</title>
+  <meta name="description" content="บทเรียนออนไลน์การสอนชดเชย วันจันทร์ที่ 7 ธันวาคม 2569 รายวิชา SU002002 (SU202) English for International Communication Section 3212 หัวข้อ Unit 1.2 SPEAKING — Talking About Movies &amp; Songs มหาวิทยาลัยศิลปากร" />
+
+  <!-- Google Fonts: Prompt & Sarabun (Thai) + Plus Jakarta Sans (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700;800&family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN & Cinema & Music Studio Theme -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            studio: {
+              navy: '#121733',
+              indigo: '#212957',
+              purple: '#6d5ce7',
+              cream: '#faf7f2',
+              card: '#ffffff',
+              border: '#e5dfd3',
+              gold: '#d4951e',
+              goldBright: '#f5b942',
+              goldSoft: '#fef6e4',
+              coral: '#e85d56',
+              coralSoft: '#fdeceb',
+              teal: '#147a74',
+              tealSoft: '#e6f6f5'
+            }
+          },
+          fontFamily: {
+            heading: ['Prompt', 'sans-serif'],
+            en: ['"Plus Jakarta Sans"', 'Prompt', 'sans-serif'],
+            sans: ['Sarabun', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Minimal Custom Animation & Speech Highlight Styles -->
+  <style>
+    @keyframes ctaGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 185, 66, 0.55), 0 8px 20px -4px rgba(232, 93, 86, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(245, 185, 66, 0), 0 10px 26px -4px rgba(232, 93, 86, 0.65); }
+    }
+    .cta-glow {
+      animation: ctaGlow 2.4s ease-in-out infinite;
+    }
+    .speaking-active {
+      outline: 3px solid #f5b942 !important;
+      background-color: #fef6e4 !important;
+      transform: scale(1.005);
+      transition: all 0.2s ease;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-studio-cream text-slate-800 font-sans antialiased leading-relaxed selection:bg-studio-goldBright selection:text-studio-navy">
+
+  <!-- ==================== READING PROGRESS BAR ==================== -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1.5 bg-studio-navy/25" role="progressbar" aria-label="ความคืบหน้าในการเรียน" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="reading-progress-wrap">
+    <div id="reading-progress-bar" class="h-full bg-gradient-to-r from-studio-goldBright via-studio-coral to-studio-purple transition-all duration-150" style="width: 0%;"></div>
   </div>
-</div>
+
+  <!-- ==================== NON-BLOCKING AUDIO TOAST ==================== -->
+  <div id="toast-box" role="status" aria-live="polite" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92vw] px-4 py-3 rounded-2xl bg-studio-navy text-white text-sm font-heading shadow-2xl border border-studio-goldBright/60 flex items-center justify-between gap-3">
+    <span id="toast-message" class="truncate">กำลังอ่านออกเสียง...</span>
+    <button type="button" onclick="stopSpeech()" class="px-3 py-1 rounded-xl bg-studio-coral text-white text-xs font-semibold hover:bg-rose-600 transition-colors shrink-0">
+      หยุดเสียง
+    </button>
+  </div>
+
+  <!-- ==================== STICKY TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-studio-navy/95 backdrop-blur-md text-white border-b border-white/10 shadow-lg pt-1.5">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between gap-2 py-2.5">
+        <!-- Brand -->
+        <a href="#hero" class="flex items-center gap-2.5 min-w-0 group">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-studio-goldBright to-studio-coral text-studio-navy font-heading font-extrabold text-base flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
+            🎬
+          </div>
+          <div class="min-w-0 leading-tight">
+            <div class="font-heading font-bold text-xs sm:text-base text-white truncate">
+              SU002002 • Unit 1.2 Speaking
+            </div>
+            <div class="text-[11px] text-amber-200/90 truncate">
+              Section 3212 • ชดเชย 7 ธ.ค. 2569
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Jump Links -->
+        <nav aria-label="เมนูนำทางบทเรียน" class="hidden xl:flex items-center gap-1 font-heading text-xs font-medium">
+          <a href="#part-a" class="px-2.5 py-2 rounded-xl text-indigo-100 hover:bg-white/10 hover:text-studio-goldBright transition-colors">Part A</a>
+          <a href="#part-b" class="px-2.5 py-2 rounded-xl text-indigo-100 hover:bg-white/10 hover:text-studio-goldBright transition-colors">Part B (25 คำ)</a>
+          <a href="#part-c" class="px-2.5 py-2 rounded-xl text-indigo-100 hover:bg-white/10 hover:text-studio-goldBright transition-colors">Part C</a>
+          <a href="#part-d" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-amber-200 bg-white/10 hover:bg-white/20 transition-colors">
+            <span>Part D</span>
+            <span class="px-1.5 py-0.5 rounded-md bg-studio-coral text-white text-[10px] font-bold">▶ วิดีโอ</span>
+          </a>
+          <a href="#part-e" class="px-2.5 py-2 rounded-xl text-indigo-100 hover:bg-white/10 hover:text-studio-goldBright transition-colors">Part E</a>
+        </nav>
+
+        <!-- Audio Controls, Font Toggle & Glowing CTA -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Accent Selector (US / UK) -->
+          <div class="hidden md:inline-flex items-center bg-white/10 p-0.5 rounded-xl border border-white/15" role="group" aria-label="เลือกสำเนียงเสียงภาษาอังกฤษ">
+            <button type="button" id="btn-accent-us" onclick="setAccent('en-US')" class="px-2 py-1 rounded-lg text-[11px] font-heading font-bold bg-studio-goldBright text-studio-navy transition-colors">US</button>
+            <button type="button" id="btn-accent-gb" onclick="setAccent('en-GB')" class="px-2 py-1 rounded-lg text-[11px] font-heading font-semibold text-indigo-100 hover:text-white transition-colors">UK</button>
+          </div>
+
+          <!-- Speed Toggle (1.0x / 0.85x) -->
+          <button type="button" onclick="toggleSpeechSpeed()" title="สลับความเร็วเสียงอ่านภาษาอังกฤษ" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-heading text-amber-200 transition-colors">
+            <span>🔊</span>
+            <span id="speech-speed-label">1.0x</span>
+          </button>
+
+          <!-- Font Size Toggle -->
+          <div class="inline-flex items-center bg-white/10 p-0.5 rounded-xl border border-white/15" role="group" aria-label="ปรับขนาดตัวอักษร">
+            <button type="button" id="btn-font-normal" onclick="setFontSize('normal')" class="px-2 py-1 rounded-lg text-[11px] font-heading font-semibold bg-studio-goldBright text-studio-navy transition-colors">ปกติ</button>
+            <button type="button" id="btn-font-large" onclick="setFontSize('large')" class="px-2 py-1 rounded-lg text-[11px] font-heading font-semibold text-indigo-100 hover:text-white transition-colors">ใหญ่</button>
+          </div>
+
+          <!-- Glowing CTA to Worksheet -->
+          <a href="worksheet-7dec2026.html" class="cta-glow inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-gradient-to-r from-studio-goldBright via-amber-400 to-studio-coral text-studio-navy font-heading font-bold text-xs sm:text-sm hover:brightness-110 transition-all shrink-0">
+            <span>🎮</span>
+            <span class="hidden lg:inline">ไปทำใบงานเกมจับคู่ &amp; ส่งไฟล์ MP4</span>
+            <span class="lg:hidden">ใบงาน &amp; ส่ง MP4</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile/Tablet Horizontal Quick Jump Bar -->
+      <nav aria-label="เมนูลัดสำหรับมือถือและแท็บเล็ต" class="xl:hidden flex items-center gap-1.5 pb-2.5 overflow-x-auto no-scrollbar font-heading text-xs">
+        <a href="#part-a" class="px-3 py-1.5 rounded-full bg-white/10 text-indigo-100 hover:bg-studio-goldBright hover:text-studio-navy shrink-0">Part A: Warm-up</a>
+        <a href="#part-b" class="px-3 py-1.5 rounded-full bg-white/10 text-indigo-100 hover:bg-studio-goldBright hover:text-studio-navy shrink-0">Part B: 25 คำศัพท์</a>
+        <a href="#part-c" class="px-3 py-1.5 rounded-full bg-white/10 text-indigo-100 hover:bg-studio-goldBright hover:text-studio-navy shrink-0">Part C: Model 1</a>
+        <a href="#part-d" class="px-3 py-1.5 rounded-full bg-studio-coral/90 text-white font-semibold shrink-0">▶ Part D: หนังสั้น The Present</a>
+        <a href="#part-e" class="px-3 py-1.5 rounded-full bg-white/10 text-indigo-100 hover:bg-studio-goldBright hover:text-studio-navy shrink-0">Part E: Model 2</a>
+        <button type="button" onclick="toggleAccentMobile()" class="px-3 py-1.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 shrink-0">
+          🎙️ สำเนียง: <span class="mobile-accent-label">US</span>
+        </button>
+        <button type="button" onclick="toggleSpeechSpeed()" class="px-3 py-1.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 shrink-0">
+          🔊 <span class="mobile-speed-label">1.0x</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HERO SECTION ==================== -->
+  <section id="hero" class="relative overflow-hidden bg-gradient-to-br from-studio-navy via-studio-indigo to-[#1b1f4a] text-white border-b-4 border-studio-goldBright">
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-studio-goldBright/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-studio-coral/15 blur-3xl"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-7">
+      <!-- Top Badges -->
+      <div class="flex flex-wrap items-center gap-2 text-xs font-heading">
+        <span class="px-3 py-1 rounded-full bg-studio-goldBright/20 text-studio-goldBright border border-studio-goldBright/45 font-semibold">
+          📅 การสอนชดเชย วันจันทร์ที่ 7 ธันวาคม 2569 (Make-up Class)
+        </span>
+        <span class="px-3 py-1 rounded-full bg-white/10 text-indigo-100 border border-white/20">
+          SU002002 (SU202) Section 3212 • English for International Communication
+        </span>
+        <span class="px-3 py-1 rounded-full bg-studio-coral/25 text-rose-200 border border-studio-coral/40">
+          มหาวิทยาลัยศิลปากร
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <!-- Left Title & Intro -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 text-studio-goldBright font-heading font-semibold text-sm tracking-wide uppercase">
+            <span>🎬 Cinema &amp; Music Studio Lesson</span>
+          </div>
+          <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+            Unit 1.2 SPEAKING<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-studio-goldBright via-amber-200 to-rose-300">
+              Talking About Movies &amp; Songs
+            </span>
+          </h1>
+          <p class="text-sm sm:text-base text-indigo-100/95 leading-relaxed">
+            บทเรียนออนไลน์เพื่อฝึกทักษะการพูดภาษาอังกฤษเกี่ยวกับภาพยนตร์และดนตรี นักศึกษาสามารถกดฟังการออกเสียงได้ทุกคำศัพท์และทุกประโยค ชมหนังสั้นเรื่อง <strong>“The Present”</strong> ประกอบการฝึกพูดใน Part D และต่อยอดสู่การทำใบงานเกมจับคู่พร้อมอัดคลิปบทสนทนา <strong>MP4</strong> ส่งงานครับ
+          </p>
+
+          <!-- Lecturer Credit -->
+          <div class="inline-flex flex-wrap items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/10 border border-white/15 text-xs sm:text-sm">
+            <span class="text-studio-goldBright font-heading font-semibold">อาจารย์ผู้สอน:</span>
+            <span class="font-heading font-medium text-white">อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์</span>
+          </div>
+
+          <!-- Hero Action Buttons -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#part-a" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-studio-navy font-heading font-bold text-sm hover:bg-studio-goldSoft transition-colors shadow-md">
+              <span>🚀 เริ่มเรียน Part A</span>
+            </a>
+            <a href="#part-d-video" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-studio-purple text-white font-heading font-bold text-sm hover:bg-indigo-600 transition-colors shadow-md">
+              <span>▶ ชมหนังสั้น The Present</span>
+            </a>
+            <a href="worksheet-7dec2026.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-studio-coral to-amber-500 text-white font-heading font-bold text-sm hover:brightness-110 transition-all shadow-md">
+              <span>🎮 เปิดใบงานเกมจับคู่ (worksheet-7dec2026.html)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Learning Objectives Card -->
+        <div class="lg:col-span-5 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 p-5 sm:p-6 space-y-4 shadow-xl">
+          <h2 class="font-heading font-bold text-base sm:text-lg text-studio-goldBright pb-2.5 border-b border-white/15">
+            🎯 วัตถุประสงค์การเรียนรู้ (Learning Objectives)
+          </h2>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-lg bg-studio-goldBright text-studio-navy font-heading font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>อธิบายและออกเสียง<strong>คำคุณศัพท์ 25 คำ</strong> สำหรับบรรยายภาพยนตร์และเพลงได้อย่างถูกต้อง</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-lg bg-studio-coral text-white font-heading font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>ใช้<strong>โครงสร้างประโยคและสำนวนธรรมชาติ</strong>ในการวิจารณ์หนังและเพลงจาก Speaking Model 1 &amp; 2</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-lg bg-studio-purple text-white font-heading font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>ชมหนังสั้น <strong>"The Present"</strong> แล้วฝึกแสดงความคิดเห็นเป็นภาษาอังกฤษอย่างเป็นธรรมชาติ</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-lg bg-studio-teal text-white font-heading font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span>จับคู่ฝึกบทสนทนาและ<strong>อัดคลิปเสียง/วิดีโอ MP4</strong> แนบลิงก์ส่งในหน้าใบงานเกมจับคู่</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN LESSON CONTENT ==================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+
+    <!-- ==================== PART A: WARM-UP ACTIVITY ==================== -->
+    <section id="part-a" class="scroll-mt-28 bg-white rounded-3xl border border-studio-border shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-studio-navy to-studio-indigo text-white px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-studio-goldBright text-studio-navy font-heading font-extrabold text-lg flex items-center justify-center shadow">A</span>
+          <div>
+            <div class="text-xs font-heading text-amber-200 uppercase tracking-wider">Part A • Warm-up Activity</div>
+            <h2 class="font-heading text-xl sm:text-2xl font-bold">กิจกรรมนำเข้าสู่บทเรียน: ชวนคุยเรื่องหนังและเพลง</h2>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-heading text-indigo-100 border border-white/15">
+          Page 13 • 3 Discussion Questions
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-8 space-y-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Custom SVG: Students discussing movies & music -->
+          <figure class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-indigo-50 via-purple-50 to-amber-50 border border-studio-border p-4">
+            <svg viewBox="0 0 460 270" class="w-full h-auto" role="img" aria-label="ภาพประกอบนักศึกษาสองคนคุยเรื่องภาพยนตร์และดนตรี">
+              <rect x="8" y="8" width="444" height="254" rx="20" fill="#f3effc" />
+              <circle cx="115" cy="142" r="72" fill="#e6dccf" />
+              <circle cx="345" cy="142" r="72" fill="#e6dccf" />
+              <!-- Music Notes -->
+              <text x="180" y="42" font-size="20" fill="#e85d56" font-weight="bold">♪</text>
+              <text x="225" y="48" font-size="24" fill="#6d5ce7" font-weight="bold">♫</text>
+              <text x="272" y="60" font-size="18" fill="#d4951e" font-weight="bold">♪</text>
+              <!-- Student Left -->
+              <path d="M74 206 C76 166 95 156 115 156 C135 156 154 166 156 206 Z" fill="#e85d56" />
+              <rect x="108" y="140" width="14" height="19" rx="5" fill="#ffd8be" />
+              <circle cx="115" cy="120" r="24" fill="#ffd8be" />
+              <path d="M90 118 C88 94 106 88 122 91 C137 94 142 106 138 118 C132 108 124 105 114 105 C102 105 96 110 90 118 Z" fill="#1f2937" />
+              <circle cx="109" cy="120" r="2.2" fill="#1f2937" />
+              <circle cx="123" cy="120" r="2.2" fill="#1f2937" />
+              <path d="M111 130 Q117 136 123 129" fill="none" stroke="#b9584a" stroke-width="2.2" stroke-linecap="round" />
+              <!-- Speech Bubble Left -->
+              <rect x="148" y="64" width="60" height="34" rx="17" fill="#6d5ce7" />
+              <circle cx="166" cy="81" r="3" fill="#fff" /><circle cx="178" cy="81" r="3" fill="#fff" /><circle cx="190" cy="81" r="3" fill="#fff" />
+              <!-- Student Right -->
+              <path d="M366 106 C386 108 394 132 384 160 C375 156 370 144 364 130 Z" fill="#1f2937" />
+              <path d="M306 206 C308 166 325 156 345 156 C365 156 380 166 384 206 Z" fill="#f5b942" />
+              <rect x="338" y="140" width="14" height="18" rx="5" fill="#ffd8be" />
+              <circle cx="345" cy="120" r="23" fill="#ffd8be" />
+              <path d="M322 120 C320 94 340 88 358 94 C370 98 372 114 368 128 C362 111 346 104 330 110 Z" fill="#1f2937" />
+              <circle cx="337" cy="120" r="2.2" fill="#1f2937" />
+              <circle cx="350" cy="120" r="2.2" fill="#1f2937" />
+              <path d="M337 130 Q343 135 349 129" fill="none" stroke="#b9584a" stroke-width="2.2" stroke-linecap="round" />
+              <!-- Speech Bubble Right -->
+              <rect x="252" y="68" width="60" height="34" rx="17" fill="#e85d56" />
+              <circle cx="270" cy="85" r="3" fill="#fff" /><circle cx="282" cy="85" r="3" fill="#fff" /><circle cx="294" cy="85" r="3" fill="#fff" />
+              <!-- Clapperboard & Popcorn Center -->
+              <g transform="translate(184, 174)">
+                <rect x="0" y="16" width="52" height="42" rx="5" fill="#121733" />
+                <g transform="rotate(-12, 0, 16)">
+                  <rect x="0" y="5" width="52" height="11" rx="3" fill="#121733" />
+                  <polygon points="8,5 16,5 12,16 4,16" fill="#fff" />
+                  <polygon points="24,5 32,5 28,16 20,16" fill="#fff" />
+                  <polygon points="40,5 48,5 44,16 36,16" fill="#fff" />
+                </g>
+                <text x="26" y="45" text-anchor="middle" font-family="Prompt, sans-serif" font-size="8.5" font-weight="700" fill="#f5b942">TAKE 1</text>
+                <g transform="translate(62, 14)">
+                  <circle cx="8" cy="8" r="7" fill="#fef3c7" stroke="#f5b942" stroke-width="1.2" />
+                  <circle cx="19" cy="4" r="8" fill="#fffbeb" stroke="#f5b942" stroke-width="1.2" />
+                  <circle cx="30" cy="8" r="7" fill="#fef3c7" stroke="#f5b942" stroke-width="1.2" />
+                  <polygon points="2,14 36,14 31,46 7,46" fill="#fff" stroke="#e85d56" stroke-width="1.5" />
+                  <polygon points="10,14 16,14 14.5,46 11,46" fill="#e85d56" />
+                  <polygon points="22,14 28,14 25.5,46 21.5,46" fill="#e85d56" />
+                </g>
+              </g>
+              <text x="230" y="250" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12" font-weight="600" fill="#212957">
+                Warm-up: Discuss Movies &amp; Music with Your Partner
+              </text>
+            </svg>
+          </figure>
+
+          <!-- Speaking Strategy Box -->
+          <div class="lg:col-span-7 space-y-4">
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-studio-navy">
+              เทคนิคการพูดตอบคำถามและให้เหตุผลอย่างเป็นธรรมชาติ (Speaking Strategy)
+            </h3>
+            <p class="text-sm sm:text-base text-slate-600">
+              เวลาเพื่อนถามความคิดเห็น อย่าตอบสั้นๆ แค่ <em>"Yes"</em> หรือ <em>"Action movies"</em> แต่ให้ใช้โครงสร้างเปิดประโยคและเชื่อมเหตุผลดังนี้ครับ:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+              <div class="rounded-2xl bg-studio-goldSoft/75 border border-studio-gold/35 p-3.5 space-y-1">
+                <div class="font-en font-bold text-studio-navy">In my opinion, ...</div>
+                <div class="text-xs text-slate-600">ในความคิดเห็นของฉัน... (ใช้เปิดประเด็นอย่างสุภาพ)</div>
+              </div>
+              <div class="rounded-2xl bg-purple-50 border border-purple-200 p-3.5 space-y-1">
+                <div class="font-en font-bold text-studio-purple">Personally, I think...</div>
+                <div class="text-xs text-slate-600">โดยส่วนตัวแล้ว ฉันคิดว่า... (เน้นมุมมองของตนเอง)</div>
+              </div>
+              <div class="rounded-2xl bg-studio-tealSoft border border-studio-teal/30 p-3.5 space-y-1">
+                <div class="font-en font-bold text-studio-teal">... because it is ...</div>
+                <div class="text-xs text-slate-600">เพราะว่ามัน... (เชื่อมเหตุผลด้วยคำคุณศัพท์จาก Part B)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Warm-up Questions -->
+        <div id="warmup-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PART B: 25 ADJECTIVES VOCABULARY BANK ==================== -->
+    <section id="part-b" class="scroll-mt-28 bg-white rounded-3xl border border-studio-border shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-studio-navy to-studio-indigo text-white px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-studio-goldBright text-studio-navy font-heading font-extrabold text-lg flex items-center justify-center shadow">B</span>
+          <div>
+            <div class="text-xs font-heading text-amber-200 uppercase tracking-wider">Part B • Adjectives for Describing Movies &amp; Songs</div>
+            <h2 class="font-heading text-xl sm:text-2xl font-bold">คลังคำศัพท์คุณศัพท์ 25 คำสำหรับอธิบายหนังและเพลง</h2>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-heading text-indigo-100 border border-white/15">
+          Page 13 • กดปุ่ม 🔊 เพื่อฟังเสียงเจ้าของภาษา
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-8 space-y-6">
+        <!-- Custom SVG Banner: Clapperboard & Vinyl Record -->
+        <figure class="rounded-2xl bg-gradient-to-r from-studio-navy via-studio-indigo to-[#1a224d] p-3 sm:p-4 border border-studio-indigo/30">
+          <svg viewBox="0 0 880 140" class="w-full h-auto" role="img" aria-label="แบนเนอร์กระดานสเลทภาพยนตร์และแผ่นเสียงไวนิล">
+            <!-- Clapperboard Left -->
+            <g transform="translate(46, 20)">
+              <rect x="0" y="22" width="90" height="72" rx="8" fill="#232b59" stroke="#f5b942" stroke-width="2.5" />
+              <g transform="rotate(-10, 0, 22)">
+                <rect x="0" y="4" width="90" height="18" rx="4" fill="#121733" stroke="#f5b942" stroke-width="2" />
+                <polygon points="12,4 24,4 18,22 6,22" fill="#f5b942" />
+                <polygon points="38,4 50,4 44,22 32,22" fill="#f5b942" />
+                <polygon points="64,4 76,4 70,22 58,22" fill="#f5b942" />
+              </g>
+              <text x="45" y="55" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11" font-weight="700" fill="#fef6e4">MOVIES</text>
+              <text x="45" y="75" text-anchor="middle" font-family="Prompt, sans-serif" font-size="13" font-weight="800" fill="#f5b942">1 – 8</text>
+            </g>
+
+            <!-- Center Title Banner -->
+            <g transform="translate(215, 22)">
+              <rect x="0" y="0" width="450" height="96" rx="18" fill="#fef6e4" stroke="#f5b942" stroke-width="2.5" />
+              <text x="225" y="34" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12" font-weight="700" fill="#e85d56" letter-spacing="1.5">VOCABULARY DECK • UNIT 1.2</text>
+              <text x="225" y="62" text-anchor="middle" font-family="Prompt, sans-serif" font-size="22" font-weight="800" fill="#121733">25 ESSENTIAL ADJECTIVES</text>
+              <text x="225" y="83" text-anchor="middle" font-family="Sarabun, sans-serif" font-size="13" fill="#475569">Movies (1–8) • Songs (9–12) • Both Movies &amp; Songs (13–25)</text>
+            </g>
+
+            <!-- Vinyl Record Right -->
+            <g transform="translate(725, 16)">
+              <circle cx="54" cy="54" r="48" fill="#0f172a" stroke="#64748b" stroke-width="2" />
+              <circle cx="54" cy="54" r="36" fill="none" stroke="#334155" stroke-width="1.5" />
+              <circle cx="54" cy="54" r="25" fill="none" stroke="#334155" stroke-width="1.5" />
+              <circle cx="54" cy="54" r="18" fill="#e85d56" />
+              <circle cx="54" cy="54" r="5" fill="#faf7f2" />
+              <text x="54" y="49" text-anchor="middle" font-family="Prompt, sans-serif" font-size="6.5" font-weight="700" fill="#fff">SONGS</text>
+              <text x="54" y="65" text-anchor="middle" font-family="Prompt, sans-serif" font-size="6.5" font-weight="700" fill="#fef6e4">9–12</text>
+            </g>
+          </svg>
+        </figure>
+
+        <!-- Filter Tabs & Search -->
+        <div class="flex flex-col lg:flex-row gap-3 lg:items-center justify-between bg-studio-cream rounded-2xl p-3.5 border border-studio-border">
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="กรองหมวดคำศัพท์">
+            <button type="button" onclick="setVocabFilter('all')" data-vfilter="all" class="vfilter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-studio-navy text-white shadow-sm">All (25)</button>
+            <button type="button" onclick="setVocabFilter('movies')" data-vfilter="movies" class="vfilter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-white text-slate-700 border border-studio-border hover:bg-studio-goldSoft">🎬 Movies Only (1–8)</button>
+            <button type="button" onclick="setVocabFilter('songs')" data-vfilter="songs" class="vfilter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-white text-slate-700 border border-studio-border hover:bg-studio-goldSoft">🎵 Songs Only (9–12)</button>
+            <button type="button" onclick="setVocabFilter('both')" data-vfilter="both" class="vfilter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-white text-slate-700 border border-studio-border hover:bg-studio-goldSoft">🌟 Both (13–25)</button>
+          </div>
+          <div class="relative lg:w-72">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" /></svg>
+            <input id="vocab-search" type="search" oninput="renderVocab()" placeholder="ค้นหาคำศัพท์ (อังกฤษ หรือ ไทย)..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-studio-border bg-white text-sm focus:outline-none focus:ring-2 focus:ring-studio-gold" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-heading font-semibold text-studio-navy">โทนความหมาย:</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-heading font-medium">Positive (เชิงบวก)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-heading font-medium">Negative (เชิงลบ)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-heading font-medium">Neutral (กลาง/ขึ้นกับบริบท)</span>
+          </div>
+          <span id="vocab-count-label" class="font-heading font-semibold text-studio-indigo">แสดง 25 จาก 25 คำ</span>
+        </div>
+
+        <div id="vocab-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="vocab-empty" class="hidden text-center py-10 text-slate-500 font-heading">ไม่พบคำศัพท์ที่ค้นหา กรุณาลองพิมพ์คำอื่นครับ</div>
+      </div>
+    </section>
+
+    <!-- ==================== PART C: SPEAKING MODEL 1 & SUBSTITUTION SIMULATOR ==================== -->
+    <section id="part-c" class="scroll-mt-28 bg-white rounded-3xl border border-studio-border shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-studio-navy to-studio-indigo text-white px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-studio-coral text-white font-heading font-extrabold text-lg flex items-center justify-center shadow">C</span>
+          <div>
+            <div class="text-xs font-heading text-amber-200 uppercase tracking-wider">Part C • Speaking Model 1 &amp; Substitution Simulator</div>
+            <h2 class="font-heading text-xl sm:text-2xl font-bold">บทสนทนาต้นแบบที่ 1 และตัวจำลองสลับหัวข้อบทสนทนา</h2>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-heading text-indigo-100 border border-white/15">
+          Page 14 • Ken &amp; Barbie
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-8 space-y-7">
+        <!-- Interactive Substitution Simulator Tabs -->
+        <div class="rounded-2xl bg-studio-cream border-2 border-studio-indigo/15 p-4 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-heading font-bold text-studio-coral uppercase tracking-wider">🎛️ Interactive Substitution Simulator</div>
+              <h3 class="font-heading text-lg sm:text-xl font-bold text-studio-navy">
+                คลิกสลับหัวข้อทั้ง 4 แบบ เพื่อดูการแทนที่ [1] [2] [3] และฟังเสียงทันที
+              </h3>
+            </div>
+            <button type="button" onclick="playCurrentModel1()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-studio-navy text-studio-goldBright hover:bg-studio-indigo font-heading font-bold text-xs sm:text-sm shadow transition-colors">
+              <span>▶ Play Dialogue (ฟังทั้งบทสนทนา)</span>
+            </button>
+          </div>
+
+          <!-- 4 Topic Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="เลือกหัวข้อบทสนทนาที่ 1">
+            <button type="button" onclick="selectModel1Tab('original')" data-m1tab="original" class="m1-tab px-4 py-2 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-studio-navy text-white shadow-sm">💕 Original (Rom-com)</button>
+            <button type="button" onclick="selectModel1Tab('pop')" data-m1tab="pop" class="m1-tab px-4 py-2 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-white text-slate-700 border border-studio-border hover:bg-studio-goldSoft">🎵 Pop Music</button>
+            <button type="button" onclick="selectModel1Tab('scifi')" data-m1tab="scifi" class="m1-tab px-4 py-2 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-white text-slate-700 border border-studio-border hover:bg-studio-goldSoft">🛸 Sci-Fi TV Series</button>
+            <button type="button" onclick="selectModel1Tab('scary')" data-m1tab="scary" class="m1-tab px-4 py-2 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-white text-slate-700 border border-studio-border hover:bg-studio-goldSoft">👻 Scary Movie</button>
+          </div>
+
+          <!-- Portraits SVG + Live Dynamic Dialogue Bubbles -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <figure class="lg:col-span-4 rounded-2xl bg-white border border-studio-border p-4">
+              <svg viewBox="0 0 340 240" class="w-full h-auto" role="img" aria-label="ภาพตัวละคร Ken และ Barbie สนทนากัน">
+                <rect x="6" y="6" width="328" height="228" rx="16" fill="#f5f0ff" stroke="#212957" stroke-width="2" />
+                <!-- Ken -->
+                <g transform="translate(22, 34)">
+                  <circle cx="60" cy="68" r="50" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.5" />
+                  <path d="M28 108 C30 82 44 76 60 76 C76 76 90 82 92 108 Z" fill="#e85d56" />
+                  <circle cx="60" cy="52" r="19" fill="#ffd8be" />
+                  <path d="M40 50 C40 32 54 26 69 30 C80 34 81 45 78 52 C70 42 54 41 40 50 Z" fill="#f5b942" />
+                  <circle cx="54" cy="52" r="2" fill="#1e293b" /><circle cx="66" cy="52" r="2" fill="#1e293b" />
+                  <path d="M55 60 Q60 64 65 60" fill="none" stroke="#b9584a" stroke-width="2" stroke-linecap="round" />
+                  <rect x="30" y="114" width="60" height="22" rx="11" fill="#2563eb" />
+                  <text x="60" y="129" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11.5" font-weight="700" fill="#fff">Ken</text>
+                </g>
+                <!-- Barbie -->
+                <g transform="translate(198, 34)">
+                  <circle cx="60" cy="68" r="50" fill="#fce7f3" stroke="#ec4899" stroke-width="2.5" />
+                  <path d="M76 40 C92 42 96 62 88 80 C81 76 78 66 74 56 Z" fill="#f5b942" />
+                  <path d="M28 108 C30 82 44 76 60 76 C76 76 90 82 92 108 Z" fill="#ec4899" />
+                  <circle cx="60" cy="52" r="19" fill="#ffd8be" />
+                  <path d="M41 51 C40 32 54 26 70 31 C80 35 81 47 78 54 C70 42 55 41 41 51 Z" fill="#f5b942" />
+                  <circle cx="54" cy="52" r="2" fill="#1e293b" /><circle cx="66" cy="52" r="2" fill="#1e293b" />
+                  <path d="M54 59 Q60 65 66 59" fill="none" stroke="#be185d" stroke-width="2" stroke-linecap="round" />
+                  <rect x="26" y="114" width="68" height="22" rx="11" fill="#db2777" />
+                  <text x="60" y="129" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11.5" font-weight="700" fill="#fff">Barbie</text>
+                </g>
+                <text x="170" y="212" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12" font-weight="700" fill="#212957">Speaking Model 1: Live Substitution</text>
+              </svg>
+              <div id="m1-active-adjs" class="mt-3 pt-3 border-t border-studio-border text-xs space-y-1.5"></div>
+            </figure>
+
+            <div id="model1-dialogue-box" class="lg:col-span-8 space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Thai Grammar Notes -->
+        <div class="rounded-2xl bg-studio-goldSoft/75 border border-studio-gold/35 p-5 sm:p-6 space-y-3.5">
+          <h3 class="font-heading text-lg font-bold text-studio-navy">📘 สรุปไวยากรณ์และสำนวนธรรมชาติจาก Speaking Model 1</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+            <div class="bg-white rounded-xl p-3.5 border border-studio-border space-y-1">
+              <div class="font-en font-bold text-studio-navy">What's so good about it?</div>
+              <p class="text-xs text-slate-600">“มันดีตรงไหนเหรอ?” ใช้ถามให้เพื่อนอธิบายเหตุผลที่ชอบหนังหรือเพลงนั้น</p>
+            </div>
+            <div class="bg-white rounded-xl p-3.5 border border-studio-border space-y-1">
+              <div class="font-en font-bold text-studio-coral">kind of + adjective</div>
+              <p class="text-xs text-slate-600">“ออกจะ... / ก็...อยู่นะ” เช่น <em>kind of entertaining</em> ทำให้คำวิจารณ์ฟังดูเป็นธรรมชาติ</p>
+            </div>
+            <div class="bg-white rounded-xl p-3.5 border border-studio-border space-y-1">
+              <div class="font-en font-bold text-studio-purple">plenty of + plural noun</div>
+              <p class="text-xs text-slate-600">“มี...อีกตั้งเยอะแยะ” หลัง <em>plenty of other</em> ต้องตามด้วยคำนามพหูพจน์เสมอ</p>
+            </div>
+            <div class="bg-white rounded-xl p-3.5 border border-studio-border space-y-1">
+              <div class="font-en font-bold text-rose-700">I just can't get enough of it!</div>
+              <p class="text-xs text-slate-600">“ฉันดู/ฟังเท่าไหร่ก็ไม่เบื่อเลย!” สำนวนยอดฮิตสำหรับแสดงความคลั่งไคล้</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART D: USEFUL PHRASES & EMBEDDED SHORT FILM "THE PRESENT" ==================== -->
+    <section id="part-d" class="scroll-mt-28 bg-white rounded-3xl border border-studio-border shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-studio-navy to-studio-indigo text-white px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-studio-purple text-white font-heading font-extrabold text-lg flex items-center justify-center shadow">D</span>
+          <div>
+            <div class="text-xs font-heading text-amber-200 uppercase tracking-wider">Part D • Useful Phrases &amp; Short Film "The Present"</div>
+            <h2 class="font-heading text-xl sm:text-2xl font-bold">โครงสร้างประโยควิจารณ์หนังและเพลง + ชมหนังสั้นประกอบบทเรียน</h2>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-studio-coral text-white text-xs font-heading font-semibold">
+          ▶ Page 15 • มีคลิปหนังสั้นในหน้านี้
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-8 space-y-8">
+        <!-- ===== PART D1: USEFUL PHRASES ===== -->
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-heading text-lg sm:text-xl font-bold text-studio-navy">
+              D1. โครงสร้างประโยคที่มีประโยชน์ (Useful Phrases for Describing Movies &amp; Songs)
+            </h3>
+            <span class="text-xs font-heading text-studio-teal bg-studio-tealSoft px-3 py-1 rounded-full font-semibold">
+              💡 ทิปไวยากรณ์: ใช้ a/an หน้า adj + คำนามเอกพจน์ และใช้ is/are/was/were ให้ตรงประธาน
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Movies -->
+            <div class="rounded-2xl border border-studio-border bg-studio-cream/70 p-5 space-y-3">
+              <h4 class="font-heading font-bold text-base text-studio-navy flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-studio-goldBright text-studio-navy flex items-center justify-center text-sm">🎬</span>
+                Movies (โครงสร้างสำหรับภาพยนตร์)
+              </h4>
+              <div id="phrases-movies" class="space-y-3"></div>
+            </div>
+
+            <!-- Songs -->
+            <div class="rounded-2xl border border-studio-border bg-studio-cream/70 p-5 space-y-3">
+              <h4 class="font-heading font-bold text-base text-studio-navy flex items-center gap-2">
+                <span class="w-8 h-8 rounded-xl bg-studio-purple text-white flex items-center justify-center text-sm">🎵</span>
+                Songs (โครงสร้างสำหรับเพลง)
+              </h4>
+              <div id="phrases-songs" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- 3 Textbook Examples -->
+          <div class="space-y-3 pt-2">
+            <h4 class="font-heading font-bold text-base text-studio-navy">⭐ ตัวอย่างประโยคจากตำราเรียน (Textbook Examples)</h4>
+            <div id="textbook-examples" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          </div>
+        </div>
+
+        <!-- ===== PART D2: EMBEDDED SHORT FILM "THE PRESENT" (YOUTUBE) ===== -->
+        <div id="part-d-video" class="scroll-mt-28 rounded-3xl bg-gradient-to-br from-studio-navy via-[#1a214a] to-[#281b4d] text-white p-5 sm:p-7 border-2 border-studio-goldBright/60 shadow-xl space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-studio-coral text-white font-heading font-bold text-xs">
+                🎬 Part D2 • Short Film Cinema Screen
+              </span>
+              <h3 class="font-heading text-xl sm:text-2xl font-extrabold text-studio-goldBright mt-2">
+                ชมหนังสั้น "The Present" (CGI Awarded Short Film, 2014)
+              </h3>
+            </div>
+            <a href="https://www.youtube.com/watch?v=3XA0bB79oGc" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-xs sm:text-sm font-heading font-semibold text-amber-200 transition-colors">
+              <span>📺 เปิดดูบน YouTube โดยตรง (หากวิดีโอไม่เล่น)</span>
+            </a>
+          </div>
+
+          <!-- Responsive 16:9 YouTube Embed -->
+          <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border-2 border-white/15 shadow-2xl">
+            <iframe
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/3XA0bB79oGc?rel=0"
+              title="The Present - CGI Awarded short film (2014)"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <!-- Film Info Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+              <div class="text-amber-300 font-heading font-semibold text-xs">ชื่อเรื่อง (Title)</div>
+              <div class="font-heading font-bold text-white mt-0.5">The Present (2014)</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+              <div class="text-amber-300 font-heading font-semibold text-xs">ผู้สร้าง (Creator)</div>
+              <div class="font-heading font-bold text-white mt-0.5">Filmakademie Baden-Württemberg</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+              <div class="text-amber-300 font-heading font-semibold text-xs">ความยาว (Duration)</div>
+              <div class="font-heading font-bold text-white mt-0.5">4 นาที 19 วินาที</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5">
+              <div class="text-amber-300 font-heading font-semibold text-xs">รางวัล (Recognition)</div>
+              <div class="font-heading font-bold text-white mt-0.5">ฉายกว่า 180 เทศกาล • ชนะกว่า 50 รางวัล</div>
+            </div>
+          </div>
+
+          <p class="text-sm text-indigo-100/95 bg-white/5 rounded-2xl p-4 border border-white/10 leading-relaxed">
+            <strong class="text-studio-goldBright font-heading">เรื่องย่อ (Synopsis):</strong> เรื่องราวของเด็กชายที่เอาแต่เล่นวิดีโอเกมในบ้านตลอดเวลา จนกระทั่งคุณแม่มอบของขวัญสุดพิเศษเป็นลูกสุนัขตัวน้อยให้ ตอนแรกเขาดูไม่ค่อยพอใจนัก แต่ความร่าเริงและไม่ยอมแพ้ของเจ้าลูกสุนัขค่อยๆ เปลี่ยนมุมมองของเขา และนำไปสู่ตอนจบที่ซาบซึ้งกินใจเกินคาด
+          </p>
+
+          <!-- Guided Speaking Practice Box after watching -->
+          <div class="rounded-2xl bg-white text-slate-800 p-5 sm:p-6 space-y-5">
+            <div>
+              <div class="text-xs font-heading font-bold text-studio-coral uppercase tracking-wider">🎙️ Guided Speaking Practice (ฝึกพูดหลังชมหนังสั้น)</div>
+              <h4 class="font-heading text-lg font-bold text-studio-navy mt-0.5">
+                คำคุณศัพท์แนะนำและตัวอย่างประโยครีวิว "The Present"
+              </h4>
+            </div>
+
+            <!-- Click-to-listen Recommended Adjectives -->
+            <div class="space-y-2">
+              <div class="text-xs font-heading font-semibold text-slate-500">คลิกที่คำคุณศัพท์เพื่อฟังเสียงและฝึกออกเสียงตาม:</div>
+              <div id="the-present-adjs" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- 3 Sample Model Sentences -->
+            <div id="the-present-samples" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PART E: SPEAKING MODEL 2 & PAIR ROLE-PLAY GUIDE ==================== -->
+    <section id="part-e" class="scroll-mt-28 bg-white rounded-3xl border border-studio-border shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-studio-navy to-studio-indigo text-white px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-2xl bg-studio-goldBright text-studio-navy font-heading font-extrabold text-lg flex items-center justify-center shadow">E</span>
+          <div>
+            <div class="text-xs font-heading text-amber-200 uppercase tracking-wider">Part E • Speaking Model 2 &amp; Pair Role-Play Guide</div>
+            <h2 class="font-heading text-xl sm:text-2xl font-bold">บทสนทนาต้นแบบที่ 2: ชวนเพื่อนดูหนังและเตรียมอัดไฟล์คู่ MP4</h2>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-heading text-indigo-100 border border-white/15">
+          Page 16 • Barbie &amp; Ken
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-8 space-y-8">
+        <!-- SVG Illustration: Barbie & Ken + Wonka & Meg 2 -->
+        <figure class="rounded-2xl border border-studio-border bg-gradient-to-r from-pink-50 via-purple-50 to-sky-50 p-4">
+          <svg viewBox="0 0 880 190" class="w-full h-auto" role="img" aria-label="Barbie และ Ken คุยกันเรื่องหนัง Wonka และ Meg 2">
+            <rect x="8" y="8" width="864" height="174" rx="18" fill="#efe9fa" />
+            <!-- Barbie -->
+            <g transform="translate(42, 18)">
+              <circle cx="64" cy="68" r="54" fill="#fce7f3" stroke="#ec4899" stroke-width="3" />
+              <path d="M36 112 C40 86 52 80 64 80 C76 80 88 86 92 112 Z" fill="#f472b6" />
+              <circle cx="64" cy="54" r="20" fill="#ffd8be" />
+              <path d="M44 54 C44 34 58 28 74 33 C84 37 86 48 82 56 C74 44 58 43 44 54 Z" fill="#f5b942" />
+              <rect x="24" y="124" width="80" height="24" rx="12" fill="#ec4899" />
+              <text x="64" y="140" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12" font-weight="700" fill="#fff">Barbie</text>
+            </g>
+            <!-- Wonka Poster -->
+            <g transform="translate(216, 22)">
+              <rect x="0" y="0" width="180" height="144" rx="14" fill="#4c1d95" stroke="#f5b942" stroke-width="3" />
+              <text x="90" y="48" text-anchor="middle" font-size="24">🎩🍫</text>
+              <text x="90" y="84" text-anchor="middle" font-family="Prompt, sans-serif" font-size="21" font-weight="800" fill="#fde68a">WONKA</text>
+              <text x="90" y="108" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11" fill="#f9a8d4">Fantasy Film</text>
+              <text x="90" y="128" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11" fill="#e9d5ff">Saturday • 6:00 PM</text>
+            </g>
+            <!-- Deal Badge -->
+            <g transform="translate(414, 62)">
+              <circle cx="26" cy="30" r="26" fill="#121733" stroke="#f5b942" stroke-width="2.5" />
+              <text x="26" y="34" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11" font-weight="800" fill="#f5b942">DEAL!</text>
+            </g>
+            <!-- Meg 2 Poster -->
+            <g transform="translate(484, 22)">
+              <rect x="0" y="0" width="180" height="144" rx="14" fill="#0f3d5e" stroke="#38bdf8" stroke-width="3" />
+              <text x="90" y="48" text-anchor="middle" font-size="24">🦈🌊</text>
+              <text x="90" y="82" text-anchor="middle" font-family="Prompt, sans-serif" font-size="19" font-weight="800" fill="#fff">MEG 2</text>
+              <text x="90" y="100" text-anchor="middle" font-family="Prompt, sans-serif" font-size="10.5" fill="#bae6fd">THE TRENCH</text>
+              <text x="90" y="126" text-anchor="middle" font-family="Prompt, sans-serif" font-size="11" fill="#e0f2fe">Action • Next Sunday</text>
+            </g>
+            <!-- Ken -->
+            <g transform="translate(710, 18)">
+              <circle cx="64" cy="68" r="54" fill="#dbeafe" stroke="#0284c7" stroke-width="3" />
+              <path d="M36 112 C40 86 52 80 64 80 C76 80 88 86 92 112 Z" fill="#e85d56" />
+              <circle cx="64" cy="54" r="20" fill="#ffd8be" />
+              <path d="M44 52 C44 33 58 28 74 32 C84 35 85 47 82 54 C74 43 58 41 44 52 Z" fill="#f5b942" />
+              <rect x="24" y="124" width="80" height="24" rx="12" fill="#0284c7" />
+              <text x="64" y="140" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12" font-weight="700" fill="#fff">Ken</text>
+            </g>
+          </svg>
+        </figure>
+
+        <!-- Chat-style Full Dialogue -->
+        <div class="rounded-3xl border border-studio-border bg-gradient-to-b from-purple-50/70 via-white to-sky-50/60 overflow-hidden shadow-inner">
+          <div class="bg-studio-navy text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              <span class="font-heading font-semibold text-sm sm:text-base">Barbie &amp; Ken — Movie Night Chat (19 ประโยค)</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-toggle-th-chat" onclick="toggleChatTranslations()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-heading font-medium text-indigo-100 border border-white/15">
+                🇹🇭 ซ่อนคำแปลไทย (ท้าทายตนเอง)
+              </button>
+              <button type="button" onclick="playModel2Dialogue()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-studio-goldBright text-studio-navy hover:bg-amber-300 font-heading font-bold text-xs sm:text-sm shadow">
+                ▶ Play Full Dialogue
+              </button>
+              <button type="button" onclick="stopSpeech()" class="px-3 py-1.5 rounded-xl bg-studio-coral text-white hover:bg-rose-600 font-heading font-semibold text-xs">
+                ⏹ หยุด
+              </button>
+            </div>
+          </div>
+          <div id="model2-chat" class="p-4 sm:p-6 space-y-3 max-h-[560px] overflow-y-auto"></div>
+        </div>
+
+        <!-- Key Conversational Expressions Table -->
+        <div class="space-y-3">
+          <h3 class="font-heading text-lg font-bold text-studio-navy">💬 ตารางสำนวนสนทนาธรรมชาติ (Key Conversational Expressions)</h3>
+          <div class="overflow-x-auto rounded-2xl border border-studio-border">
+            <table class="w-full min-w-[620px] text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-studio-navy text-white font-heading text-xs sm:text-sm">
+                  <th class="px-4 py-3 font-semibold w-[30%]">Expression</th>
+                  <th class="px-4 py-3 font-semibold w-[26%]">ความหมายภาษาไทย</th>
+                  <th class="px-4 py-3 font-semibold w-[34%]">วิธีนำไปใช้พูดจริง</th>
+                  <th class="px-3 py-3 font-semibold text-center w-[10%]">ฟังเสียง</th>
+                </tr>
+              </thead>
+              <tbody id="expressions-tbody" class="divide-y divide-studio-border bg-white text-slate-700"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Cinema Friends SVG + Pair Role-Play & MP4 Recording Preparation Box -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <figure class="lg:col-span-5 rounded-2xl border border-studio-border bg-gradient-to-b from-teal-100/80 to-cyan-50 p-4">
+            <svg viewBox="0 0 460 230" class="w-full h-auto" role="img" aria-label="เพื่อนๆ ดูหนังพร้อมแว่น 3 มิติ ป๊อปคอร์น และน้ำอัดลม">
+              <rect x="6" y="6" width="448" height="218" rx="16" fill="#99dce3" />
+              <rect x="34" y="128" width="392" height="74" rx="16" fill="#7c5338" />
+              <rect x="48" y="146" width="364" height="46" rx="10" fill="#9a6b4c" />
+              <!-- Friend 1 (3D Glasses) -->
+              <g transform="translate(76, 56)">
+                <circle cx="36" cy="40" r="20" fill="#fde2cc" />
+                <path d="M16 38 C16 20 30 16 46 22 C52 25 54 34 50 40 Z" fill="#1e293b" />
+                <rect x="16" y="32" width="40" height="14" rx="3" fill="#fff" stroke="#334155" stroke-width="1.5" />
+                <rect x="19" y="35" width="14" height="8" fill="#2563eb" />
+                <rect x="39" y="35" width="14" height="8" fill="#dc2626" />
+                <path d="M14 82 C16 62 26 56 36 56 C46 56 56 62 58 82 Z" fill="#e85d56" />
+              </g>
+              <!-- Friend 2 (Popcorn) -->
+              <g transform="translate(194, 52)">
+                <circle cx="36" cy="42" r="21" fill="#f7cfa8" />
+                <path d="M15 38 C15 18 30 14 48 20 C54 24 56 34 52 40 Z" fill="#4a3728" />
+                <path d="M12 86 C14 64 26 58 36 58 C46 58 58 64 60 86 Z" fill="#6d5ce7" />
+                <polygon points="48,54 74,54 69,86 53,86" fill="#fff" stroke="#dc2626" stroke-width="2" />
+                <circle cx="57" cy="49" r="6" fill="#fef08a" /><circle cx="66" cy="48" r="6" fill="#fde047" />
+              </g>
+              <!-- Friend 3 (Soda) -->
+              <g transform="translate(312, 56)">
+                <circle cx="36" cy="40" r="20" fill="#c68652" />
+                <circle cx="26" cy="26" r="11" fill="#1f2937" /><circle cx="46" cy="26" r="11" fill="#1f2937" />
+                <path d="M14 82 C16 62 26 56 36 56 C46 56 56 62 58 82 Z" fill="#147a74" />
+                <polygon points="-14,54 4,54 1,84 -11,84" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+                <line x1="-5" y1="54" x2="-2" y2="38" stroke="#f5b942" stroke-width="3" />
+              </g>
+              <rect x="96" y="16" width="268" height="28" rx="14" fill="#121733" />
+              <text x="230" y="34" text-anchor="middle" font-family="Prompt, sans-serif" font-size="12" font-weight="700" fill="#f5b942">🍿 Pair Role-Play &amp; MP4 Studio</text>
+            </svg>
+          </figure>
+
+          <div class="lg:col-span-7 rounded-2xl border-2 border-studio-gold/45 bg-studio-goldSoft/65 p-5 sm:p-6 space-y-3.5">
+            <div class="text-xs font-heading font-bold text-studio-coral uppercase tracking-wider">Pair Role-Play &amp; MP4 Recording Checklist</div>
+            <h3 class="font-heading text-lg font-bold text-studio-navy">เช็กลิสต์เตรียมพร้อมก่อนอัดไฟล์คู่ MP4 ส่งงาน</h3>
+            <div class="space-y-2 text-sm" id="prep-checklist">
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-studio-border cursor-pointer">
+                <input type="checkbox" class="prep-cb mt-1 w-4 h-4 accent-studio-navy rounded shrink-0" />
+                <span><strong>การออกเสียงและน้ำเสียง (Pronunciation &amp; Intonation):</strong> ซ้อมกดปุ่ม 🔊 ให้คล่อง ใส่อารมณ์สูง–ต่ำตามบริบท</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-studio-border cursor-pointer">
+                <input type="checkbox" class="prep-cb mt-1 w-4 h-4 accent-studio-navy rounded shrink-0" />
+                <span><strong>คำศัพท์และโครงสร้างครบ:</strong> ใช้คำคุณศัพท์จาก Unit 1.2 อย่างน้อย <strong>4 คำ</strong> + โครงสร้างประโยคจาก Part D อย่างน้อย <strong>2 ประโยค</strong></span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-studio-border cursor-pointer">
+                <input type="checkbox" class="prep-cb mt-1 w-4 h-4 accent-studio-navy rounded shrink-0" />
+                <span><strong>ความชัดเจนของไฟล์ MP4:</strong> อัดเป็นไฟล์ MP4 ได้ยินเสียงคู่หูทั้ง 2 คนชัดเจน อัปโหลดขึ้น Drive/YouTube แล้วเปิดสิทธิ์แชร์ให้ผู้สอนดูได้</span>
+              </label>
+            </div>
+            <div id="prep-status" class="text-xs font-heading font-semibold text-studio-indigo text-right">เตรียมพร้อมแล้ว 0 / 3 ข้อ</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FINAL BOTTOM CTA BANNER ==================== -->
+    <section class="rounded-3xl bg-gradient-to-br from-studio-navy via-studio-indigo to-[#2b1a52] text-white p-7 sm:p-10 shadow-xl border-2 border-studio-goldBright/60 text-center space-y-5">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-studio-goldBright/20 text-studio-goldBright border border-studio-goldBright/40 font-heading font-semibold text-xs sm:text-sm">
+        🏆 Ready for Your Pair Mission?
+      </div>
+      <h2 class="font-heading text-2xl sm:text-3xl font-extrabold">
+        พร้อมเข้าสู่ใบงานเกมจับคู่และส่งคลิป MP4 แล้วหรือยัง?
+      </h2>
+      <p class="max-w-2xl mx-auto text-sm sm:text-base text-indigo-100 leading-relaxed">
+        คลิกปุ่มด้านล่างเพื่อเข้าทำใบงานเกมจับคู่ <strong>Entertainment Quest</strong> ครบทุกภารกิจ (M1–M5) พร้อมกรอกชื่อ–รหัสนักศึกษาทั้งคู่และแนบลิงก์ไฟล์ <strong>MP4</strong> ส่งอาจารย์ได้เลยครับ
+      </p>
+      <div class="pt-1">
+        <a href="worksheet-7dec2026.html" class="cta-glow inline-flex items-center justify-center gap-2.5 px-7 sm:px-9 py-4 rounded-2xl bg-gradient-to-r from-studio-goldBright via-amber-400 to-studio-coral text-studio-navy font-heading font-extrabold text-base sm:text-lg hover:brightness-110 transition-all shadow-xl">
+          <span>🎮 เข้าสู่ใบงานเกมจับคู่ &amp; แนบลิงก์ส่งไฟล์ MP4</span>
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-studio-navy text-indigo-100 border-t-4 border-studio-goldBright mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 text-center sm:text-left flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="font-heading font-bold text-base text-white">
+          รายวิชา SU002002 (SU202) Section 3212 — English for International Communication
+        </div>
+        <p class="text-sm text-amber-200/95">
+          การสอนชดเชย วันจันทร์ที่ 7 ธันวาคม 2569 • อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์
+        </p>
+      </div>
+      <div class="text-xs sm:text-sm text-indigo-200/90 md:text-right">
+        <div>มหาวิทยาลัยศิลปากร (Silpakorn University)</div>
+        <div class="text-xs text-indigo-300/75 mt-0.5">Unit 1.2 SPEAKING — Talking About Movies &amp; Songs</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button type="button" id="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" aria-label="เลื่อนกลับด้านบนสุด" class="hidden fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-studio-navy text-studio-goldBright shadow-xl border-2 border-studio-goldBright/60 hover:bg-studio-indigo flex items-center justify-center">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
+  </button>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. WEB SPEECH API PRONUNCIATION ENGINE (US / UK + 0.85x / 1.0x)
+    // =========================================================================
+    let speechAccent = "en-US";
+    let speechRate = 1.0;
+    let isSequencePlaying = false;
+    let sequenceAbortFlag = false;
+    let activeHighlightEl = null;
+
+    function getSelectedVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const target = speechAccent.toLowerCase();
+      return (
+        voices.find((v) => v.lang && v.lang.toLowerCase() === target && /Google|Natural|Samantha|Daniel|Aria/i.test(v.name)) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase() === target) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en")) ||
+        null
+      );
+    }
+
+    function setAccent(acc) {
+      speechAccent = acc;
+      const us = document.getElementById("btn-accent-us");
+      const gb = document.getElementById("btn-accent-gb");
+      if (us && gb) {
+        us.className = acc === "en-US"
+          ? "px-2 py-1 rounded-lg text-[11px] font-heading font-bold bg-studio-goldBright text-studio-navy transition-colors"
+          : "px-2 py-1 rounded-lg text-[11px] font-heading font-semibold text-indigo-100 hover:text-white transition-colors";
+        gb.className = acc === "en-GB"
+          ? "px-2 py-1 rounded-lg text-[11px] font-heading font-bold bg-studio-goldBright text-studio-navy transition-colors"
+          : "px-2 py-1 rounded-lg text-[11px] font-heading font-semibold text-indigo-100 hover:text-white transition-colors";
+      }
+      document.querySelectorAll(".mobile-accent-label").forEach((el) => {
+        el.textContent = acc === "en-US" ? "US" : "UK";
+      });
+      showToast(`เปลี่ยนสำเนียงเสียงเป็น ${acc === "en-US" ? "American English (US)" : "British English (UK)"}`, 1800);
+    }
+
+    function toggleAccentMobile() {
+      setAccent(speechAccent === "en-US" ? "en-GB" : "en-US");
+    }
+
+    function toggleSpeechSpeed() {
+      speechRate = speechRate === 1.0 ? 0.85 : 1.0;
+      const lbl = speechRate === 1.0 ? "1.0x" : "0.85x ช้า";
+      const d = document.getElementById("speech-speed-label");
+      if (d) d.textContent = lbl;
+      document.querySelectorAll(".mobile-speed-label").forEach((el) => { el.textContent = lbl; });
+      showToast(`ปรับความเร็วเสียงเป็น ${lbl}`, 1600);
+    }
+
+    function showToast(msg, autoHideMs = 0) {
+      const box = document.getElementById("toast-box");
+      const txt = document.getElementById("toast-message");
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove("hidden");
+      if (autoHideMs > 0) {
+        setTimeout(() => { if (!isSequencePlaying) box.classList.add("hidden"); }, autoHideMs);
+      }
+    }
+
+    function hideToast() {
+      const box = document.getElementById("toast-box");
+      if (box) box.classList.add("hidden");
+    }
+
+    function clearSpeakingHighlight() {
+      if (activeHighlightEl) {
+        activeHighlightEl.classList.remove("speaking-active");
+        activeHighlightEl = null;
+      }
+    }
+
+    function stopSpeech() {
+      sequenceAbortFlag = true;
+      isSequencePlaying = false;
+      clearSpeakingHighlight();
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      hideToast();
+    }
+
+    function speakText(text, triggerEl = null, pitch = 1.0, onDone = null) {
+      if (!("speechSynthesis" in window)) {
+        showToast("เบราว์เซอร์นี้ไม่รองรับเสียงอ่านอัตโนมัติ", 3000);
+        if (onDone) onDone();
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        clearSpeakingHighlight();
+        const utter = new SpeechSynthesisUtterance(text);
+        const voice = getSelectedVoice();
+        if (voice) utter.voice = voice;
+        utter.lang = speechAccent;
+        utter.rate = speechRate;
+        utter.pitch = pitch;
+
+        if (triggerEl) {
+          const card = triggerEl.closest("[data-speak-target]") || triggerEl;
+          card.classList.add("speaking-active");
+          activeHighlightEl = card;
+        }
+        utter.onend = () => {
+          clearSpeakingHighlight();
+          if (!isSequencePlaying) hideToast();
+          if (onDone) onDone();
+        };
+        utter.onerror = () => {
+          clearSpeakingHighlight();
+          if (!isSequencePlaying) hideToast();
+          if (onDone) onDone();
+        };
+        showToast(`🔊 ${text.length > 50 ? text.slice(0, 50) + "..." : text}`);
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        if (onDone) onDone();
+      }
+    }
+
+    function playDialogueSequence(items, getEl) {
+      if (!("speechSynthesis" in window)) {
+        showToast("เบราว์เซอร์นี้ไม่รองรับเสียงอ่านอัตโนมัติ", 3000);
+        return;
+      }
+      stopSpeech();
+      sequenceAbortFlag = false;
+      isSequencePlaying = true;
+      let i = 0;
+      const next = () => {
+        if (sequenceAbortFlag || i >= items.length) {
+          isSequencePlaying = false;
+          clearSpeakingHighlight();
+          hideToast();
+          return;
+        }
+        const item = items[i];
+        const el = getEl ? getEl(i) : null;
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        const pitch = item.speaker === "Barbie" ? 1.12 : 0.92;
+        i++;
+        speakText(item.speak || item.text, el, pitch, () => {
+          if (!sequenceAbortFlag) setTimeout(next, 240);
+        });
+      };
+      next();
+    }
+
+    // =========================================================================
+    // 2. LESSON DATA (FAITHFUL TO UNIT 1.2 PDF)
+    // =========================================================================
+    const WARMUP_DATA = [
+      {
+        num: 1,
+        q: "What is your favorite movie genre? Why do you like it?",
+        qTh: "แนวภาพยนตร์ที่คุณชอบมากที่สุดคือแนวไหน และทำไมถึงชอบ?",
+        tip: "คำศัพท์แนะนำ: comedy, action, sci-fi, rom-com, horror, hilarious, thrilling",
+        sampleEn: "Personally, I think comedy is my favorite movie genre because it is hilarious and entertaining.",
+        sampleTh: "โดยส่วนตัวแล้ว ฉันคิดว่าหนังตลกคือแนวที่ชอบที่สุด เพราะมันฮามากและสนุกเพลิดเพลิน"
+      },
+      {
+        num: 2,
+        q: "Are action movies better than comedies? Why? Why not?",
+        qTh: "หนังแอ็กชันดีกว่าหนังตลกหรือไม่ เพราะอะไร?",
+        tip: "คำศัพท์แนะนำ: In my opinion, thrilling, exceptional special effects, predictable",
+        sampleEn: "In my opinion, action movies are better because they are thrilling, although some of them are predictable.",
+        sampleTh: "ในความคิดเห็นของฉัน หนังแอ็กชันดีกว่าเพราะน่าตื่นเต้นเร้าใจ แม้ว่าบางเรื่องจะเดาทางได้ง่ายก็ตาม"
+      },
+      {
+        num: 3,
+        q: "Do you think watching movies and TV series can help improve your English language skills? How?",
+        qTh: "คุณคิดว่าการดูหนังและซีรีส์ช่วยพัฒนาภาษาอังกฤษได้ไหม และช่วยได้อย่างไร?",
+        tip: "คำศัพท์แนะนำ: natural expressions, listening skills, pronunciation, subtitles",
+        sampleEn: "Yes, definitely! Because watching TV series helps me learn natural expressions and improve my pronunciation.",
+        sampleTh: "ได้แน่นอนครับ เพราะการดูซีรีส์ช่วยให้ฉันเรียนรู้สำนวนธรรมชาติและพัฒนาการออกเสียงของตัวเอง"
+      }
+    ];
+
+    const VOCAB_DATA = [
+      { id: 1, word: "scary", read: "สแก-รี่", cat: "movies", thai: "น่ากลัว", sentiment: "neutral", exEn: "That horror movie was really scary.", exTh: "หนังสยองขวัญเรื่องนั้นน่ากลัวมาก" },
+      { id: 2, word: "dramatic", read: "ดระ-แม-ติก", cat: "movies", thai: "ดราม่า / เข้มข้นสะเทือนอารมณ์", sentiment: "neutral", exEn: "The ending of the movie was so dramatic.", exTh: "ตอนจบของหนังเรื่องนี้เข้มข้นสะเทือนอารมณ์มาก" },
+      { id: 3, word: "silly", read: "ซิล-ลี่", cat: "movies", thai: "ตลกเบาสมอง / ไร้สาระแบบน่ารัก", sentiment: "neutral", exEn: "The plot is quite silly but kind of entertaining.", exTh: "เนื้อเรื่องออกจะตลกเบาสมองแต่ก็สนุกเพลิดเพลินดี" },
+      { id: 4, word: "hilarious", read: "ฮิ-แล-เรียส", cat: "movies", thai: "ตลกขบขันมาก / ฮามาก", sentiment: "positive", exEn: "We laughed a lot because the comedy was hilarious.", exTh: "พวกเราหัวเราะกันหนักมากเพราะหนังตลกเรื่องนี้ฮามาก" },
+      { id: 5, word: "thrilling", read: "ธริล-ลิ่ง", cat: "movies", thai: "น่าตื่นเต้นเร้าใจ", sentiment: "positive", exEn: "Action movies are exciting and thrilling.", exTh: "หนังแอ็กชันนั้นตื่นเต้นและเร้าใจ" },
+      { id: 6, word: "tragic", read: "แทร-จิก", cat: "movies", thai: "น่าเศร้าสลด / โศกนาฏกรรม", sentiment: "neutral", exEn: "It is a tragic love story that made everyone cry.", exTh: "มันเป็นเรื่องราวความรักที่น่าเศร้าสลดจนทุกคนร้องไห้" },
+      { id: 7, word: "predictable", read: "พริ-ดิก-ทะ-เบิล", cat: "movies", thai: "เดาทางได้ง่าย", sentiment: "negative", exEn: "Most action films are predictable.", exTh: "หนังแอ็กชันส่วนใหญ่เดาทางได้ง่าย" },
+      { id: 8, word: "futuristic", read: "ฟิว-เชอ-ริส-ติก", cat: "movies", thai: "ล้ำสมัย / แนวโลกอนาคต", sentiment: "positive", exEn: "I love futuristic cities in sci-fi movies.", exTh: "ฉันชอบเมืองล้ำสมัยแนวโลกอนาคตในหนังไซไฟ" },
+      { id: 9, word: "catchy", read: "แคท-ชี่", cat: "songs", thai: "ติดหู / ร้องตามง่าย", sentiment: "positive", exEn: "This pop song has catchy lyrics.", exTh: "เพลงป๊อปเพลงนี้มีเนื้อร้องติดหู" },
+      { id: 10, word: "upbeat", read: "อัพ-บีท", cat: "songs", thai: "จังหวะสนุกสนานคึกคัก", sentiment: "positive", exEn: "I like listening to upbeat songs in the morning.", exTh: "ฉันชอบฟังเพลงจังหวะสนุกสนานคึกคักตอนเช้า" },
+      { id: 11, word: "relaxing", read: "ริ-แล็ก-ซิ่ง", cat: "songs", thai: "ผ่อนคลายสบายใจ", sentiment: "positive", exEn: "Soft jazz music is very relaxing.", exTh: "ดนตรีแจ๊สเบาๆ ช่วยให้ผ่อนคลายสบายใจมาก" },
+      { id: 12, word: "groovy", read: "กรู๊ฟ-วี่", cat: "songs", thai: "จังหวะโยกตามได้ / เท่มีสไตล์", sentiment: "positive", exEn: "That funk band has a really groovy rhythm.", exTh: "วงฟังก์วงนั้นมีจังหวะโยกตามได้เท่มีสไตล์มาก" },
+      { id: 13, word: "first-rate", read: "เฟิร์ส-เรท", cat: "both", thai: "ยอดเยี่ยมระดับแนวหน้า", sentiment: "positive", exEn: "Jenna Ortega is such a first-rate actress.", exTh: "เจนน่า ออร์เทก้าเป็นนักแสดงที่ยอดเยี่ยมระดับแนวหน้า" },
+      { id: 14, word: "award-winning", read: "อะ-วอร์ด-วิน-นิ่ง", cat: "both", thai: "ได้รับรางวัลการันตี", sentiment: "positive", exEn: "The Present is an award-winning short film.", exTh: "The Present เป็นหนังสั้นที่ได้รับรางวัลการันตี" },
+      { id: 15, word: "exceptional", read: "อิค-เซ็ป-ชะ-เนิล", cat: "both", thai: "ยอดเยี่ยมเป็นพิเศษ / เหนือชั้น", sentiment: "positive", exEn: "The series has exceptional special effects.", exTh: "ซีรีส์เรื่องนี้มีสเปเชียลเอฟเฟกต์ที่เหนือชั้น" },
+      { id: 16, word: "emotional", read: "อิ-โม-ชะ-เนิล", cat: "both", thai: "ซาบซึ้ง / กระตุ้นอารมณ์", sentiment: "positive", exEn: "This film left me feeling emotional.", exTh: "หนังเรื่องนี้ทำให้ฉันรู้สึกซาบซึ้งกินใจ" },
+      { id: 17, word: "annoying", read: "อะ-นอย-อิ้ง", cat: "both", thai: "น่ารำคาญ", sentiment: "negative", exEn: "The background sound in that ad is annoying.", exTh: "เสียงประกอบในโฆษณานั้นน่ารำคาญมาก" },
+      { id: 18, word: "dull", read: "ดัล", cat: "both", thai: "น่าเบื่อ / จืดชืด", sentiment: "negative", exEn: "The storyline was dull, so I stopped watching.", exTh: "เนื้อเรื่องมันน่าเบื่อจืดชืด ฉันเลยเลิกดู" },
+      { id: 19, word: "touching", read: "ทัช-ชิ่ง", cat: "both", thai: "ซาบซึ้งกินใจ", sentiment: "positive", exEn: "The story about the boy and the puppy is so touching.", exTh: "เรื่องราวของเด็กชายกับลูกสุนัขซาบซึ้งกินใจมาก" },
+      { id: 20, word: "unforgettable", read: "อัน-เฟอร์-เก็ท-ทะ-เบิล", cat: "both", thai: "น่าจดจำ / ลืมไม่ลง", sentiment: "positive", exEn: "The characters in that film are unforgettable.", exTh: "ตัวละครในหนังเรื่องนั้นน่าจดจำจนลืมไม่ลง" },
+      { id: 21, word: "fascinating", read: "แฟส-ซิ-เน-ติ้ง", cat: "both", thai: "น่าหลงใหล / น่าทึ่ง", sentiment: "positive", exEn: "There are plenty of other fascinating romances.", exTh: "ยังมีหนังรักที่น่าหลงใหลอีกตั้งหลายเรื่อง" },
+      { id: 22, word: "memorable", read: "เม็ม-มะ-ระ-เบิล", cat: "both", thai: "น่าจดจำ / ประทับใจ", sentiment: "positive", exEn: "The concert was a truly memorable night.", exTh: "คอนเสิร์ตนั้นเป็นค่ำคืนที่น่าจดจำประทับใจจริงๆ" },
+      { id: 23, word: "incredible", read: "อิน-เคร-ดิ-เบิล", cat: "both", thai: "เหลือเชื่อ / สุดยอดมาก", sentiment: "positive", exEn: "The lead singer has an incredible voice.", exTh: "นักร้องนำมีเสียงร้องที่ยอดเยี่ยมเหลือเชื่อ" },
+      { id: 24, word: "disappointing", read: "ดิส-อะ-พอยน์-ติ้ง", cat: "both", thai: "น่าผิดหวัง", sentiment: "negative", exEn: "The sequel was a bit disappointing.", exTh: "ภาคต่อน่าผิดหวังไปหน่อย" },
+      { id: 25, word: "entertaining", read: "เอ็น-เทอร์-เทน-นิ่ง", cat: "both", thai: "สนุกสนานเพลิดเพลิน", sentiment: "positive", exEn: "Wonka is so fantastic and entertaining!", exTh: "เรื่อง Wonka ทั้งมหัศจรรย์และสนุกสนานเพลิดเพลินมาก!" }
+    ];
+
+    const MODEL1_TABS = {
+      original: {
+        slot1: "watching that rom-com",
+        slot2: "stars my favorite actor and actress. The plot is quite silly but kind of entertaining.",
+        slot2Html: `stars my favorite actor and actress. The plot is quite <mark class="px-1 rounded bg-amber-200 font-bold">silly</mark> but kind of <mark class="px-1 rounded bg-amber-200 font-bold">entertaining</mark>.`,
+        slot3: "fascinating feel-good romances",
+        slot3Html: `<mark class="px-1 rounded bg-amber-200 font-bold">fascinating</mark> feel-good romances`,
+        adjs: ["silly", "entertaining", "fascinating"]
+      },
+      pop: {
+        slot1: "listening to that song",
+        slot2: "has catchy lyrics. I couldn't stop singing along to the music.",
+        slot2Html: `has <mark class="px-1 rounded bg-amber-200 font-bold">catchy</mark> lyrics. I couldn't stop singing along to the music.`,
+        slot3: "great bands",
+        slot3Html: `<mark class="px-1 rounded bg-amber-200 font-bold">great</mark> bands`,
+        adjs: ["catchy", "great"]
+      },
+      scifi: {
+        slot1: "binge-watching that series",
+        slot2: "has exceptional special effects. It is also an award-winning TV series.",
+        slot2Html: `has <mark class="px-1 rounded bg-amber-200 font-bold">exceptional</mark> special effects. It is also an <mark class="px-1 rounded bg-amber-200 font-bold">award-winning</mark> TV series.`,
+        slot3: "first-rate TV series",
+        slot3Html: `<mark class="px-1 rounded bg-amber-200 font-bold">first-rate</mark> TV series`,
+        adjs: ["exceptional", "award-winning", "first-rate"]
+      },
+      scary: {
+        slot1: "going back to that horror film",
+        slot2: "has incredible suspense. The characters are unforgettable, too.",
+        slot2Html: `has <mark class="px-1 rounded bg-amber-200 font-bold">incredible</mark> suspense. The characters are <mark class="px-1 rounded bg-amber-200 font-bold">unforgettable</mark>, too.`,
+        slot3: "haunting films",
+        slot3Html: `<mark class="px-1 rounded bg-amber-200 font-bold">haunting</mark> films`,
+        adjs: ["incredible", "unforgettable", "haunting"]
+      }
+    };
+
+    const MOVIE_PHRASES = [
+      { template: `I find the storyline to be <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">[adjective]</span> and <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">[adjective]</span>.`, ex: "I find the storyline to be touching and emotional.", th: "ฉันรู้สึกว่าเนื้อเรื่องมัน [คุณศัพท์ 1] และ [คุณศัพท์ 2]" },
+      { template: `The special effects were <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">[adjective]</span> and added to the overall experience.`, ex: "The special effects were exceptional and added to the overall experience.", th: "สเปเชียลเอฟเฟกต์ยอดเยี่ยมมากและช่วยเติมเต็มประสบการณ์โดยรวม" },
+      { template: `This film left me feeling <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-bold">[adjective]</span> long after the credits rolled.`, ex: "This film left me feeling emotional long after the credits rolled.", th: "หนังเรื่องนี้ทำให้ฉันยังรู้สึก [คุณศัพท์] อยู่เลยแม้เครดิตท้ายเรื่องจะจบไปนานแล้ว" }
+    ];
+
+    const SONG_PHRASES = [
+      { template: `The lyrics of the song are so <span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 font-bold">[adjective]</span>.`, ex: "The lyrics of the song are so emotional.", th: "เนื้อเพลงของเพลงนี้ช่าง [คุณศัพท์] เหลือเกิน (lyrics พหูพจน์ ใช้ are)" },
+      { template: `The melody of this song is <span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 font-bold">[adjective]</span> and <span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 font-bold">[adjective]</span>.`, ex: "The melody of this song is upbeat and catchy.", th: "ทำนองของเพลงนี้ทั้ง [คุณศัพท์ 1] และ [คุณศัพท์ 2] (melody เอกพจน์ ใช้ is)" },
+      { template: `The lead singer has a/an <span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 font-bold">[adjective]</span> voice.`, ex: "The lead singer has an incredible voice.", th: "นักร้องนำมีเสียงร้องที่ [คุณศัพท์] (ใช้ an หน้าเสียงสระ เช่น an incredible voice)" },
+      { template: `The live performance of this band was so <span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-900 font-bold">[adjective]</span>.`, ex: "The live performance of this band was so unforgettable.", th: "การแสดงสดของวงนี้ช่าง [คุณศัพท์] มาก" }
+    ];
+
+    const TEXTBOOK_EXAMPLES = [
+      { badge: "📺 TV Series", en: `I really enjoy the series "Wednesday". Jenna Ortega is such a first-rate actress.`, th: "ฉันชอบซีรีส์เรื่อง Wednesday มาก เจนน่า ออร์เทก้าเป็นนักแสดงระดับแนวหน้าจริงๆ" },
+      { badge: "🎵 K-Pop Song", en: `The song "Super Shy" by NewJeans has a catchy chorus that is easy to sing along to.`, th: "เพลง Super Shy ของวง NewJeans มีท่อนฮุกที่ติดหูและร้องตามได้ง่ายมาก" },
+      { badge: "🎬 Classic Movie", en: `The award-winning movie, "The Shawshank Redemption" is a must-see for any fan of cinema.`, th: "ภาพยนตร์รางวัลอย่าง The Shawshank Redemption เป็นหนังที่คอหนังทุกคนห้ามพลาด" }
+    ];
+
+    const PRESENT_ADJS = ["touching", "emotional", "unforgettable", "award-winning", "first-rate", "memorable", "unexpected"];
+
+    const PRESENT_SAMPLES = [
+      {
+        en: `I find the storyline of "The Present" to be touching and unexpected.`,
+        th: "ฉันรู้สึกว่าเนื้อเรื่องของ The Present ทั้งซาบซึ้งกินใจและคาดไม่ถึงเลยทีเดียว"
+      },
+      {
+        en: `This award-winning short film left me feeling emotional long after the credits rolled.`,
+        th: "หนังสั้นรางวัลเรื่องนี้ทำให้ฉันยังรู้สึกซาบซึ้งอยู่เลยแม้เครดิตท้ายเรื่องจะจบไปนานแล้ว"
+      },
+      {
+        en: `The animation is first-rate, and the final scene is truly unforgettable.`,
+        th: "งานแอนิเมชันยอดเยี่ยมระดับแนวหน้า และฉากจบก็น่าจดจำจนลืมไม่ลงจริงๆ"
+      }
+    ];
+
+    const MODEL2_DIALOGUE = [
+      { speaker: "Barbie", text: `Hi, Ken. How's everything going?`, thai: "หวัดดีเคน ช่วงนี้เป็นไงบ้าง?" },
+      { speaker: "Ken", text: `Hey there! All good, thanks. How about you?`, thai: "หวัดดี! สบายดีทุกอย่างเลย ขอบใจนะ แล้วเธอล่ะ?" },
+      { speaker: "Barbie", text: `Couldn't be better. Any exciting plans for this Saturday?`, thai: "ดีสุดๆ ไปเลย เสาร์นี้มีแพลนอะไรสนุกๆ ไหม?" },
+      { speaker: "Ken", text: `Not really. Why do you ask?`, thai: "ก็ไม่มีนะ ถามทำไมเหรอ?" },
+      { speaker: "Barbie", text: `I'm in the mood for a movie night.`, thai: "ฉันกำลังอยากดูหนังสักเรื่องคืนวันเสาร์นี้น่ะ" },
+      { speaker: "Ken", text: `Sounds great! What's on?`, thai: "ฟังดูเยี่ยมเลย! มีหนังอะไรเข้าฉายบ้างล่ะ?" },
+      { speaker: "Barbie", text: `Well, "Wonka" is coming out on Saturday. Are you up for it?`, thai: "เรื่อง “Wonka” กำลังจะเข้าฉายวันเสาร์นี้ สนใจไปดูด้วยกันไหม?" },
+      { speaker: "Ken", text: `It sounds good. What type of film is it?`, thai: "ฟังดูน่าสนใจดีนะ มันเป็นหนังแนวไหนเหรอ?" },
+      { speaker: "Barbie", text: `It's a fantasy film. The story is about a chocolatier who creates his chocolate with magic. It is so fantastic and entertaining!`, thai: "เป็นหนังแฟนตาซีจ้ะ เรื่องราวเกี่ยวกับนักทำช็อกโกแลตที่ใช้เวทมนตร์สร้างช็อกโกแลต มันทั้งมหัศจรรย์และสนุกเพลิดเพลินมาก!" },
+      { speaker: "Ken", text: `Is there an action movie on?`, thai: "แล้วมีหนังแอ็กชันเข้าฉายบ้างไหม?" },
+      { speaker: "Barbie", text: `You don't like fantasy movies?`, thai: "นายไม่ชอบหนังแนวแฟนตาซีเหรอ?" },
+      { speaker: "Ken", text: `Nah, I'm more into action movies. They are exciting and thrilling.`, thai: "ไม่อะ ฉันอินกับหนังแอ็กชันมากกว่า มันทั้งตื่นเต้นและเร้าใจดี" },
+      { speaker: "Barbie", text: `But most of them are predictable.`, thai: "แต่หนังแอ็กชันส่วนใหญ่มันเดาทางได้ง่ายนะ" },
+      { speaker: "Ken", text: `I know.`, thai: "ฉันรู้" },
+      { speaker: "Barbie", text: `Cool. So, there's a new action film called "Meg 2: The Trench" coming out next Sunday. Jason Statham is in it. How's that?`, thai: "โอเค งั้นอาทิตย์หน้ามีหนังแอ็กชันเรื่องใหม่ชื่อ “Meg 2: The Trench” เข้าฉาย มีเจสัน สเตแธมแสดงด้วย แบบนี้เป็นไง?" },
+      { speaker: "Ken", text: `Awesome! Alright, I'll join you for "Wonka" this Saturday, and then you come see "Meg 2" with me next Sunday.`, thai: "เจ๋งมาก! ตกลงเลย ฉันจะไปดู “Wonka” กับเธอเสาร์นี้ แล้วอาทิตย์หน้าเธอมาดู “Meg 2” กับฉันนะ" },
+      { speaker: "Barbie", text: `Sounds like a plan. See you on Saturday at 6 in front of the cinema.`, thai: "ตกลงตามแผนเลย เจอกันวันเสาร์ 6 โมงเย็นหน้าโรงหนังนะ" },
+      { speaker: "Ken", text: `Deal. Bye!`, thai: "ดีลเลย บาย!" },
+      { speaker: "Barbie", text: `Bye!`, thai: "บายจ้า!" }
+    ];
+
+    const KEY_EXPRESSIONS = [
+      { en: "How's everything going? / Couldn't be better.", th: "เป็นยังไงบ้าง? / ดีสุดๆ ไปเลย", usage: "ทักทายและตอบกลับเพื่อนสนิทอย่างเป็นกันเอง" },
+      { en: "I'm in the mood for...", th: "ฉันกำลังอยาก... / มีอารมณ์อยาก...", usage: "ตามด้วยคำนาม เช่น a movie night, some relaxing music" },
+      { en: "What's on? / ...is coming out on Saturday.", th: "มีเรื่องอะไรฉาย? / ...กำลังจะเข้าฉายวันเสาร์", usage: "ถามและบอกโปรแกรมหนังเข้าใหม่ในโรงภาพยนตร์" },
+      { en: "Are you up for it?", th: "สนใจไหม? / เอาด้วยไหม?", usage: "ใช้ชวนเพื่อนไปทำกิจกรรมหรือดูหนังด้วยกัน" },
+      { en: "Nah, I'm more into...", th: "ไม่อะ ฉันชอบ/อินกับ...มากกว่า", usage: "ปฏิเสธอย่างเป็นกันเองแล้วบอกแนวที่ตนเองชอบ" },
+      { en: "Sounds like a plan. / Deal.", th: "เยี่ยมเลยตามแผนนี้ / ตกลงดีล!", usage: "ใช้ปิดการนัดหมายเมื่อทั้งสองฝ่ายตกลงกันได้" }
+    ];
+
+    // =========================================================================
+    // 3. RENDER FUNCTIONS
+    // =========================================================================
+    function renderWarmup() {
+      document.getElementById("warmup-cards").innerHTML = WARMUP_DATA.map((item) => `
+        <article class="rounded-2xl border border-studio-border bg-studio-cream/70 p-5 flex flex-col justify-between gap-3.5" data-speak-target>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-studio-navy text-studio-goldBright font-heading font-bold text-xs">Question ${item.num}</span>
+              <button type="button" onclick="speakText('${item.q.replace(/'/g, "\\'")}', this)" class="px-2.5 py-1 rounded-xl bg-white border border-studio-border hover:bg-studio-goldSoft text-xs font-heading font-semibold text-studio-navy">🔊 ฟังคำถาม</button>
+            </div>
+            <h4 class="font-en font-bold text-studio-navy text-sm sm:text-base leading-snug">${item.q}</h4>
+            <p class="text-xs sm:text-sm text-slate-600">${item.qTh}</p>
+            <div class="text-xs text-studio-teal font-medium bg-studio-tealSoft/70 px-2.5 py-1.5 rounded-lg">${item.tip}</div>
+          </div>
+          <div class="space-y-2">
+            <button type="button" onclick="toggleWarmupSample(${item.num})" id="btn-wu-${item.num}" class="w-full py-2 px-3 rounded-xl bg-white border border-studio-gold/50 text-studio-navy hover:bg-studio-goldSoft font-heading font-semibold text-xs">
+              💡 ดูตัวอย่างคำตอบ (Sample Response)
+            </button>
+            <div id="wu-sample-${item.num}" class="hidden rounded-xl bg-white border border-studio-border p-3 space-y-1.5 text-xs sm:text-sm">
+              <p class="font-en font-semibold text-studio-navy">"${item.sampleEn}"</p>
+              <p class="text-slate-600 text-xs">${item.sampleTh}</p>
+              <button type="button" onclick="speakText('${item.sampleEn.replace(/'/g, "\\'")}', this)" class="px-3 py-1 rounded-lg bg-studio-navy text-studio-goldBright font-heading font-semibold text-xs">🔊 ฟังตัวอย่าง</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function toggleWarmupSample(n) {
+      const box = document.getElementById("wu-sample-" + n);
+      const btn = document.getElementById("btn-wu-" + n);
+      const hidden = box.classList.toggle("hidden");
+      btn.textContent = hidden ? "💡 ดูตัวอย่างคำตอบ (Sample Response)" : "🔼 ซ่อนตัวอย่างคำตอบ";
+    }
+
+    let currentVocabFilter = "all";
+    function setVocabFilter(cat) {
+      currentVocabFilter = cat;
+      document.querySelectorAll(".vfilter-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-vfilter") === cat;
+        btn.className = active
+          ? "vfilter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-studio-navy text-white shadow-sm"
+          : "vfilter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-heading font-semibold bg-white text-slate-700 border border-studio-border hover:bg-studio-goldSoft";
+      });
+      renderVocab();
+    }
+
+    function renderVocab() {
+      const q = (document.getElementById("vocab-search").value || "").trim().toLowerCase();
+      const list = VOCAB_DATA.filter((v) => {
+        if (currentVocabFilter !== "all" && v.cat !== currentVocabFilter) return false;
+        if (q && !`${v.id} ${v.word} ${v.thai} ${v.read} ${v.exEn}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      document.getElementById("vocab-count-label").textContent = `แสดง ${list.length} จาก 25 คำ`;
+      document.getElementById("vocab-empty").classList.toggle("hidden", list.length > 0);
+
+      const catBadge = { movies: ["🎬 Movies", "bg-amber-100 text-amber-900"], songs: ["🎵 Songs", "bg-purple-100 text-purple-900"], both: ["🌟 Both", "bg-teal-100 text-teal-900"] };
+      const sentBadge = { positive: ["Positive", "bg-emerald-100 text-emerald-800"], negative: ["Negative", "bg-rose-100 text-rose-800"], neutral: ["Neutral", "bg-amber-50 text-amber-800 border border-amber-200"] };
+
+      document.getElementById("vocab-grid").innerHTML = list.map((v) => {
+        const [cLbl, cCls] = catBadge[v.cat];
+        const [sLbl, sCls] = sentBadge[v.sentiment];
+        return `
+          <article class="rounded-2xl border border-studio-border bg-white hover:border-studio-gold hover:shadow-md transition-all p-4 flex flex-col justify-between gap-2.5" data-speak-target>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="w-6 h-6 rounded-lg bg-studio-navy text-studio-goldBright font-heading font-bold text-xs flex items-center justify-center">${v.id}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-heading font-semibold ${cCls}">${cLbl}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-heading font-medium ${sCls}">${sLbl}</span>
+                </div>
+                <button type="button" onclick="speakText('${v.word}', this)" class="px-2.5 py-1 rounded-xl bg-studio-goldSoft hover:bg-studio-goldBright text-studio-navy font-heading font-bold text-xs shrink-0">🔊 ฟัง</button>
+              </div>
+              <div class="font-en text-xl font-extrabold text-studio-navy">${v.word}</div>
+              <div class="text-xs text-slate-500">อ่านว่า “${v.read}”</div>
+              <div class="text-sm font-heading font-semibold text-studio-coral">${v.thai}</div>
+            </div>
+            <div class="pt-2 border-t border-studio-border/70 text-xs space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <span class="font-en text-slate-700">"${v.exEn}"</span>
+                <button type="button" onclick="speakText('${v.exEn.replace(/'/g, "\\'")}', this)" class="px-1.5 py-0.5 rounded bg-studio-cream hover:bg-studio-goldSoft shrink-0">🔊</button>
+              </div>
+              <div class="text-slate-500">${v.exTh}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    let currentModel1Key = "original";
+    function selectModel1Tab(key) {
+      currentModel1Key = key;
+      document.querySelectorAll(".m1-tab").forEach((btn) => {
+        const active = btn.getAttribute("data-m1tab") === key;
+        btn.className = active
+          ? "m1-tab px-4 py-2 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-studio-navy text-white shadow-sm"
+          : "m1-tab px-4 py-2 rounded-xl font-heading font-semibold text-xs sm:text-sm bg-white text-slate-700 border border-studio-border hover:bg-studio-goldSoft";
+      });
+      renderModel1();
+    }
+
+    function renderModel1() {
+      const t = MODEL1_TABS[currentModel1Key];
+      const lines = [
+        { speaker: "Ken", speak: `Are you ${t.slot1} again?`, html: `Are you <span class="px-1.5 py-0.5 rounded-lg bg-sky-100 text-sky-900 font-bold border border-sky-300">[1] ${t.slot1}</span> again?` },
+        { speaker: "Barbie", speak: "Yeah. It's really good.", html: "Yeah. It's really good." },
+        { speaker: "Ken", speak: "What's so good about it?", html: "What's so good about it?" },
+        { speaker: "Barbie", speak: `Everything! It ${t.slot2}`, html: `Everything! It <span class="px-1.5 py-0.5 rounded-lg bg-amber-50 text-slate-800 border border-amber-300">[2] ${t.slot2Html}</span>` },
+        { speaker: "Ken", speak: `You know, there are plenty of other ${t.slot3}.`, html: `You know, there are plenty of other <span class="px-1.5 py-0.5 rounded-lg bg-purple-50 text-slate-800 border border-purple-300">[3] ${t.slot3Html}</span>.` },
+        { speaker: "Barbie", speak: "Yeah. Maybe, but I just can't get enough of it!", html: "Yeah. Maybe, but I just can't get enough of it!" }
+      ];
+      window._currentM1Lines = lines;
+
+      document.getElementById("m1-active-adjs").innerHTML = `
+        <div class="font-heading font-bold text-studio-navy">คำคุณศัพท์ที่ไฮไลต์ในหัวข้อนี้:</div>
+        <div class="flex flex-wrap gap-1.5">
+          ${t.adjs.map((a) => `<button type="button" onclick="speakText('${a}', this)" class="px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 font-en font-bold text-xs">${a} 🔊</button>`).join("")}
+        </div>
+      `;
+
+      document.getElementById("model1-dialogue-box").innerHTML = lines.map((l, i) => {
+        const isKen = l.speaker === "Ken";
+        return `
+          <div id="m1-line-${i}" data-speak-target class="rounded-2xl border p-3.5 flex items-start justify-between gap-3 ${isKen ? "bg-sky-50/75 border-sky-200" : "bg-pink-50/75 border-pink-200"}">
+            <div class="space-y-0.5">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-heading font-bold text-white ${isKen ? "bg-blue-600" : "bg-pink-600"}">${l.speaker}</span>
+              <p class="font-en text-sm sm:text-base text-slate-800 leading-relaxed pt-1">${l.html}</p>
+            </div>
+            <button type="button" onclick="speakText('${l.speak.replace(/'/g, "\\'")}', this, ${isKen ? 0.92 : 1.12})" class="px-2.5 py-1.5 rounded-xl bg-white border border-studio-border hover:bg-studio-goldSoft text-xs font-heading font-bold shrink-0">🔊</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function playCurrentModel1() {
+      if (window._currentM1Lines) {
+        playDialogueSequence(window._currentM1Lines, (idx) => document.getElementById("m1-line-" + idx));
+      }
+    }
+
+    function renderPartD() {
+      const renderList = (items, id) => {
+        document.getElementById(id).innerHTML = items.map((p) => `
+          <div data-speak-target class="rounded-xl bg-white border border-studio-border p-3.5 space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <p class="font-en font-semibold text-studio-navy text-sm sm:text-base leading-relaxed">"${p.template}"</p>
+              <button type="button" onclick="speakText('${p.ex.replace(/'/g, "\\'")}', this)" class="px-2.5 py-1 rounded-lg bg-studio-goldSoft hover:bg-studio-goldBright text-studio-navy text-xs font-heading font-bold shrink-0">🔊 ฟัง</button>
+            </div>
+            <p class="text-xs text-slate-600">${p.th}</p>
+            <div class="text-xs font-en text-studio-teal bg-studio-tealSoft/60 px-2.5 py-1 rounded-lg"><strong>Ex:</strong> ${p.ex}</div>
+          </div>
+        `).join("");
+      };
+      renderList(MOVIE_PHRASES, "phrases-movies");
+      renderList(SONG_PHRASES, "phrases-songs");
+
+      document.getElementById("textbook-examples").innerHTML = TEXTBOOK_EXAMPLES.map((ex) => `
+        <article data-speak-target class="rounded-2xl border border-studio-border bg-studio-cream/70 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-studio-navy text-studio-goldBright font-heading font-semibold text-xs">${ex.badge}</span>
+            <button type="button" onclick="speakText('${ex.en.replace(/'/g, "\\'")}', this)" class="px-2.5 py-1 rounded-xl bg-white border border-studio-border hover:bg-studio-goldSoft text-xs font-heading font-semibold">🔊 ฟัง</button>
+          </div>
+          <p class="font-en font-semibold text-studio-navy text-sm leading-relaxed">"${ex.en}"</p>
+          <p class="text-xs text-slate-600">${ex.th}</p>
+        </article>
+      `).join("");
+
+      document.getElementById("the-present-adjs").innerHTML = PRESENT_ADJS.map((w) => `
+        <button type="button" onclick="speakText('${w}', this)" class="px-3 py-1.5 rounded-full bg-studio-goldSoft hover:bg-studio-goldBright text-studio-navy border border-studio-gold/40 font-en font-bold text-xs sm:text-sm transition-colors">
+          ${w} 🔊
+        </button>
+      `).join("");
+
+      document.getElementById("the-present-samples").innerHTML = PRESENT_SAMPLES.map((s, idx) => `
+        <div data-speak-target class="rounded-2xl border border-studio-border bg-studio-cream/70 p-4 flex flex-col justify-between gap-2.5">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-heading font-bold text-studio-purple">Sample Review #${idx + 1}</span>
+              <button type="button" onclick="speakText('${s.en.replace(/'/g, "\\'")}', this)" class="px-2.5 py-1 rounded-lg bg-white border border-studio-border hover:bg-studio-goldSoft text-xs font-heading font-bold">🔊 ฟัง</button>
+            </div>
+            <p class="font-en font-semibold text-studio-navy text-sm leading-relaxed">"${s.en}"</p>
+          </div>
+          <p class="text-xs text-slate-600">${s.th}</p>
+        </div>
+      `).join("");
+    }
+
+    let showChatThai = true;
+    function toggleChatTranslations() {
+      showChatThai = !showChatThai;
+      document.getElementById("btn-toggle-th-chat").textContent = showChatThai ? "🇹🇭 ซ่อนคำแปลไทย (ท้าทายตนเอง)" : "🇹🇭 แสดงคำแปลไทย";
+      document.querySelectorAll(".chat-thai-line").forEach((el) => el.classList.toggle("hidden", !showChatThai));
+    }
+
+    function renderPartE() {
+      document.getElementById("model2-chat").innerHTML = MODEL2_DIALOGUE.map((m, idx) => {
+        const isBarbie = m.speaker === "Barbie";
+        return `
+          <div class="flex ${isBarbie ? "justify-start" : "justify-end"} items-end gap-2">
+            ${isBarbie ? `<div class="w-8 h-8 rounded-full bg-pink-500 text-white font-heading font-bold text-xs flex items-center justify-center shrink-0">B</div>` : ""}
+            <div id="m2-msg-${idx}" data-speak-target class="max-w-[85%] sm:max-w-[75%] rounded-2xl border px-4 py-3 ${isBarbie ? "bg-white border-pink-200 rounded-tl-sm" : "bg-sky-50 border-sky-200 rounded-tr-sm"}">
+              <div class="flex items-center justify-between gap-3 mb-0.5">
+                <span class="text-xs font-heading font-bold ${isBarbie ? "text-pink-600" : "text-sky-700"}">${m.speaker}</span>
+                <button type="button" onclick="speakText('${m.text.replace(/'/g, "\\'")}', this, ${isBarbie ? 1.12 : 0.92})" class="px-2 py-0.5 rounded-lg bg-studio-cream hover:bg-studio-goldSoft text-xs">🔊</button>
+              </div>
+              <p class="font-en text-sm sm:text-base text-studio-navy font-medium">${m.text}</p>
+              <p class="chat-thai-line text-xs text-slate-500 mt-1">${m.thai}</p>
+            </div>
+            ${!isBarbie ? `<div class="w-8 h-8 rounded-full bg-sky-600 text-white font-heading font-bold text-xs flex items-center justify-center shrink-0">K</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("expressions-tbody").innerHTML = KEY_EXPRESSIONS.map((e, i) => `
+        <tr class="${i % 2 === 0 ? "bg-white" : "bg-studio-cream/55"}" data-speak-target>
+          <td class="px-4 py-3 font-en font-bold text-studio-navy">${e.en}</td>
+          <td class="px-4 py-3 font-medium text-studio-coral">${e.th}</td>
+          <td class="px-4 py-3 text-xs sm:text-sm text-slate-600">${e.usage}</td>
+          <td class="px-3 py-3 text-center">
+            <button type="button" onclick="speakText('${e.en.replace(/'/g, "\\'").replace(/\.\.\./g, "")}', this)" class="px-2.5 py-1 rounded-xl bg-studio-goldSoft hover:bg-studio-goldBright text-studio-navy font-heading font-bold text-xs">🔊</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function playModel2Dialogue() {
+      playDialogueSequence(MODEL2_DIALOGUE, (idx) => document.getElementById("m2-msg-" + idx));
+    }
+
+    // =========================================================================
+    // 4. UI UTILITIES: FONT SIZE, SCROLL PROGRESS, CHECKLIST
+    // =========================================================================
+    function setFontSize(mode) {
+      const n = document.getElementById("btn-font-normal");
+      const l = document.getElementById("btn-font-large");
+      document.documentElement.style.fontSize = mode === "large" ? "18px" : "16px";
+      n.className = mode === "normal" ? "px-2 py-1 rounded-lg text-[11px] font-heading font-semibold bg-studio-goldBright text-studio-navy" : "px-2 py-1 rounded-lg text-[11px] font-heading font-semibold text-indigo-100 hover:text-white";
+      l.className = mode === "large" ? "px-2 py-1 rounded-lg text-[11px] font-heading font-semibold bg-studio-goldBright text-studio-navy" : "px-2 py-1 rounded-lg text-[11px] font-heading font-semibold text-indigo-100 hover:text-white";
+      try { localStorage.setItem("su002002_u12_font", mode); } catch (e) {}
+    }
+
+    function updateProgress() {
+      const top = window.scrollY || document.documentElement.scrollTop;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, Math.round((top / h) * 100))) : 0;
+      document.getElementById("reading-progress-bar").style.width = pct + "%";
+      document.getElementById("reading-progress-wrap").setAttribute("aria-valuenow", String(pct));
+      document.getElementById("back-to-top").classList.toggle("hidden", top <= 360);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+      }
+      try { if (localStorage.getItem("su002002_u12_font") === "large") setFontSize("large"); } catch (e) {}
+
+      renderWarmup();
+      renderVocab();
+      renderModel1();
+      renderPartD();
+      renderPartE();
+      updateProgress();
+
+      const cbs = document.querySelectorAll(".prep-cb");
+      cbs.forEach((cb) => cb.addEventListener("change", () => {
+        const count = Array.from(cbs).filter((c) => c.checked).length;
+        document.getElementById("prep-status").textContent = count === cbs.length
+          ? "✅ เตรียมพร้อมครบทั้ง 3 ข้อแล้ว เข้าทำใบงานเกมจับคู่ได้เลย!"
+          : `เตรียมพร้อมแล้ว ${count} / ${cbs.length} ข้อ`;
+      }));
+
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      window.addEventListener("beforeunload", stopSpeech);
+    });
+  </script>
+</body>
+</html>
