@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SU002002 Sec 3212 | Week 2 Session 2 — Unit 1.3 It's Reel Time!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE8;
+      --ink: #1E293B;
+      --muted: #526074;
+      --border: #E2DDD3;
+      --primary: #0F766E;
+      --primary-dark: #115E59;
+      --primary-soft: #CCFBF1;
+      --accent: #D97706;
+      --accent-soft: #FEF3C7;
+      --success: #15803D;
+      --success-soft: #DCFCE7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(30, 41, 59, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Sarabun', 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 64px;
+    }
+
+    h1, h2, h3, .en {
+      font-family: 'Plus Jakarta Sans', 'Sarabun', sans-serif;
+    }
+
+    /* Sticky Top HUD */
+    .hud {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .hud-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hud-brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .hud-course {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .hud-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .hud-xp-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      max-width: 420px;
+      min-width: 220px;
+    }
+    .xp-bar-bg {
+      flex: 1;
+      height: 12px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .xp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .xp-badge {
+      background: var(--accent-soft);
+      color: #92400E;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid #FDE68A;
+    }
+    .rank-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1020px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #115E59 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 28px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #F8FAFC;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 6px 0 8px;
+      font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0;
+      color: #E2E8F0;
+      font-size: 0.98rem;
+      max-width: 760px;
+    }
+    .hero-instructor {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: #FDE68A;
+      font-weight: 600;
+    }
+
+    /* Stage Navigation Pills */
+    .stage-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .stage-nav a {
+      text-decoration: none;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .stage-nav a:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .stage-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .stage-header h2 {
+      margin: 2px 0 0;
+      font-size: 1.25rem;
+    }
+    .stage-xp {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #92400E;
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid #FDE68A;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-accent:hover { background: #B45309; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-tts {
+      background: #EEF2FF;
+      color: #3730A3;
+      border: 1px solid #C7D2FE;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+    .btn-tts:hover { background: #E0E7FF; }
+    .btn-sm { padding: 5px 10px; font-size: 0.82rem; border-radius: 8px; }
+
+    /* Form Inputs */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .member-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .member-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      color: var(--primary-dark);
+    }
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin: 6px 0 4px;
+      color: var(--muted);
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .checkin-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-radius: 10px;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+    .checkbox-label input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+    /* Stage 1: Artists Grid */
+    .artists-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .artist-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+    .artist-card.correct { border-color: var(--success); background: #F0FDF4; }
+    .artist-card.wrong { border-color: var(--danger); background: #FEF2F2; }
+    .artist-img-wrap {
+      position: relative;
+      height: 175px;
+      background: #1E293B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .artist-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .artist-num {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .artist-fallback {
+      color: #E2E8F0;
+      text-align: center;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+    .artist-body {
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+    .frames-box {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .frame-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .frame-item:last-child { border-bottom: none; }
+
+    /* Stage 2: Vocab Matching Game */
+    .match-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .match-board { grid-template-columns: 1fr; }
+    }
+    .match-col-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .match-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.16s;
+      font-size: 0.93rem;
+      text-align: left;
+    }
+    .match-item:hover:not(.matched) { border-color: var(--primary); background: #F0FDFA; }
+    .match-item.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2);
+    }
+    .match-item.matched {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: #14532D;
+      cursor: default;
+    }
+    .match-item.shake {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      animation: shake 0.3s;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .callout-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* Stage 3: Reading Strategies & Interview */
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .strategy-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .strategy-card strong { color: var(--primary-dark); display: block; font-size: 0.94rem; }
+    .strategy-card span { font-size: 0.84rem; color: var(--muted); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+    .reading-panel {
+      display: none;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: #FFFEFC;
+    }
+    .reading-panel.active { display: block; }
+    .reading-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .reading-text p { margin: 0 0 11px; font-size: 0.98rem; }
+    .speaker-q { color: var(--primary-dark); font-weight: 700; }
+    .speaker-m { color: #9A3412; font-weight: 700; }
+    .v-tip {
+      background: #FEF3C7;
+      border-bottom: 2px dotted #D97706;
+      padding: 0 3px;
+      border-radius: 4px;
+      cursor: help;
+      font-weight: 600;
+    }
+    .vocab-bar {
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: var(--surface-soft);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .checklist-box {
+      margin-top: 16px;
+      padding: 14px;
+      background: #F0FDFA;
+      border: 1px solid #99F6E4;
+      border-radius: 10px;
+    }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 8px 0;
+      font-size: 0.93rem;
+    }
+    .checklist-item input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--primary); }
+
+    /* Stage 4: Quiz */
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: var(--surface);
+    }
+    .quiz-item.q-correct { border-color: var(--success); background: #F0FDF4; }
+    .quiz-item.q-wrong { border-color: var(--danger); background: #FEF2F2; }
+    .quiz-q-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .q-strat {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 8px;
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #FFFFFF;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .quiz-opt:hover { border-color: var(--primary); }
+    .quiz-feedback {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* Stage 5: Speaking & Exit Ticket */
+    .prompt-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .prompt-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .member-badge {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .starter-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 4px 0 8px;
+      font-style: italic;
+    }
+    .vocab-radar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .radar-chip {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      color: #475569;
+      font-weight: 600;
+    }
+    .radar-chip.hit {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #86EFAC;
+    }
+    .ethics-note {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      color: #1E3A8A;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    /* Receipt / Submission Card */
+    .receipt {
+      display: none;
+      margin-top: 16px;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 20px;
+      background: #F0FDFA;
+    }
+    .receipt.show { display: block; }
+    .receipt-pre {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'Sarabun', monospace;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      margin: 12px 0;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    @media print {
+      .hud, .stage-nav, .btn, .action-row { display: none !important; }
+      body { background: #FFFFFF; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOP HUD -->
+  <header class="hud">
+    <div class="hud-inner">
+      <div class="hud-brand">
+        <span class="hud-course">SU002002 • Section 3212 • Week 2 Session 2</span>
+        <span class="hud-title">Unit 1.3 It's Reel Time! (Mark Tuan &amp; GOT7)</span>
+      </div>
+      <div class="hud-xp-wrap">
+        <div class="xp-bar-bg"><div id="xpFill" class="xp-bar-fill"></div></div>
+        <span id="xpText" class="xp-badge">0 / 100 XP</span>
+        <span id="rankText" class="rank-tag">Trainee</span>
+      </div>
+      <div class="hud-controls">
+        <button type="button" class="btn btn-outline btn-sm" id="speedBtn" onclick="toggleSpeechRate()">ความเร็วเสียง: 1.0x</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="stopSpeech()">หยุดเสียง</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-meta">
+        <span class="hero-pill">วันพุธที่ 9 ธันวาคม 2569 • 10.20–12.05 น.</span>
+        <span class="hero-pill">Super Plus++ Pages 17–21</span>
+        <span class="hero-pill">งานกลุ่ม กลุ่มละ 3 คน</span>
+      </div>
+      <h1 class="en">Unit 1.3: It's Reel Time! — Music &amp; Artist Mission</h1>
+      <p>ภารกิจการอ่านข่าวบันเทิงและบทสัมภาษณ์ศิลปินระดับโลก Mark Tuan และวง GOT7 ช่วยกันพิชิตทั้ง 5 ด่านให้ครบ 100 XP พร้อมปุ่มฟังเสียงอ่านภาษาอังกฤษทุกส่วน</p>
+      <div class="hero-instructor">อาจารย์ผู้สอน: อาจารย์ กตญ มหาชนะวงศ์ สุวรรณแพทย์ (Ajarn Kataya Mahachanawong Suvarnaphaet) • ศูนย์ศึกษาทั่วไป มหาวิทยาลัยศิลปากร</div>
+    </section>
+
+    <!-- STAGE NAVIGATION -->
+    <nav class="stage-nav" aria-label="ไปยังแต่ละด่าน">
+      <a href="#stage0">ด่าน 0 ลงทะเบียนกลุ่ม</a>
+      <a href="#stage1">ด่าน 1 Part A (ศิลปิน)</a>
+      <a href="#stage2">ด่าน 2 Part B (คำศัพท์)</a>
+      <a href="#stage3">ด่าน 3 Part C.1 (บทอ่าน)</a>
+      <a href="#stage4">ด่าน 4 Part C.2 (แบบทดสอบ)</a>
+      <a href="#stage5">ด่าน 5 Team Quest &amp; ส่งงาน</a>
+    </nav>
+
+    <!-- STAGE 0: TEAM CHECK-IN -->
+    <section id="stage0" class="card">
+      <div class="stage-header">
+        <div>
+          <span class="stage-tag">Stage 0 • Squad Setup</span>
+          <h2>ลงทะเบียนสมาชิกกลุ่ม (กลุ่มละ 3 คน) และเช็กชื่อ</h2>
+        </div>
+        <span id="xpStage0" class="stage-xp">0 / 10 XP</span>
+      </div>
+      <p style="margin-top:0;color:var(--muted);">กรอกชื่อ–นามสกุลและรหัสนักศึกษาให้ครบทั้ง 3 คน พร้อมยืนยันการพิมพ์ <strong>P</strong> เช็กชื่อในแชท MS Teams เพื่อรับโบนัสเริ่มต้น 10 XP</p>
+
+      <div style="max-width:360px;">
+        <label for="groupName">ชื่อกลุ่ม / เลขกลุ่ม (เช่น Team 01 หรือ Ahgase Squad)</label>
+        <input type="text" id="groupName" placeholder="ระบุชื่อกลุ่มของพวกเรา" oninput="onTeamChange()" />
+      </div>
+
+      <div class="team-grid">
+        <div class="member-box">
+          <h3>สมาชิกคนที่ 1 (Prompt 01)</h3>
+          <label for="m1Name">ชื่อ–นามสกุล</label>
+          <input type="text" id="m1Name" placeholder="เช่น นางสาวสมใจ รักเรียน" oninput="onTeamChange()" />
+          <label for="m1Id">รหัสนักศึกษา</label>
+          <input type="text" id="m1Id" placeholder="เช่น 690710001" oninput="onTeamChange()" />
+        </div>
+        <div class="member-box">
+          <h3>สมาชิกคนที่ 2 (Prompt 02)</h3>
+          <label for="m2Name">ชื่อ–นามสกุล</label>
+          <input type="text" id="m2Name" placeholder="เช่น นายกิตติ ใจดี" oninput="onTeamChange()" />
+          <label for="m2Id">รหัสนักศึกษา</label>
+          <input type="text" id="m2Id" placeholder="เช่น 690710002" oninput="onTeamChange()" />
+        </div>
+        <div class="member-box">
+          <h3>สมาชิกคนที่ 3 (Prompt 03)</h3>
+          <label for="m3Name">ชื่อ–นามสกุล</label>
+          <input type="text" id="m3Name" placeholder="เช่น นางสาวณิชา สุขสันต์" oninput="onTeamChange()" />
+          <label for="m3Id">รหัสนักศึกษา</label>
+          <input type="text" id="m3Id" placeholder="เช่น 690710003" oninput="onTeamChange()" />
+        </div>
+      </div>
+
+      <div class="checkin-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="teamsCheckin" onchange="onTeamChange()" />
+          <span>สมาชิกทั้ง 3 คนเข้ากลุ่ม MS Teams และพิมพ์ <strong>P</strong> ในแชทเรียบร้อยแล้ว</span>
+        </label>
+        <span id="teamStatusText" style="font-size:0.86rem;font-weight:700;color:var(--muted);">รอข้อมูลครบทั้ง 3 คน</span>
+      </div>
+    </section>
+
+    <!-- STAGE 1: PART A -->
+    <section id="stage1" class="card">
+      <div class="stage-header">
+        <div>
+          <span class="stage-tag">Stage 1 • Page 17 • Part A Warm-Up</span>
+          <h2>Name These Artists (1–8)</h2>
+        </div>
+        <span id="xpStage1" class="stage-xp">0 / 16 XP</span>
+      </div>
+      <p style="margin-top:0;color:var(--muted);">เลือกชื่อศิลปินหรือวงดนตรีให้ตรงกับภาพที่ 1–8 พร้อมช่วยกันใส่ชื่อเพลงฮิต 1 เพลง (คำใบ้: สมาชิกหนึ่งคนของภาพที่ 5 คือผู้ให้สัมภาษณ์ในหน้า 19–20) แล้วกด <strong>ตรวจคำตอบ Part A</strong></p>
+
+      <div id="artistsGrid" class="artists-grid"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" onclick="checkPartA()">ตรวจคำตอบ Part A</button>
+        <span id="partAFeedback" style="align-self:center;font-weight:700;font-size:0.92rem;"></span>
+      </div>
+
+      <div class="frames-box">
+        <h3 style="margin:0 0 8px;font-size:1rem;">Part A: Guided Answer Frames (กดฟังเสียงแล้วฝึกพูดในกลุ่ม)</h3>
+        <div class="frame-item">
+          <div>
+            <strong>Q1 Name the Artist:</strong> <span class="en">"Picture [#] is [Artist / Band], a famous [solo singer / K-pop group]."</span><br />
+            <small style="color:var(--muted);">Vocab: solo singer • boy band • girl group</small>
+          </div>
+          <button type="button" class="btn btn-tts" onclick="speakText('Picture five is GOT7, a famous K-pop boy band.')">🔊 ฟังตัวอย่าง</button>
+        </div>
+        <div class="frame-item">
+          <div>
+            <strong>Q2 Famous Songs:</strong> <span class="en">"They are well-known for hit songs like [Song A] and [Song B]."</span><br />
+            <small style="color:var(--muted);">Vocab: hit single • chart-topper • classic</small>
+          </div>
+          <button type="button" class="btn btn-tts" onclick="speakText('They are well-known for hit songs like Just Right and Lullaby.')">🔊 ฟังตัวอย่าง</button>
+        </div>
+        <div class="frame-item">
+          <div>
+            <strong>Q3 Global Fame:</strong> <span class="en">"They are world-famous for their [powerful vocals / catchy songs / stage charisma]."</span><br />
+            <small style="color:var(--muted);">Vocab: vocals • lyrics • choreography</small>
+          </div>
+          <button type="button" class="btn btn-tts" onclick="speakText('They are world-famous for their powerful vocals, catchy songs, and stage charisma.')">🔊 ฟังตัวอย่าง</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: PART B -->
+    <section id="stage2" class="card">
+      <div class="stage-header">
+        <div>
+          <span class="stage-tag">Stage 2 • Page 18 • Part B Vocabulary</span>
+          <h2>Music Industry Vocabulary Match (1–10 กับ a–j)</h2>
+        </div>
+        <span id="xpStage2" class="stage-xp">0 / 20 XP</span>
+      </div>
+      <p style="margin-top:0;color:var(--muted);"><strong>วิธีเล่น:</strong> คลิกเลือกคำศัพท์ด้านซ้าย (1–10) แล้วคลิกความหมายที่ตรงกันด้านขวา (a–j) คู่ละ 2 XP กดปุ่ม 🔊 เพื่อฟังการออกเสียงภาษาอังกฤษได้ทุกคำ (หมายเหตุ: sb = somebody, sth = something)</p>
+
+      <div class="match-board">
+        <div>
+          <div class="match-col-title">Words &amp; Expressions (1–10)</div>
+          <div id="vocabWords" class="match-list"></div>
+        </div>
+        <div>
+          <div class="match-col-title">Definitions (a–j)</div>
+          <div id="vocabDefs" class="match-list"></div>
+        </div>
+      </div>
+
+      <div class="callout-note">
+        <strong>Strategy &amp; Context Watch (หน้า 18):</strong> แบ่งกลุ่มตามชนิดของคำช่วยจับคู่ได้เร็วขึ้น ได้แก่ คำนาม 5 คำ (ข้อ 1, 2, 5, 6, 7) คำคุณศัพท์ 2 คำ (ข้อ 3, 4) และกริยาวิเศษณ์/สำนวน (ข้อ 8, 9, 10) และเมื่ออ่านหน้า 20 ให้สังเกตคำว่า <em>virtually</em> (ข้อ 8) ที่ใช้คู่ตรงข้ามกับ <em>in person</em> ในบริบทงานแฟนมีตติงออนไลน์
+      </div>
+    </section>
+
+    <!-- STAGE 3: PART C.1 -->
+    <section id="stage3" class="card">
+      <div class="stage-header">
+        <div>
+          <span class="stage-tag">Stage 3 • Pages 19–20 • Part C.1 Reading</span>
+          <h2>Reading Strategies &amp; Mark Tuan's Interview</h2>
+        </div>
+        <span id="xpStage3" class="stage-xp">0 / 12 XP</span>
+      </div>
+
+      <div class="strategy-grid">
+        <div class="strategy-card">
+          <strong>1. Skimming (อ่านจับใจความรวม)</strong>
+          <span>อ่านหัวข้อ ย่อหน้าแรก และคำถามของผู้สัมภาษณ์เพื่อจับโครงเรื่อง</span>
+        </div>
+        <div class="strategy-card">
+          <strong>2. Scanning (กวาดสายตาหาข้อมูลเฉพาะ)</strong>
+          <span>มองหาตัวเลข ช่วงเวลา และชื่อเพลงอย่างรวดเร็ว (ใช้กับ Q1–Q6)</span>
+        </div>
+        <div class="strategy-card">
+          <strong>3. Reference (ย้อนดูคำสรรพนาม)</strong>
+          <span>เมื่อถามว่า it, they หรือ that หมายถึงอะไร ให้ย้อนดูประโยคก่อนหน้า (ใช้กับ Q7)</span>
+        </div>
+        <div class="strategy-card">
+          <strong>4. Inference (ตีความจากนัยสำคัญ)</strong>
+          <span>สรุปความหมายอย่างมีเหตุผลจากคำบอกใบ้ที่ไม่ได้ระบุตรงตัว (ใช้กับ Q8)</span>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" onclick="openTab(0, this)">1. Intro &amp; Reunion (p.19)</button>
+        <button type="button" class="tab-btn" onclick="openTab(1, this)">2. Solo Album (p.19)</button>
+        <button type="button" class="tab-btn" onclick="openTab(2, this)">3. Since 2014 (p.19)</button>
+        <button type="button" class="tab-btn" onclick="openTab(3, this)">4. Songs &amp; Charity (p.20)</button>
+        <button type="button" class="tab-btn" onclick="openTab(4, this)">5. Thailand &amp; Goals (p.20)</button>
+      </div>
+
+      <div id="readingPanels"></div>
+
+      <div class="checklist-box">
+        <strong style="color:var(--primary-dark);">Scanning Checklist (ขีดเส้นใต้ในหนังสือหน้า 19–20 แล้วติ๊กเมื่อกลุ่มหาเบาะแสเจอ • ข้อละ 3 XP)</strong>
+        <label class="checklist-item">
+          <input type="checkbox" class="scan-chk" data-idx="0" onchange="updateChecklist()" />
+          <span><strong>เบาะแสที่ 1:</strong> Mark Tuan ทำงานในวงการดนตรีมานานแค่ไหนแล้ว (Paragraph 1)</span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" class="scan-chk" data-idx="1" onchange="updateChecklist()" />
+          <span><strong>เบาะแสที่ 2:</strong> ผลงานถัดไปของ Mark หลังการกลับมารวมตัวของ GOT7 คืออะไร (Paragraph 1 &amp; 3)</span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" class="scan-chk" data-idx="2" onchange="updateChecklist()" />
+          <span><strong>เบาะแสที่ 3:</strong> สิ่งใดที่ทำให้สมาชิกวง GOT7 ยังคงอยู่ร่วมกันและทำคัมแบ็กสำเร็จ (Paragraph 2)</span>
+        </label>
+        <label class="checklist-item">
+          <input type="checkbox" class="scan-chk" data-idx="3" onchange="updateChecklist()" />
+          <span><strong>เบาะแสที่ 4:</strong> แรงบันดาลใจของบทเพลงในอัลบั้มเดี่ยวและกิจกรรมเพื่อสังคมของเขาคืออะไร (Paragraph 3 &amp; Page 20)</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- STAGE 4: PART C.2 -->
+    <section id="stage4" class="card">
+      <div class="stage-header">
+        <div>
+          <span class="stage-tag">Stage 4 • Page 21 • Part C.2 Comprehension Boss</span>
+          <h2>Comprehension Quiz (Q1–Q8)</h2>
+        </div>
+        <span id="xpStage4" class="stage-xp">0 / 24 XP</span>
+      </div>
+      <p style="margin-top:0;color:var(--muted);">ช่วยกันหาคำตอบจากบทสัมภาษณ์หน้า 19–20 ให้ครบทั้ง 8 ข้อ (ข้อละ 3 XP) เมื่อมั่นใจแล้วจึงกดปุ่ม <strong>ตรวจคำตอบทั้งหมด</strong></p>
+
+      <div id="quizContainer"></div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" onclick="gradeQuiz()">ตรวจคำตอบ Part C.2 ทั้ง 8 ข้อ</button>
+        <span id="quizFeedbackSummary" style="align-self:center;font-weight:700;font-size:0.94rem;"></span>
+      </div>
+    </section>
+
+    <!-- STAGE 5: TEAM QUEST & EXIT TICKET -->
+    <section id="stage5" class="card">
+      <div class="stage-header">
+        <div>
+          <span class="stage-tag">Stage 5 • Post-Reading &amp; Exit Ticket</span>
+          <h2>Team Quest (3 บทบาท) &amp; Share One "Hidden Gem" Song</h2>
+        </div>
+        <span id="xpStage5" class="stage-xp">0 / 18 XP</span>
+      </div>
+
+      <div class="ethics-note">
+        <strong>ข้อตกลงการใช้ AI อย่างมีจริยธรรม:</strong> นักศึกษาสามารถใช้พจนานุกรมหรือเครื่องมือ AI เพื่อตรวจการออกเสียงหรือค้นความหมายของคำศัพท์เพิ่มเติมได้ แต่ต้องร่วมกันคิดและแต่งประโยคด้วยความเข้าใจของกลุ่มเอง ไม่คัดลอกคำตอบสำเร็จรูปมาวางทั้งหมด
+      </div>
+
+      <!-- Prompt 01 -->
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <div>
+            <span class="member-badge" id="p1Owner">สมาชิกคนที่ 1</span>
+            <strong style="margin-left:6px;">Prompt 01: Debut &amp; Discography (4 XP)</strong>
+          </div>
+          <button type="button" class="btn btn-tts" onclick="speakText('I have followed Taylor Swift since her debut in 2006. Her discography is full of memorable songs.')">🔊 ฟังตัวอย่าง</button>
+        </div>
+        <div class="starter-text">Starter: "I've followed [Artist] since their debut in [year]. Their discography is full of [adj.] songs."</div>
+        <textarea id="prompt1" rows="2" placeholder="พิมพ์ประโยคภาษาอังกฤษของสมาชิกคนที่ 1 ที่นี่..." oninput="onStage5Change()"></textarea>
+      </div>
+
+      <!-- Prompt 02 -->
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <div>
+            <span class="member-badge" id="p2Owner">สมาชิกคนที่ 2</span>
+            <strong style="margin-left:6px;">Prompt 02: A Hidden Gem Track (4 XP)</strong>
+          </div>
+          <button type="button" class="btn btn-tts" onclick="speakText('A hidden gem I recommend is Now or Never because the lyrics feel very personal and delightful.')">🔊 ฟังตัวอย่าง</button>
+        </div>
+        <div class="starter-text">Starter: "A hidden gem I recommend is '[Song]' because the lyrics feel very [personal / delightful]."</div>
+        <textarea id="prompt2" rows="2" placeholder="พิมพ์ประโยคภาษาอังกฤษของสมาชิกคนที่ 2 ที่นี่..." oninput="onStage5Change()"></textarea>
+      </div>
+
+      <!-- Prompt 03 -->
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <div>
+            <span class="member-badge" id="p3Owner">สมาชิกคนที่ 3</span>
+            <strong style="margin-left:6px;">Prompt 03: Outside of Music (4 XP)</strong>
+          </div>
+          <button type="button" class="btn btn-tts" onclick="speakText('Outside of music, I admire how Mark Tuan uses his platform to support charity and give back.')">🔊 ฟังตัวอย่าง</button>
+        </div>
+        <div class="starter-text">Starter: "Outside of music, I admire how [Artist] uses their platform to support charity and give back."</div>
+        <textarea id="prompt3" rows="2" placeholder="พิมพ์ประโยคภาษาอังกฤษของสมาชิกคนที่ 3 ที่นี่..." oninput="onStage5Change()"></textarea>
+      </div>
+
+      <!-- Team Exit Ticket -->
+      <div class="prompt-card" style="background:#FFFBEB;border-color:#FDE68A;">
+        <div class="prompt-head">
+          <div>
+            <span class="member-badge" style="background:var(--accent);">ภารกิจร่วมทั้งกลุ่ม</span>
+            <strong style="margin-left:6px;">Exit Ticket: Share One "Hidden Gem" Song (6 XP)</strong>
+          </div>
+          <button type="button" class="btn btn-tts" onclick="speakText('A hidden gem from GOT7 discography is Now or Never because its melody is so delightful.')">🔊 ฟังตัวอย่าง</button>
+        </div>
+        <p style="margin:4px 0 6px;font-size:0.9rem;">เขียนแนะนำเพลงหรือศิลปิน 1–2 ประโยค โดยใช้คำศัพท์จากหน้า 18 อย่างน้อย 1 คำ (แถบคำศัพท์ด้านล่างจะเปลี่ยนเป็นสีเขียวอัตโนมัติเมื่อตรวจพบคำศัพท์)</p>
+        <div id="vocabRadar" class="vocab-radar"></div>
+        <textarea id="exitTicket" rows="3" placeholder="Starter: A hidden gem from [Artist]'s discography is '[Song]' because its melody is so [adj.]!" oninput="onStage5Change()"></textarea>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-accent" onclick="submitMission()">สรุปคะแนนและสร้างใบส่งงานกลุ่ม</button>
+        <button type="button" class="btn btn-outline" onclick="resetAll()">ล้างข้อมูลเริ่มใหม่</button>
+      </div>
+      <div id="submitStatus" class="status-msg"></div>
+
+      <!-- RECEIPT -->
+      <div id="receiptBox" class="receipt">
+        <h3 style="margin:0 0 6px;color:var(--primary-dark);">ใบยืนยันผลการทำภารกิจ (SU002002 Sec 3212 • Week 2 Session 2)</h3>
+        <p style="margin:0;font-size:0.9rem;color:var(--muted);">คัดลอกข้อความด้านล่างไปวางส่งในแชท MS Teams ของรายวิชา หรือบันทึกเป็น PDF เก็บเป็นหลักฐานของกลุ่ม</p>
+        <pre id="receiptText" class="receipt-pre"></pre>
+        <div class="action-row">
+          <button type="button" class="btn btn-primary" onclick="copyReceipt()">คัดลอกรายงานส่งใน MS Teams</button>
+          <button type="button" class="btn btn-outline" onclick="window.print()">พิมพ์ / บันทึก PDF</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // ตั้งค่า URL ของ Google Apps Script (เว้นว่างได้หากต้องการให้ส่งผ่าน MS Teams)
+    // =========================================================================
+    const GAS_WEBAPP_URL = "";
+
+    // =========================================================================
+    // DATA: เนื้อหาทั้งหมดจากสไลด์ Unit 1.3 (Super Plus++ Pages 17-21)
+    // =========================================================================
+    const ARTISTS = [
+      { id: 1, name: "Adele", hint: "British solo singer • Hello / Rolling in the Deep", img: "https://cdn.britannica.com/98/163898-050-B2E2A704/British-sensation-Adele.jpg" },
+      { id: 2, name: "Charlie Puth", hint: "American singer-songwriter • Attention / See You Again", img: "https://college.berklee.edu/sites/default/files/styles/scale_and_crop_16_9_large/public/d7/bcm/Charlie-Puth---Pub-2.jpg" },
+      { id: 3, name: "Taylor Swift", hint: "Global pop icon • Cruel Summer / Love Story", img: "https://media.wwltv.com/assets/CCT/images/c32fc928-5ebb-414c-bc56-a64ab88a496d/20251007T200341/c32fc928-5ebb-414c-bc56-a64ab88a496d_1140x641.jpg" },
+      { id: 4, name: "BTS", hint: "South Korean boy band • Butter / Dynamite", img: "https://bc.gmg.io/image/upload/q_auto,c_lfill,w_2560,h_1707,f_webp/media/gmg/HWTW77FOGFFH3P3QIO7VQUNZA4.jpg?api_key=wsls_8c3a4bc35af7684e" },
+      { id: 5, name: "GOT7", hint: "K-pop boy band (7 members) • Featured in pages 19-20!", img: "https://6.soompi.io/wp-content/uploads/image/adb69ef77b5f423d831788f54728ac94.jpeg?s=900x600&e=t" },
+      { id: 6, name: "BLACKPINK", hint: "K-pop girl group (4 members) • How You Like That", img: "https://cdn.displate.com/artwork/270x380/2026-02-15/576b91e4-6a0d-42ef-8136-beddad2f553e.jpg" },
+      { id: 7, name: "Billie Eilish", hint: "American singer-songwriter • Bad Guy / Birds of a Feather", img: "https://img.apmcdn.org/129a80af988da1445fee965983a8234d23e408d8/portrait/e4f2f1-20241112-billie-eilish-xcel-henry-hwu-05-600.jpg" },
+      { id: 8, name: "Ed Sheeran", hint: "British singer-songwriter • Shape of You / Perfect", img: "https://users-photos.b-cdn.net/117249/instagram/thumbnails/1148104_17877238456687418.jpg" }
+    ];
+
+    const ARTIST_OPTIONS = ["Adele", "Billie Eilish", "BLACKPINK", "BTS", "Charlie Puth", "Ed Sheeran", "GOT7", "Taylor Swift"];
+
+    const VOCAB_PAIRS = [
+      { id: 1, word: "1. debut (n.)", speak: "debut", defKey: "h", defText: "h. a person's first performance" },
+      { id: 2, word: "2. decade (n.)", speak: "decade", defKey: "i", defText: "i. a period of 10 years" },
+      { id: 3, word: "3. upcoming (adj.)", speak: "upcoming", defKey: "a", defText: "a. happening very soon" },
+      { id: 4, word: "4. delightful (adj.)", speak: "delightful", defKey: "g", defText: "g. highly pleasing" },
+      { id: 5, word: "5. charity (n.)", speak: "charity", defKey: "b", defText: "b. the voluntary giving of help" },
+      { id: 6, word: "6. appreciation (n.)", speak: "appreciation", defKey: "j", defText: "j. a feeling of admiration" },
+      { id: 7, word: "7. discography (n.)", speak: "discography", defKey: "f", defText: "f. the collection of music of a specific artist" },
+      { id: 8, word: "8. virtually (adv.)", speak: "virtually", defKey: "e", defText: "e. nearly, almost (in person)" },
+      { id: 9, word: "9. enjoy the ride (expr.)", speak: "enjoy the ride", defKey: "c", defText: "c. allow oneself to have a satisfactory time" },
+      { id: 10, word: "10. outside of sb/sth (adv.)", speak: "outside of somebody or something", defKey: "d", defText: "d. besides, aside from" }
+    ];
+
+    const DEFS_ORDERED = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"].map(k => VOCAB_PAIRS.find(v => v.defKey === k));
+
+    const READING_SECTIONS = [
+      {
+        title: "Page 19 (1/3) • Intro & GOT7's Reunion (Q&A 1)",
+        audio: "Mark Tuan has already had a remarkable career and yet, he's only just now formally making his solo debut. The 28-year-old singer-songwriter, rapper and model, known simply as Mark to millions, has already spent much of the past decade shattering records and entertaining audiences worldwide as a member of the wildly talented, hugely successful South Korean boy band, Got7. We spoke to Mark about the incredible comeback and legacy of Got7, his upcoming solo full-length debut album, finding peace in the public eye, and maintaining his smile. Interviewer: What do you think it is about Got7 that helped you all to stick together and pull this all off? Mark: We made a promise not only to each other, but to the fans that we will be back and that it would not be the end of Got7. With everyone's solo activities and schedules, it took a while to get everyone together, but in the end, we made it happen.",
+        html: `
+          <p><strong>Paragraph 1 (Introduction):</strong> Mark Tuan has already had a remarkable career and yet, he's only just now formally making his solo <span class="v-tip" title="การเปิดตัวครั้งแรก">debut</span>. The 28-year-old singer-songwriter, rapper and model, known simply as Mark to millions, has already spent much of the past <span class="v-tip" title="ทศวรรษ (10 ปี)">decade</span> <span class="v-tip" title="ทำลายสถิติ">shattering records</span> and entertaining audiences worldwide as a member of the wildly talented, hugely successful South Korean boy band, Got7. We spoke to Mark about the incredible comeback and <span class="v-tip" title="ผลงานและชื่อเสียงที่สืบทอดยาวนาน">legacy</span> of Got7, his <span class="v-tip" title="กำลังจะมาถึงเร็วๆ นี้">upcoming</span> solo full-length debut album, finding peace in the public eye, and maintaining his smile. Here's what he had to say...</p>
+          <p><span class="speaker-q">Interviewer:</span> You've been incredibly busy in the past few months, including the <span class="v-tip" title="น่ายินดีอย่างยิ่ง">delightful</span> return of Got7. It was all so incredibly impressive and successful! What do you think it is about Got7 that helped you all to stick together and <span class="v-tip" title="ทำเรื่องยากให้สำเร็จได้">pull this all off</span>?</p>
+          <p><span class="speaker-m">Mark:</span> We made a promise not only to each other, but to the fans that we will be back and that it would not be the end of Got7. With everyone's solo activities and schedules, it took a while to get everyone together, but in the end, we made it happen.</p>
+        `,
+        vocab: "Context Vocab: shattering records = ทำลายสถิติ • legacy = ผลงานสำคัญที่คงอยู่ยาวนาน • pull this all off = ทำภารกิจยากให้สำเร็จ"
+      },
+      {
+        title: "Page 19 (2/3) • Solo Album & Bandmate Support (Q&A 2–4)",
+        audio: "Interviewer: There's also your solo album coming out at the end of August. Is there anything you could tell us about the themes, lyrics and sounds to expect? Mark: All songs in this solo album are very personal to me and were written about certain times in my career in Korea. I've been experimenting with different sounds so you will hear some familiar and different genres on this album! Interviewer: How have the members of Got7 reacted to your solo career? Mark: They have been very supportive! Interviewer: Have any Got7 members given you good advice or critical feedback? Mark: Yes! They will always be honest with what I do and vice versa. So far, they like the route that I'm going with my music and are always encouraging me.",
+        html: `
+          <p><span class="speaker-q">Interviewer:</span> There's also your solo album coming out at the end of August. Is there anything you could tell us about the themes, lyrics and/or sounds to expect?</p>
+          <p><span class="speaker-m">Mark:</span> All songs in this solo album are very personal to me and were written about certain times in my career in Korea. I've been <span class="v-tip" title="ทดลองแนวทางใหม่ๆ">experimenting with</span> different sounds so you will hear some familiar and different genres on this album!</p>
+          <p><span class="speaker-q">Interviewer:</span> How have the members of Got7 reacted to your solo career?<br /><span class="speaker-m">Mark:</span> They have been very <span class="v-tip" title="ให้กำลังใจและสนับสนุน">supportive</span>!</p>
+          <p><span class="speaker-q">Interviewer:</span> Have any Got7 members given you good advice or critical feedback?<br /><span class="speaker-m">Mark:</span> Yes! They will always be honest with what I do and <span class="v-tip" title="ในทางกลับกันเช่นเดียวกัน">vice versa</span>. So far, they like the <span class="v-tip" title="ทิศทางหรือแนวทางดนตรี">route</span> that I'm going with my music and are always encouraging me.</p>
+        `,
+        vocab: "Context Vocab: experimenting with = ทดลองสไตล์ใหม่ • supportive = ให้การสนับสนุน • vice versa = ในทางกลับกัน • route = แนวทางดนตรี"
+      },
+      {
+        title: "Page 19 (3/3) • Mindset Change Since 2014 Debut (Q&A 5)",
+        audio: "Interviewer: How has your mindset or philosophy changed as a music artist since your 2014 debut? Mark: I came into the industry at a young age, not knowing anything. I was dependent on my family back in LA, but being by myself in Korea really changed my perspective on life. I started to think more about my future and what I really wanted to do with my life.",
+        html: `
+          <p><span class="speaker-q">Interviewer:</span> How has your mindset or philosophy changed as a music artist since your 2014 debut?</p>
+          <p><span class="speaker-m">Mark:</span> I came into the industry at a young age, not knowing anything. I was dependent on my family back in LA, but being by myself in Korea really changed my perspective on life. I started to think more about my future and what I really wanted to do with my life.</p>
+        `,
+        vocab: "Context Vocab: dependent on = พึ่งพา • perspective on life = มุมมองต่อชีวิต"
+      },
+      {
+        title: "Page 20 (1/2) • Songwriting, Hidden Gems & Charity (Q&A 6–8)",
+        audio: "Interviewer: You're a co-writer on many Got7 songs. What songs or lyrics stand out as ones you are most proud of, and why? Mark: Let Me because it was the first time I actually got into a session and helped co-write a song for the group. Interviewer: Which Got7 song do you feel should have gotten more love, just a hidden gem from the discography? Mark: I personally like Now or Never, but I think that we have a lot of hidden gems on a lot of our albums. Interviewer: Talking about your acts of charity for many different organizations. Can you talk about that, and how you use your platform? Mark: I always try to give back when given the opportunity. I want to make a difference and if I can help at least one person, that makes me happy.",
+        html: `
+          <p><span class="speaker-q">Interviewer:</span> You're a co-writer on many Got7 songs. What songs and/or lyrics stand out as ones you are most proud of, and why?<br /><span class="speaker-m">Mark:</span> "Let Me" because it was the first time I actually got into a session and helped co-write a song for the group.</p>
+          <p><span class="speaker-q">Interviewer:</span> Which Got7 song do you feel should have gotten more love? ...just a <span class="v-tip" title="เพลงดีที่คนยังไม่ค่อยรู้จัก">hidden gem</span> from the <span class="v-tip" title="รวมผลงานเพลงทั้งหมดของศิลปิน">discography</span>?<br /><span class="speaker-m">Mark:</span> I personally like "Now or Never," but I think that we have a lot of hidden gems on a lot of our albums.</p>
+          <p><span class="speaker-q">Interviewer:</span> Talking about your acts of <span class="v-tip" title="การกุศล การช่วยเหลือสังคม">charity</span> for many different organizations. Can you talk about <strong>that</strong>, and how you use your <span class="v-tip" title="พื้นที่สื่อและอิทธิพลสาธารณะ">platform</span>?<br /><span class="speaker-m">Mark:</span> I always try to <span class="v-tip" title="ตอบแทนสังคม">give back</span> when given the opportunity... I want to make a difference and if I can help at least one person, that makes me happy.</p>
+        `,
+        vocab: "Context Vocab: hidden gem = เพลงดีนอกกระแสที่น่าค้นพบ • give back = ตอบแทนสังคม • platform = ช่องทางหรืออิทธิพลสาธารณะ"
+      },
+      {
+        title: "Page 20 (2/2) • Thailand Fan Meeting & Future Goals (Q&A 9–11)",
+        audio: "Interviewer: You recently had a sold-out fan meeting in Thailand, where you got emotional with your bandmates by your side. Can you tell us what you were feeling, and how it went? Mark: Everything. It reminded me why I love what I do. So my greatest appreciation goes to all those that joined us in person and virtually. I love you all. It went great, it was a very special moment for everyone. Interviewer: What professional goals are still on the list for Mark, the idol? Mark: Many, and I hope everyone enjoys the ride with me as I attempt to achieve them. Interviewer: And outside of music, do you have any personal goals or interests you're hoping to explore next? Mark: I do, but it's a secret!",
+        html: `
+          <p><span class="speaker-q">Interviewer:</span> You recently had a sold-out fan meeting in Thailand, where you got emotional with your bandmates by your side... Can you tell us what you were feeling, and how it went?</p>
+          <p><span class="speaker-m">Mark:</span> Everything... it reminded me why I love what I do... so my greatest <span class="v-tip" title="ความซาบซึ้งและขอบคุณอย่างยิ่ง">appreciation</span> goes to all those that joined us in person and <span class="v-tip" title="ผ่านระบบออนไลน์ (ตรงข้ามกับมาเจอกันต่อหน้า)">virtually</span>. I love you all. It went great, it was a very special moment for everyone.</p>
+          <p><span class="speaker-q">Interviewer:</span> What professional goals are still on the list for Mark, the idol?<br /><span class="speaker-m">Mark:</span> Many... and I hope everyone <span class="v-tip" title="สนุกและมีความสุขไปกับการเดินทางครั้งนี้">enjoys the ride</span> with me as I attempt to achieve them.</p>
+          <p><span class="speaker-q">Interviewer:</span> And <span class="v-tip" title="นอกเหนือจาก">outside of</span> music, do you have any personal goals or interests you're hoping to explore next?<br /><span class="speaker-m">Mark:</span> I do... but it's a secret!</p>
+        `,
+        vocab: "Context Vocab: virtually (in this context) = ผ่านช่องทางออนไลน์ • enjoys the ride = สนุกไปกับเส้นทางนี้ • outside of = นอกเหนือจาก"
+      }
+    ];
+
+    const QUIZ_ITEMS = [
+      {
+        id: 1, strategy: "Scanning",
+        q: "1. According to the first paragraph, how long has Mark Tuan been a singer?",
+        opts: { a: "Five years", b: "Ten years", c: "Fifteen years", d: "Twenty years" },
+        ans: "b",
+        exp: "ย่อหน้าแรกใช้คำว่า 'much of the past decade' ซึ่ง decade หมายถึงระยะเวลา 10 ปี"
+      },
+      {
+        id: 2, strategy: "Scanning",
+        q: "2. After the reunion with Got7, what is Mark Tuan going to do?",
+        opts: {
+          a: "He is preparing for the end of Got7.",
+          b: "He is going to release his solo album.",
+          c: "He is going to promote his new movie.",
+          d: "He is going to travel with Got7 on the last world tour."
+        },
+        ans: "b",
+        exp: "บทสัมภาษณ์ระบุถึง 'his upcoming solo full-length debut album' ที่จะวางจำหน่ายปลายเดือนสิงหาคม"
+      },
+      {
+        id: 3, strategy: "Scanning",
+        q: "3. From the interview, what made the members of Got7 stick together?",
+        opts: {
+          a: "Their biggest concert",
+          b: "Mark's upcoming solo album",
+          c: "The successful and delightful reunion of Got7",
+          d: "The promise made among the members and with their fans"
+        },
+        ans: "d",
+        exp: "Mark ตอบชัดเจนว่า 'We made a promise not only to each other, but to the fans that we will be back'"
+      },
+      {
+        id: 4, strategy: "Scanning",
+        q: "4. Which sentence correctly describes Mark Tuan's album?",
+        opts: {
+          a: "His solo album will be released before the end of August.",
+          b: "Some members of Got7 are co-songwriters for his album.",
+          c: "Mark's personal life and experience will be expressed through his songs.",
+          d: "All of the songs on his album will reflect the thoughts and ideas of the new generation."
+        },
+        ans: "c",
+        exp: "Mark กล่าวว่า 'All songs in this solo album are very personal to me and were written about certain times in my career in Korea.'"
+      },
+      {
+        id: 5, strategy: "Scanning",
+        q: "5. Why was Mark proudest of the song \"Let Me\"?",
+        opts: {
+          a: "He was the soloist on this song.",
+          b: "This song expresses his perspective on life and love.",
+          c: "He co-wrote this song with other members for the first time.",
+          d: "He wrote the whole song for the group and it became their most famous song."
+        },
+        ans: "c",
+        exp: "Mark อธิบายว่า 'it was the first time I actually got into a session and helped co-write a song for the group.'"
+      },
+      {
+        id: 6, strategy: "Scanning",
+        q: "6. Besides being a singer, what activity does he do?",
+        opts: {
+          a: "He serves in the military.",
+          b: "He produces music videos.",
+          c: "He runs his own dancing school.",
+          d: "He uses his platform to do charity work for other people."
+        },
+        ans: "d",
+        exp: "ในหน้า 20 Mark พูดถึงการทำกิจกรรมเพื่อการกุศลและการใช้พื้นที่สื่อของตนเพื่อตอบแทนสังคม (give back)"
+      },
+      {
+        id: 7, strategy: "Reference",
+        q: "7. What does \"that\" refer to? (\"Talking about your acts of charity for many different organizations. Can you talk about that...\")",
+        opts: {
+          a: "Organizations",
+          b: "Doing acts of charity",
+          c: "His first solo album",
+          d: "Mark's future acting career"
+        },
+        ans: "b",
+        exp: "ย้อนดูประโยคก่อนหน้า คำว่า that แทนใจความหลักคือ 'your acts of charity' (การทำกิจกรรมเพื่อการกุศล)"
+      },
+      {
+        id: 8, strategy: "Inference",
+        q: "8. After reading this interview, it can be inferred that _____.",
+        opts: {
+          a: "Mark Tuan is quitting his career.",
+          b: "Mark Tuan enjoys his acting job.",
+          c: "Mark Tuan is going to meet his fans in Thailand.",
+          d: "Mark Tuan still has something else to do besides singing."
+        },
+        ans: "d",
+        exp: "เมื่อผู้สัมภาษณ์ถามถึงเป้าหมายส่วนตัวนอกเหนือจากดนตรี (outside of music) Mark ตอบว่า 'I do... but it's a secret!' จึงอนุมานได้ว่าเขายังมีแผนทำสิ่งอื่นอีก"
+      }
+    ];
+
+    const TARGET_EXIT_VOCAB = [
+      "debut", "decade", "upcoming", "delightful", "charity",
+      "appreciation", "discography", "virtually", "enjoy the ride", "outside of"
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY = "su002002_w2s2_state_v1";
+    let speechRate = 1.0;
+    let selectedWordId = null;
+
+    let state = {
+      groupName: "",
+      m1Name: "", m1Id: "",
+      m2Name: "", m2Id: "",
+      m3Name: "", m3Id: "",
+      teamsCheckin: false,
+      artistGuesses: {},
+      artistSongs: {},
+      partAChecked: false,
+      matchedIds: [],
+      checklist: [false, false, false, false],
+      quizAnswers: {},
+      quizGraded: false,
+      prompt1: "",
+      prompt2: "",
+      prompt3: "",
+      exitTicket: ""
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = Object.assign(state, JSON.parse(raw));
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // TEXT-TO-SPEECH (WEB SPEECH API)
+    // =========================================================================
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        alert("เบราว์เซอร์นี้ไม่รองรับระบบอ่านออกเสียงอัตโนมัติ");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = speechRate;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang.startsWith("en-US")) || voices.find(v => v.lang.startsWith("en"));
+      if (enVoice) utter.voice = enVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function toggleSpeechRate() {
+      speechRate = speechRate === 1.0 ? 0.85 : 1.0;
+      document.getElementById("speedBtn").textContent = "ความเร็วเสียง: " + speechRate + "x";
+    }
+
+    // =========================================================================
+    // RENDER FUNCTIONS
+    // =========================================================================
+    function renderTeamInputs() {
+      ["groupName", "m1Name", "m1Id", "m2Name", "m2Id", "m3Name", "m3Id"].forEach(id => {
+        document.getElementById(id).value = state[id] || "";
+      });
+      document.getElementById("teamsCheckin").checked = !!state.teamsCheckin;
+      syncMemberBadges();
+    }
+
+    function syncMemberBadges() {
+      document.getElementById("p1Owner").textContent = state.m1Name.trim() ? "คนที่ 1: " + state.m1Name.trim() : "สมาชิกคนที่ 1";
+      document.getElementById("p2Owner").textContent = state.m2Name.trim() ? "คนที่ 2: " + state.m2Name.trim() : "สมาชิกคนที่ 2";
+      document.getElementById("p3Owner").textContent = state.m3Name.trim() ? "คนที่ 3: " + state.m3Name.trim() : "สมาชิกคนที่ 3";
+    }
+
+    function onTeamChange() {
+      ["groupName", "m1Name", "m1Id", "m2Name", "m2Id", "m3Name", "m3Id"].forEach(id => {
+        state[id] = document.getElementById(id).value;
+      });
+      state.teamsCheckin = document.getElementById("teamsCheckin").checked;
+      syncMemberBadges();
+      saveState();
+      recalcXP();
+    }
+
+    function renderArtists() {
+      const grid = document.getElementById("artistsGrid");
+      grid.innerHTML = ARTISTS.map(a => {
+        const val = state.artistGuesses[a.id] || "";
+        const song = state.artistSongs[a.id] || "";
+        let statusCls = "";
+        if (state.partAChecked) {
+          statusCls = val === a.name ? "correct" : "wrong";
+        }
+        const opts = ARTIST_OPTIONS.map(opt =>
+          `<option value="${opt}" ${val === opt ? "selected" : ""}>${opt}</option>`
+        ).join("");
+        return `
+          <div class="artist-card ${statusCls}" id="artistCard_${a.id}">
+            <div class="artist-img-wrap">
+              <span class="artist-num">#${a.id}</span>
+              <img src="${a.img}" alt="Artist ${a.id}" loading="lazy"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+              <div class="artist-fallback" style="display:none;">
+                <strong>Picture #${a.id}</strong><br /><small>${a.hint}</small>
+              </div>
+            </div>
+            <div class="artist-body">
+              <select aria-label="เลือกศิลปินภาพที่ ${a.id}" onchange="onArtistSelect(${a.id}, this.value)">
+                <option value="">-- เลือกชื่อศิลปิน #${a.id} --</option>
+                ${opts}
+              </select>
+              <input type="text" placeholder="ระบุชื่อเพลงฮิต 1 เพลง" value="${escapeHtml(song)}"
+                     oninput="onArtistSong(${a.id}, this.value)" />
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function onArtistSelect(id, val) {
+      state.artistGuesses[id] = val;
+      saveState();
+      if (state.partAChecked) {
+        renderArtists();
+        recalcXP();
+      }
+    }
+
+    function onArtistSong(id, val) {
+      state.artistSongs[id] = val;
+      saveState();
+    }
+
+    function checkPartA() {
+      state.partAChecked = true;
+      saveState();
+      renderArtists();
+      const score = calcPartAXP();
+      const correctCount = score / 2;
+      document.getElementById("partAFeedback").textContent =
+        `ตอบถูก ${correctCount} / 8 ศิลปิน (ได้ ${score} / 16 XP) — สามารถปรับแก้ไขให้ถูกต้องครบทุกภาพได้`;
+      recalcXP();
+    }
+
+    function renderVocabGame() {
+      const wordsWrap = document.getElementById("vocabWords");
+      const defsWrap = document.getElementById("vocabDefs");
+
+      wordsWrap.innerHTML = VOCAB_PAIRS.map(v => {
+        const isMatched = state.matchedIds.includes(v.id);
+        const isSel = selectedWordId === v.id;
+        return `
+          <div class="match-item ${isMatched ? "matched" : ""} ${isSel ? "selected" : ""}"
+               onclick="selectWord(${v.id})">
+            <span><strong>${v.word}</strong> ${isMatched ? "✓ (" + v.defKey + ")" : ""}</span>
+            <button type="button" class="btn btn-tts"
+                    onclick="event.stopPropagation(); speakText('${v.speak}')">🔊</button>
+          </div>
+        `;
+      }).join("");
+
+      defsWrap.innerHTML = DEFS_ORDERED.map(v => {
+        const isMatched = state.matchedIds.includes(v.id);
+        return `
+          <div id="defItem_${v.defKey}" class="match-item ${isMatched ? "matched" : ""}"
+               onclick="selectDef('${v.defKey}', ${v.id})">
+            <span>${v.defText}</span>
+            ${isMatched ? "<strong>✓</strong>" : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectWord(id) {
+      if (state.matchedIds.includes(id)) return;
+      selectedWordId = selectedWordId === id ? null : id;
+      renderVocabGame();
+    }
+
+    function selectDef(defKey, correctWordId) {
+      if (state.matchedIds.includes(correctWordId)) return;
+      if (selectedWordId === null) return;
+      if (selectedWordId === correctWordId) {
+        state.matchedIds.push(correctWordId);
+        selectedWordId = null;
+        saveState();
+        renderVocabGame();
+        recalcXP();
+      } else {
+        const el = document.getElementById("defItem_" + defKey);
+        if (el) {
+          el.classList.add("shake");
+          setTimeout(() => el.classList.remove("shake"), 350);
+        }
+      }
+    }
+
+    function renderReading() {
+      const wrap = document.getElementById("readingPanels");
+      wrap.innerHTML = READING_SECTIONS.map((sec, idx) => `
+        <div class="reading-panel ${idx === 0 ? "active" : ""}" id="rPanel_${idx}">
+          <div class="reading-top">
+            <strong>${sec.title}</strong>
+            <button type="button" class="btn btn-tts" onclick="speakText(READING_SECTIONS[${idx}].audio)">🔊 ฟังเสียงอ่านภาษาอังกฤษ</button>
+          </div>
+          <div class="reading-text">${sec.html}</div>
+          <div class="vocab-bar">${sec.vocab}</div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".scan-chk").forEach(chk => {
+        const i = Number(chk.dataset.idx);
+        chk.checked = !!state.checklist[i];
+      });
+    }
+
+    function openTab(index, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".reading-panel").forEach((p, i) => {
+        p.classList.toggle("active", i === index);
+      });
+    }
+
+    function updateChecklist() {
+      document.querySelectorAll(".scan-chk").forEach(chk => {
+        state.checklist[Number(chk.dataset.idx)] = chk.checked;
+      });
+      saveState();
+      recalcXP();
+    }
+
+    function renderQuiz() {
+      const wrap = document.getElementById("quizContainer");
+      wrap.innerHTML = QUIZ_ITEMS.map(item => {
+        const chosen = state.quizAnswers[item.id] || "";
+        let cls = "";
+        let fbHtml = "";
+        if (state.quizGraded) {
+          const ok = chosen === item.ans;
+          cls = ok ? "q-correct" : "q-wrong";
+          fbHtml = `<div class="quiz-feedback" style="display:block;color:${ok ? "var(--success)" : "var(--danger)"};">
+            ${ok ? "ถูกต้อง (+3 XP):" : `คำตอบที่ถูกต้องคือข้อ ${item.ans}:`} ${item.exp}
+          </div>`;
+        }
+        const optsHtml = Object.entries(item.opts).map(([k, txt]) => `
+          <label class="quiz-opt">
+            <input type="radio" name="q_${item.id}" value="${k}" ${chosen === k ? "checked" : ""}
+                   onchange="onQuizPick(${item.id}, '${k}')" />
+            <span><strong>${k}.</strong> ${txt}</span>
+          </label>
+        `).join("");
+        return `
+          <div class="quiz-item ${cls}">
+            <div class="quiz-q-head">
+              <strong>${item.q}</strong>
+              <span class="q-strat">Strategy: ${item.strategy}</span>
+            </div>
+            <div class="quiz-options">${optsHtml}</div>
+            ${fbHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function onQuizPick(qId, val) {
+      state.quizAnswers[qId] = val;
+      saveState();
+      if (state.quizGraded) {
+        renderQuiz();
+        recalcXP();
+      }
+    }
+
+    function gradeQuiz() {
+      const answered = Object.keys(state.quizAnswers).length;
+      if (answered < QUIZ_ITEMS.length) {
+        document.getElementById("quizFeedbackSummary").textContent =
+          `กรุณาเลือกคำตอบให้ครบทั้ง 8 ข้อก่อนกดตรวจ (ตอบแล้ว ${answered}/8 ข้อ)`;
+        return;
+      }
+      state.quizGraded = true;
+      saveState();
+      renderQuiz();
+      const xp = calcQuizXP();
+      document.getElementById("quizFeedbackSummary").textContent =
+        `ได้คะแนน ${xp / 3} / 8 ข้อ (${xp} / 24 XP)`;
+      recalcXP();
+    }
+
+    function renderStage5() {
+      document.getElementById("prompt1").value = state.prompt1 || "";
+      document.getElementById("prompt2").value = state.prompt2 || "";
+      document.getElementById("prompt3").value = state.prompt3 || "";
+      document.getElementById("exitTicket").value = state.exitTicket || "";
+      renderVocabRadar();
+    }
+
+    function renderVocabRadar() {
+      const txt = (state.exitTicket || "").toLowerCase();
+      document.getElementById("vocabRadar").innerHTML = TARGET_EXIT_VOCAB.map(w => {
+        const hit = txt.includes(w);
+        return `<span class="radar-chip ${hit ? "hit" : ""}">${hit ? "✓ " : ""}${w}</span>`;
+      }).join("");
+    }
+
+    function onStage5Change() {
+      state.prompt1 = document.getElementById("prompt1").value;
+      state.prompt2 = document.getElementById("prompt2").value;
+      state.prompt3 = document.getElementById("prompt3").value;
+      state.exitTicket = document.getElementById("exitTicket").value;
+      renderVocabRadar();
+      saveState();
+      recalcXP();
+    }
+
+    // =========================================================================
+    // XP CALCULATIONS (CLEAN INTEGERS — TOTAL 100 XP)
+    // =========================================================================
+    function isTeamComplete() {
+      return state.m1Name.trim() && state.m1Id.trim() &&
+             state.m2Name.trim() && state.m2Id.trim() &&
+             state.m3Name.trim() && state.m3Id.trim();
+    }
+
+    function calcStage0XP() {
+      return (isTeamComplete() && state.teamsCheckin) ? 10 : 0;
+    }
+
+    function calcPartAXP() {
+      if (!state.partAChecked) return 0;
+      let count = 0;
+      ARTISTS.forEach(a => {
+        if (state.artistGuesses[a.id] === a.name) count++;
+      });
+      return count * 2;
+    }
+
+    function calcVocabXP() {
+      return state.matchedIds.length * 2;
+    }
+
+    function calcChecklistXP() {
+      return state.checklist.filter(Boolean).length * 3;
+    }
+
+    function calcQuizXP() {
+      if (!state.quizGraded) return 0;
+      let count = 0;
+      QUIZ_ITEMS.forEach(item => {
+        if (state.quizAnswers[item.id] === item.ans) count++;
+      });
+      return count * 3;
+    }
+
+    function hasExitVocab() {
+      const txt = (state.exitTicket || "").toLowerCase();
+      return TARGET_EXIT_VOCAB.some(w => txt.includes(w));
+    }
+
+    function calcStage5XP() {
+      let xp = 0;
+      if (state.prompt1.trim().length >= 12) xp += 4;
+      if (state.prompt2.trim().length >= 12) xp += 4;
+      if (state.prompt3.trim().length >= 12) xp += 4;
+      if (state.exitTicket.trim().length >= 15 && hasExitVocab()) xp += 6;
+      return xp;
+    }
+
+    function recalcXP() {
+      const s0 = calcStage0XP();
+      const s1 = calcPartAXP();
+      const s2 = calcVocabXP();
+      const s3 = calcChecklistXP();
+      const s4 = calcQuizXP();
+      const s5 = calcStage5XP();
+      const total = s0 + s1 + s2 + s3 + s4 + s5;
+
+      document.getElementById("xpStage0").textContent = `${s0} / 10 XP`;
+      document.getElementById("xpStage1").textContent = `${s1} / 16 XP`;
+      document.getElementById("xpStage2").textContent = `${s2} / 20 XP`;
+      document.getElementById("xpStage3").textContent = `${s3} / 12 XP`;
+      document.getElementById("xpStage4").textContent = `${s4} / 24 XP`;
+      document.getElementById("xpStage5").textContent = `${s5} / 18 XP`;
+
+      document.getElementById("xpText").textContent = `${total} / 100 XP`;
+      document.getElementById("xpFill").style.width = `${total}%`;
+
+      let rank = "Trainee";
+      if (total >= 90) rank = "Global Icon";
+      else if (total >= 75) rank = "Headliner";
+      else if (total >= 50) rank = "Rising Star";
+      else if (total >= 25) rank = "Rookie";
+      document.getElementById("rankText").textContent = rank;
+
+      const tStatus = document.getElementById("teamStatusText");
+      if (s0 === 10) {
+        tStatus.textContent = "ลงทะเบียนกลุ่มครบ 3 คนแล้ว (+10 XP)";
+        tStatus.style.color = "var(--success)";
+      } else {
+        tStatus.textContent = "กรอกชื่อและรหัสครบ 3 คน พร้อมติ๊กเช็กชื่อ MS Teams";
+        tStatus.style.color = "var(--muted)";
+      }
+
+      return { s0, s1, s2, s3, s4, s5, total, rank };
+    }
+
+    // =========================================================================
+    // SUBMISSION & EXPORT
+    // =========================================================================
+    async function submitMission() {
+      const statusEl = document.getElementById("submitStatus");
+      if (!isTeamComplete()) {
+        statusEl.style.color = "var(--danger)";
+        statusEl.textContent = "กรุณากรอกชื่อ–นามสกุล และรหัสนักศึกษาให้ครบทั้ง 3 คนในด่าน 0 ก่อนสร้างใบส่งงาน";
+        document.getElementById("stage0").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+
+      const scores = recalcXP();
+      const now = new Date().toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" });
+      const gName = state.groupName.trim() || "ไม่ระบุชื่อกลุ่ม";
+
+      const report = [
+        "=== รายงานผลการทำภารกิจ SU002002 Section 3212 ===",
+        "บทเรียน: Week 2 Session 2 — Unit 1.3 It's Reel Time! (Mark Tuan & GOT7)",
+        "วันเวลาส่ง: " + now,
+        "กลุ่ม: " + gName,
+        "สมาชิกคนที่ 1: " + state.m1Name.trim() + " (" + state.m1Id.trim() + ")",
+        "สมาชิกคนที่ 2: " + state.m2Name.trim() + " (" + state.m2Id.trim() + ")",
+        "สมาชิกคนที่ 3: " + state.m3Name.trim() + " (" + state.m3Id.trim() + ")",
+        "----------------------------------------",
+        "คะแนนรวม: " + scores.total + " / 100 XP (" + scores.rank + ")",
+        "• Check-in กลุ่ม: " + scores.s0 + "/10 XP",
+        "• Part A Artists: " + scores.s1 + "/16 XP",
+        "• Part B Vocab Match: " + scores.s2 + "/20 XP",
+        "• Part C.1 Scanning: " + scores.s3 + "/12 XP",
+        "• Part C.2 Quiz (Q1-Q8): " + scores.s4 + "/24 XP",
+        "• Team Quest & Exit Ticket: " + scores.s5 + "/18 XP",
+        "----------------------------------------",
+        "[Prompt 01 - " + state.m1Name.trim() + "] " + (state.prompt1.trim() || "-"),
+        "[Prompt 02 - " + state.m2Name.trim() + "] " + (state.prompt2.trim() || "-"),
+        "[Prompt 03 - " + state.m3Name.trim() + "] " + (state.prompt3.trim() || "-"),
+        "[Exit Ticket - Hidden Gem] " + (state.exitTicket.trim() || "-")
+      ].join("\n");
+
+      document.getElementById("receiptText").textContent = report;
+      document.getElementById("receiptBox").classList.add("show");
+
+      if (GAS_WEBAPP_URL) {
+        statusEl.style.color = "var(--primary)";
+        statusEl.textContent = "กำลังส่งข้อมูลเข้า Google Sheets...";
+        try {
+          await fetch(GAS_WEBAPP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              timestamp: now,
+              lesson: "W2-S2 Unit 1.3",
+              groupName: gName,
+              members: [
+                { name: state.m1Name.trim(), id: state.m1Id.trim() },
+                { name: state.m2Name.trim(), id: state.m2Id.trim() },
+                { name: state.m3Name.trim(), id: state.m3Id.trim() }
+              ],
+              scores,
+              prompt1: state.prompt1.trim(),
+              prompt2: state.prompt2.trim(),
+              prompt3: state.prompt3.trim(),
+              exitTicket: state.exitTicket.trim()
+            })
+          });
+          statusEl.style.color = "var(--success)";
+          statusEl.textContent = "ส่งข้อมูลเข้า Google Sheets และสร้างใบยืนยันเรียบร้อยแล้ว";
+        } catch (err) {
+          statusEl.style.color = "var(--accent)";
+          statusEl.textContent = "สร้างใบยืนยันเรียบร้อยแล้ว (กรุณากดคัดลอกรายงานส่งในแชท MS Teams เพิ่มเติม)";
+        }
+      } else {
+        statusEl.style.color = "var(--success)";
+        statusEl.textContent = "สร้างใบยืนยันเรียบร้อยแล้ว กรุณากดคัดลอกรายงานส่งในแชท MS Teams";
+      }
+    }
+
+    function copyReceipt() {
+      const txt = document.getElementById("receiptText").textContent;
+      navigator.clipboard.writeText(txt).then(() => {
+        alert("คัดลอกรายงานเรียบร้อยแล้ว นำไปวางส่งในแชท MS Teams ได้ทันที");
+      });
+    }
+
+    function resetAll() {
+      if (!confirm("ต้องการล้างข้อมูลทั้งหมดของกลุ่มเพื่อเริ่มทำใหม่ใช่หรือไม่")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    loadState();
+    renderTeamInputs();
+    renderArtists();
+    renderVocabGame();
+    renderReading();
+    renderQuiz();
+    renderStage5();
+    recalcXP();
+  </script>
+</body>
+</html>
