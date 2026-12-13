@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ตรวจสอบสถานะการส่งงาน | SU002002 Sec 3212</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans Thai', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .font-num {
+      font-family: 'Inter', 'Noto Sans Thai', sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    @media print {
+      body {
+        background-color: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      table {
+        font-size: 11px !important;
+      }
+      tr {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Top Header -->
+  <header class="bg-[#1E3A5F] text-white shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-sky-100 tracking-wide">
+            SU002002
+          </span>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-400/20 text-sky-100">
+            Section 3212
+          </span>
+          <span class="text-xs text-slate-300">อัปเดตข้อมูล: 14 ธันวาคม 2569</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+          ตรวจสอบสถานะการส่งงานนักศึกษา (Unit 1.2 &amp; Unit 1.3)
+        </h1>
+        <p class="text-sm text-slate-200 mt-1">
+          เรียงตามใบรายชื่ออย่างเป็นทางการ 36 คน · แสดงเฉพาะสถานะการส่งงานและหมายเหตุ (ไม่แสดงคะแนนรายบุคคล)
+        </p>
+      </div>
+      <div class="no-print flex items-center gap-2 shrink-0">
+        <button
+          id="printBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white text-[#1E3A5F] hover:bg-sky-50 font-semibold text-sm shadow-sm transition cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+          </svg>
+          พิมพ์ / บันทึก PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+    <!-- KPI Summary Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" aria-label="สรุปภาพรวมการส่งงาน">
+      <div class="print-card bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+        <p class="text-xs font-medium text-slate-500">นักศึกษาในใบรายชื่อ</p>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="kpiTotal" class="font-num text-2xl font-bold text-slate-900">36</span>
+          <span class="text-xs text-slate-500">คน</span>
+        </div>
+        <p class="text-xs text-slate-400 mt-1">ลำดับที่ 1–36 ตามระบบ</p>
+      </div>
+
+      <div class="print-card bg-white rounded-xl border border-emerald-200 p-4 shadow-sm">
+        <p class="text-xs font-medium text-emerald-700">ส่งครบทั้ง 2 งาน</p>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="kpiComplete" class="font-num text-2xl font-bold text-emerald-700">34</span>
+          <span class="text-xs text-emerald-600">คน (<span id="kpiRate" class="font-num">94.4%</span>)</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">Unit 1.2 และ Unit 1.3</p>
+      </div>
+
+      <div class="print-card bg-white rounded-xl border border-rose-200 p-4 shadow-sm">
+        <p class="text-xs font-medium text-rose-700">ยังไม่พบการส่งงาน</p>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="kpiMissing" class="font-num text-2xl font-bold text-rose-700">2</span>
+          <span class="text-xs text-rose-600">คน</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">ขาดทั้ง Unit 1.2 และ 1.3</p>
+      </div>
+
+      <div class="print-card bg-white rounded-xl border border-amber-200 p-4 shadow-sm">
+        <p class="text-xs font-medium text-amber-800">รอตรวจสอบชื่อ/นอกรายชื่อ</p>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="kpiOutRoster" class="font-num text-2xl font-bold text-amber-700">1</span>
+          <span class="text-xs text-amber-700">คน</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">กรุณาติดต่ออาจารย์ผู้สอน</p>
+      </div>
+    </section>
+
+    <!-- Search & Filter Toolbar -->
+    <section class="no-print bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center gap-3">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="พิมพ์รหัสนักศึกษา (เช่น 691210481), ชื่อ-นามสกุล หรือชื่อทีม เพื่อเช็กสถานะ..."
+            class="w-full pl-10 pr-10 py-2.5 text-sm rounded-lg border border-slate-300 focus:border-[#1E3A5F] focus:ring-2 focus:ring-sky-200 outline-none transition"
+            autocomplete="off"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            aria-label="ล้างคำค้นหา"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="filterGroup" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="ตัวกรองสถานะ">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer bg-[#1E3A5F] text-white">
+            ทั้งหมด (<span class="font-num">36</span>)
+          </button>
+          <button type="button" data-filter="complete" class="filter-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            ส่งครบแล้ว (<span class="font-num">34</span>)
+          </button>
+          <button type="button" data-filter="missing" class="filter-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            ยังไม่ส่ง (<span class="font-num">2</span>)
+          </button>
+          <button type="button" data-filter="notice" class="filter-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            มีหมายเหตุ (<span class="font-num">8</span>)
+          </button>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-500">
+        คำแนะนำ: คลิกที่แถวชื่อของตนเองเพื่อดูรายละเอียดการส่งงานรายบุคคล หรือพิมพ์รหัสนักศึกษา 9 หลักเพื่อค้นหาทันที
+      </p>
+    </section>
+
+    <!-- Individual Spotlight Card (shown on row click or single-student search match) -->
+    <section id="spotlightCard" class="hidden no-print bg-white rounded-xl border-2 border-[#1E3A5F]/20 shadow-md p-4 sm:p-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="spotBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+            <span id="spotOrder" class="text-xs text-slate-500 font-num"></span>
+          </div>
+          <h2 id="spotName" class="text-lg font-bold text-slate-900 mt-1"></h2>
+          <p id="spotId" class="text-sm font-semibold text-[#1E3A5F] font-num"></p>
+        </div>
+        <button
+          id="closeSpotlightBtn"
+          type="button"
+          aria-label="ปิดรายละเอียด"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+        <div id="spotU12Box" class="rounded-lg border p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Unit 1.2 (ใบงาน + คลิป)</span>
+            <span id="spotU12Status" class="text-xs font-semibold px-2 py-0.5 rounded-full"></span>
+          </div>
+          <p id="spotU12Detail" class="text-sm text-slate-700 mt-1.5"></p>
+        </div>
+
+        <div id="spotU13Box" class="rounded-lg border p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Unit 1.3 (ใบงานกลุ่ม)</span>
+            <span id="spotU13Status" class="text-xs font-semibold px-2 py-0.5 rounded-full"></span>
+          </div>
+          <p id="spotU13Detail" class="text-sm text-slate-700 mt-1.5"></p>
+        </div>
+      </div>
+
+      <div id="spotNoteBox" class="hidden mt-3 rounded-lg bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-sm text-amber-900">
+        <span class="font-semibold">หมายเหตุจากอาจารย์: </span>
+        <span id="spotNoteText"></span>
+      </div>
+    </section>
+
+    <!-- Main Roster Table -->
+    <section class="print-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
+        <h2 class="text-sm sm:text-base font-bold text-slate-800">
+          ตารางตรวจสอบสถานะการส่งงาน (ตามใบรายชื่อ Sec 3212)
+        </h2>
+        <span id="resultCount" class="text-xs font-medium text-slate-500">
+          แสดง 36 จาก 36 คน
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100/90 text-slate-600 text-xs font-semibold border-b border-slate-200">
+              <th class="py-3 px-3 sm:px-4 w-12 text-center">ที่</th>
+              <th class="py-3 px-3 sm:px-4 w-32">รหัสนักศึกษา</th>
+              <th class="py-3 px-3 sm:px-4">ชื่อ-นามสกุล</th>
+              <th class="py-3 px-3 sm:px-4 w-44">Unit 1.2</th>
+              <th class="py-3 px-3 sm:px-4 w-44">Unit 1.3</th>
+              <th class="py-3 px-3 sm:px-4">หมายเหตุสำหรับนักศึกษา</th>
+            </tr>
+          </thead>
+          <tbody id="rosterBody" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="hidden py-10 px-4 text-center">
+        <p class="text-sm font-medium text-slate-600">ไม่พบรายชื่อหรือรหัสนักศึกษาที่ตรงกับคำค้นหา</p>
+        <p class="text-xs text-slate-400 mt-1">ลองตรวจสอบตัวเลขรหัสนักศึกษา 9 หลัก หรือกดล้างคำค้นหาเพื่อดูรายชื่อทั้งหมด</p>
+      </div>
+    </section>
+
+    <!-- Out-of-Roster Notice Card -->
+    <section id="outRosterSection" class="print-card rounded-xl border border-amber-300 bg-amber-50/80 p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-200/80 text-amber-900">
+              แจ้งตรวจสอบรายชื่อเพิ่มเติม (1 คน)
+            </span>
+            <span class="text-xs text-amber-800">ไม่พบชื่อในใบรายชื่อ Sec 3212</span>
+          </div>
+          <h3 class="text-base font-bold text-amber-950">
+            <span class="font-num">691212502</span> · นางสาวปวรวรรณ ดีเจริญ
+          </h3>
+          <p class="text-sm text-amber-900 leading-relaxed">
+            ระบบพบการส่งงาน <span class="font-semibold">Unit 1.2 (ทีม: นำดิน)</span> แต่ไม่พบชื่อในใบรายชื่ออย่างเป็นทางการของ Sec 3212 และไม่พบการส่งงาน Unit 1.3
+            กรุณาติดต่ออาจารย์ผู้สอนเพื่อตรวจสอบกลุ่มเรียน (Section) และสถานะการลงทะเบียนค่ะ
+          </p>
+        </div>
+        <button
+          id="inspectOutRosterBtn"
+          type="button"
+          class="no-print shrink-0 self-start px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition cursor-pointer"
+        >
+          ดูรายละเอียด
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer Note -->
+    <footer class="text-center text-xs text-slate-500 pb-6 pt-1 space-y-1">
+      <p>หากนักศึกษาพบว่าสถานะการส่งงานไม่ตรงกับที่ส่งจริง หรือมีการพิมพ์รหัสนักศึกษาคลาดเคลื่อน กรุณาแจ้งอาจารย์ผู้สอนพร้อมหลักฐานการส่งงานนะคะ</p>
+      <p class="text-slate-400">รายวิชา SU002002 · Section 3212</p>
+    </footer>
+  </main>
+
+  <script>
+    const ROSTER_DATA = [
+      { no: 1, id: "691110125", name: "Mr. Ratchata Thongdee", u12: true, u12Team: "Mango", u12Attempts: 3, u13: true, u13Team: "Mango", note: "" },
+      { no: 2, id: "691110322", name: "Mr. Niphun Singhasee", u12: true, u12Team: "Princess", u12Attempts: 3, u13: true, u13Team: "Mango", note: "" },
+      { no: 3, id: "691110323", name: "Miss Bupha Phasukkhan", u12: true, u12Team: "Mango", u12Attempts: 3, u13: true, u13Team: "Mango", note: "" },
+      { no: 4, id: "691210481", name: "Miss Kanyanat Sriphuthon", u12: true, u12Team: "โมตูน", u12Attempts: 5, u13: true, u13Team: "โมตูน", note: "" },
+      { no: 5, id: "691210490", name: "Mr. Nuttawut Chuangtuek", u12: true, u12Team: "Neko-jump", u12Attempts: 2, u13: true, u13Team: "Katears", note: "" },
+      { no: 6, id: "691210499", name: "Miss Netchanok Netphasom", u12: true, u12Team: "คู่หูนางฟ้า", u12Attempts: 2, u13: true, u13Team: "แก๊งนางฟ้า", note: "" },
+      { no: 7, id: "691210517", name: "Mr. Siwakorn Lueaikrathok", u12: true, u12Team: "Neko-jump", u12Attempts: 2, u13: true, u13Team: "Katears", note: "อาจารย์แก้ไขรหัส Unit 1.2 รอบแรก (691210157 → 691210517) ให้ตรงใบรายชื่อแล้ว" },
+      { no: 8, id: "691210524", name: "Miss Supicha Namkhan", u12: true, u12Team: "โมตูน", u12Attempts: 5, u13: true, u13Team: "โมตูน", note: "" },
+      { no: 9, id: "691210597", name: "Mr. Chanon Yodpakatatip", u12: true, u12Team: "ตุ้ยดุ้ย", u12Attempts: 2, u13: true, u13Team: "ตุ่ยดุ้ย", note: "" },
+      { no: 10, id: "691210602", name: "Mr. Pichet Chanapoj", u12: false, u12Team: "", u12Attempts: 0, u13: false, u13Team: "", note: "ยังไม่พบข้อมูลการส่งงานทั้ง Unit 1.2 และ Unit 1.3 กรุณาติดต่ออาจารย์" },
+      { no: 11, id: "691210794", name: "Miss Suwichada Suwanmani", u12: true, u12Team: "We love movies", u12Attempts: 5, u13: true, u13Team: "พี่มาสองคน", note: "" },
+      { no: 12, id: "691210812", name: "Miss Panjama Worasan", u12: true, u12Team: "Divasaosuay", u12Attempts: 3, u13: true, u13Team: "2 us", note: "" },
+      { no: 13, id: "691210822", name: "Miss Rinrada Thongboonnak", u12: true, u12Team: "Divasaosuay", u12Attempts: 3, u13: true, u13Team: "2 us", note: "" },
+      { no: 14, id: "691210831", name: "Mr. Tanapong Ketkaew", u12: false, u12Team: "", u12Attempts: 0, u13: false, u13Team: "", note: "ยังไม่พบข้อมูลการส่งงานทั้ง Unit 1.2 และ Unit 1.3 กรุณาติดต่ออาจารย์" },
+      { no: 15, id: "691210879", name: "Mr. Kraiwich Kannarach", u12: true, u12Team: "นำดิน", u12Attempts: 2, u13: true, u13Team: "ตุ่ยดุ้ย", note: "อาจารย์แก้ไขรหัส Unit 1.3 (691218079 → 691210879) ให้ตรงใบรายชื่อแล้ว" },
+      { no: 16, id: "691210882", name: "Mr. Supawit Jintanaolan", u12: true, u12Team: "ตุ้ยดุ้ย", u12Attempts: 2, u13: true, u13Team: "ตุ่ยดุ้ย", note: "" },
+      { no: 17, id: "691212033", name: "Miss Pornlapat Lekma", u12: true, u12Team: "Listening Duo", u12Attempts: 3, u13: true, u13Team: "Mhong ngeng thum", note: "" },
+      { no: 18, id: "691212099", name: "Miss Nattawalan Chaichana", u12: true, u12Team: "Listening Duo", u12Attempts: 3, u13: true, u13Team: "Mhong ngeng thum", note: "" },
+      { no: 19, id: "691212120", name: "Miss Punnasa Thongsook", u12: true, u12Team: "Ahyaygordaii", u12Attempts: 3, u13: true, u13Team: "Mhong ngeng thum", note: "" },
+      { no: 20, id: "691212163", name: "Mr. Kitisak Busaswai", u12: true, u12Team: "Princess", u12Attempts: 3, u13: true, u13Team: "Katears", note: "" },
+      { no: 21, id: "691212168", name: "Miss Chavisa Imum", u12: true, u12Team: "Malah", u12Attempts: 3, u13: true, u13Team: "We love Jungkook", note: "" },
+      { no: 22, id: "691212187", name: "Miss Nutwara Yaikaew", u12: true, u12Team: "เพื่อนของพั้นคุง", u12Attempts: 2, u13: true, u13Team: "hahaha", note: "อาจารย์แก้ไขรหัส Unit 1.3 (691211287 → 691212187) ให้ตรงใบรายชื่อแล้ว" },
+      { no: 23, id: "691212237", name: "Miss Yathip Saengin", u12: true, u12Team: "เพื่อนของพั้นคุง", u12Attempts: 2, u13: true, u13Team: "hahaha", note: "" },
+      { no: 24, id: "691212246", name: "Miss Nutruja Junoi", u12: true, u12Team: "Malah", u12Attempts: 3, u13: true, u13Team: "We love Jungkook", note: "" },
+      { no: 25, id: "691212255", name: "Miss Naritsara Sarasuk", u12: true, u12Team: "No Wi-Fi No Life", u12Attempts: 2, u13: true, u13Team: "No Wi-Fi No Life", note: "" },
+      { no: 26, id: "691212267", name: "Miss Pornpawee Boonsamai", u12: true, u12Team: "Ahyaygordaii", u12Attempts: 3, u13: true, u13Team: "hahaha", note: "Unit 1.2 รอบที่ 2–3 ระบบไม่พบข้อมูลพาร์ต C2 และแท็ก D2 (กรุณาเช็กกับอาจารย์)" },
+      { no: 27, id: "691212283", name: "Miss Laphatrada Pensavang", u12: true, u12Team: "คู่หูนางฟ้า", u12Attempts: 2, u13: true, u13Team: "แก๊งนางฟ้า", note: "" },
+      { no: 28, id: "691212291", name: "Miss Suchanan Dongkhao", u12: true, u12Team: "We love movies", u12Attempts: 5, u13: true, u13Team: "We love Jungkook", note: "" },
+      { no: 29, id: "691212402", name: "Miss Worawan Nomaya", u12: true, u12Team: "I miss you but I can't hug you.", u12Attempts: 2, u13: true, u13Team: "Six seven", note: "" },
+      { no: 30, id: "691212506", name: "Mr. Weeraphat Pongkok", u12: true, u12Team: "I miss you but I can't hug you.", u12Attempts: 2, u13: true, u13Team: "Six seven", note: "" },
+      { no: 31, id: "691310250", name: "Miss Nuttanaree PHUSINGOEN", u12: true, u12Team: "Talungpungnang", u12Attempts: 2, u13: true, u13Team: "กลุ่มตะลุงปุงนัง", note: "" },
+      { no: 32, id: "691310271", name: "Miss Pimpresh Ariyapruk", u12: true, u12Team: "Talungpungnang", u12Attempts: 2, u13: true, u13Team: "กลุ่มตะลุงปุงนัง", note: "" },
+      { no: 33, id: "691310685", name: "Miss Nathamon Veerapiruneroj", u12: true, u12Team: "Wolfy (ส่งเดี่ยว)", u12Attempts: 1, u13: true, u13Team: "พี่มาสองคน", note: "Unit 1.2 ส่งงานแบบเดี่ยว (ไม่มีคู่หู)" },
+      { no: 34, id: "691410001", name: "Miss Kanokkorn Mitseeda", u12: true, u12Team: "Cinnamon", u12Attempts: 3, u13: true, u13Team: "Cinnamon", note: "" },
+      { no: 35, id: "691410038", name: "Miss Sitanan Siri", u12: true, u12Team: "No Wi-Fi No Life", u12Attempts: 2, u13: true, u13Team: "No Wi-Fi No Life", note: "อาจารย์แก้ไขรหัส Unit 1.3 (691410048 → 691410038) ให้ตรงใบรายชื่อแล้ว" },
+      { no: 36, id: "691410059", name: "Miss Varissara Muangngern", u12: true, u12Team: "Cinnamon", u12Attempts: 3, u13: true, u13Team: "Cinnamon", note: "" }
+    ];
+
+    const OUT_OF_ROSTER = {
+      no: null,
+      id: "691212502",
+      name: "นางสาวปวรวรรณ ดีเจริญ",
+      u12: true,
+      u12Team: "นำดิน",
+      u12Attempts: 2,
+      u13: false,
+      u13Team: "",
+      outOfRoster: true,
+      note: "ไม่พบรายชื่อในใบรายชื่ออย่างเป็นทางการของ Sec 3212 และไม่พบการส่งงาน Unit 1.3 กรุณาติดต่ออาจารย์ผู้สอนเพื่อตรวจสอบกลุ่มเรียนค่ะ"
+    };
+
+    let activeFilter = "all";
+    let searchQuery = "";
+    let selectedStudentId = null;
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const filterGroup = document.getElementById("filterGroup");
+    const rosterBody = document.getElementById("rosterBody");
+    const emptyState = document.getElementById("emptyState");
+    const resultCount = document.getElementById("resultCount");
+    const spotlightCard = document.getElementById("spotlightCard");
+    const closeSpotlightBtn = document.getElementById("closeSpotlightBtn");
+    const printBtn = document.getElementById("printBtn");
+    const inspectOutRosterBtn = document.getElementById("inspectOutRosterBtn");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateKpis() {
+      const total = ROSTER_DATA.length;
+      const complete = ROSTER_DATA.filter((s) => s.u12 && s.u13).length;
+      const missing = ROSTER_DATA.filter((s) => !s.u12 || !s.u13).length;
+      const rate = total > 0 ? ((complete / total) * 100).toFixed(1) : "0.0";
+      document.getElementById("kpiTotal").textContent = String(total);
+      document.getElementById("kpiComplete").textContent = String(complete);
+      document.getElementById("kpiRate").textContent = rate + "%";
+      document.getElementById("kpiMissing").textContent = String(missing);
+      document.getElementById("kpiOutRoster").textContent = "1";
+    }
+
+    function matchesFilter(student) {
+      if (activeFilter === "complete") return student.u12 && student.u13;
+      if (activeFilter === "missing") return !student.u12 || !student.u13;
+      if (activeFilter === "notice") return Boolean(student.note);
+      return true;
+    }
+
+    function matchesQuery(student, q) {
+      if (!q) return true;
+      const hay = [
+        student.id,
+        student.name,
+        student.u12Team,
+        student.u13Team,
+        student.note,
+        String(student.no || "")
+      ].join(" ").toLowerCase();
+      return hay.includes(q);
+    }
+
+    function renderSpotlight(student) {
+      if (!student) {
+        spotlightCard.classList.add("hidden");
+        return;
+      }
+      spotlightCard.classList.remove("hidden");
+
+      const spotBadge = document.getElementById("spotBadge");
+      const spotOrder = document.getElementById("spotOrder");
+      const spotName = document.getElementById("spotName");
+      const spotId = document.getElementById("spotId");
+      const spotU12Box = document.getElementById("spotU12Box");
+      const spotU12Status = document.getElementById("spotU12Status");
+      const spotU12Detail = document.getElementById("spotU12Detail");
+      const spotU13Box = document.getElementById("spotU13Box");
+      const spotU13Status = document.getElementById("spotU13Status");
+      const spotU13Detail = document.getElementById("spotU13Detail");
+      const spotNoteBox = document.getElementById("spotNoteBox");
+      const spotNoteText = document.getElementById("spotNoteText");
+
+      if (student.outOfRoster) {
+        spotBadge.textContent = "นอกใบรายชื่อ Sec 3212";
+        spotBadge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900";
+        spotOrder.textContent = "รอตรวจสอบกลุ่มเรียน";
+      } else if (student.u12 && student.u13) {
+        spotBadge.textContent = "ส่งครบทั้ง 2 งานแล้ว";
+        spotBadge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800";
+        spotOrder.textContent = "ลำดับที่ " + student.no + " ในใบรายชื่อ";
+      } else {
+        spotBadge.textContent = "ยังไม่พบการส่งงาน";
+        spotBadge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800";
+        spotOrder.textContent = "ลำดับที่ " + student.no + " ในใบรายชื่อ";
+      }
+
+      spotName.textContent = student.name;
+      spotId.textContent = "รหัสนักศึกษา: " + student.id;
+
+      if (student.u12) {
+        spotU12Box.className = "rounded-lg border border-emerald-200 bg-emerald-50/50 p-3.5";
+        spotU12Status.textContent = "✓ ส่งแล้ว";
+        spotU12Status.className = "text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+        spotU12Detail.textContent = "ทีม: " + student.u12Team + " (ส่งในระบบ " + student.u12Attempts + " ครั้ง)";
+      } else {
+        spotU12Box.className = "rounded-lg border border-rose-200 bg-rose-50/60 p-3.5";
+        spotU12Status.textContent = "✕ ยังไม่ส่ง";
+        spotU12Status.className = "text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800";
+        spotU12Detail.textContent = "ไม่พบข้อมูลใบงานและคลิปวิดีโอในระบบ";
+      }
+
+      if (student.u13) {
+        spotU13Box.className = "rounded-lg border border-emerald-200 bg-emerald-50/50 p-3.5";
+        spotU13Status.textContent = "✓ ส่งแล้ว";
+        spotU13Status.className = "text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+        spotU13Detail.textContent = "ทีม: " + student.u13Team;
+      } else {
+        spotU13Box.className = "rounded-lg border border-rose-200 bg-rose-50/60 p-3.5";
+        spotU13Status.textContent = "✕ ยังไม่ส่ง";
+        spotU13Status.className = "text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800";
+        spotU13Detail.textContent = "ไม่พบข้อมูลการส่งงานกลุ่ม Unit 1.3";
+      }
+
+      if (student.note) {
+        spotNoteBox.classList.remove("hidden");
+        spotNoteText.textContent = student.note;
+      } else {
+        spotNoteBox.classList.add("hidden");
+        spotNoteText.textContent = "";
+      }
+    }
+
+    function statusCellHtml(submitted, team) {
+      if (submitted) {
+        return `
+          <div class="flex flex-col gap-0.5">
+            <span class="inline-flex items-center gap-1 w-fit px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+              <span>✓</span> ส่งแล้ว
+            </span>
+            <span class="text-xs text-slate-500 truncate max-w-[160px]" title="${escapeHtml(team)}">ทีม: ${escapeHtml(team)}</span>
+          </div>
+        `;
+      }
+      return `
+        <span class="inline-flex items-center gap-1 w-fit px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">
+          <span>✕</span> ยังไม่ส่ง
+        </span>
+      `;
+    }
+
+    function renderTable() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = ROSTER_DATA.filter((s) => matchesFilter(s) && matchesQuery(s, q));
+      const outMatch = q && matchesQuery(OUT_OF_ROSTER, q);
+
+      resultCount.textContent = "แสดง " + filtered.length + " จาก " + ROSTER_DATA.length + " คน";
+
+      if (filtered.length === 0) {
+        rosterBody.innerHTML = "";
+        emptyState.classList.remove("hidden");
+      } else {
+        emptyState.classList.add("hidden");
+        rosterBody.innerHTML = filtered.map((s) => {
+          const isMissing = !s.u12 || !s.u13;
+          const isSelected = selectedStudentId === s.id;
+          const rowBg = isMissing
+            ? "bg-rose-50/70 hover:bg-rose-100/70"
+            : isSelected
+              ? "bg-sky-50 hover:bg-sky-100/70"
+              : "hover:bg-slate-50";
+          const noteHtml = s.note
+            ? `<span class="inline-block text-xs ${isMissing ? "text-rose-800 font-medium" : "text-amber-800"}">${escapeHtml(s.note)}</span>`
+            : `<span class="text-xs text-slate-400">—</span>`;
+
+          return `
+            <tr data-student-id="${escapeHtml(s.id)}" class="${rowBg} transition cursor-pointer">
+              <td class="py-3 px-3 sm:px-4 text-center font-num text-xs font-semibold text-slate-500">${s.no}</td>
+              <td class="py-3 px-3 sm:px-4 font-num font-semibold ${isMissing ? "text-rose-900" : "text-slate-800"}">${escapeHtml(s.id)}</td>
+              <td class="py-3 px-3 sm:px-4 font-medium ${isMissing ? "text-rose-900" : "text-slate-900"}">${escapeHtml(s.name)}</td>
+              <td class="py-3 px-3 sm:px-4">${statusCellHtml(s.u12, s.u12Team)}</td>
+              <td class="py-3 px-3 sm:px-4">${statusCellHtml(s.u13, s.u13Team)}</td>
+              <td class="py-3 px-3 sm:px-4">${noteHtml}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // Auto-spotlight when search narrows to 1 exact match (including out-of-roster student)
+      if (q) {
+        if (filtered.length === 1 && !outMatch) {
+          selectedStudentId = filtered[0].id;
+          renderSpotlight(filtered[0]);
+        } else if (filtered.length === 0 && outMatch) {
+          selectedStudentId = OUT_OF_ROSTER.id;
+          renderSpotlight(OUT_OF_ROSTER);
+        }
+      }
+    }
+
+    function updateFilterButtons() {
+      const buttons = filterGroup.querySelectorAll(".filter-btn");
+      buttons.forEach((btn) => {
+        const isActive = btn.dataset.filter === activeFilter;
+        if (isActive) {
+          btn.className = "filter-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer bg-[#1E3A5F] text-white";
+        } else {
+          btn.className = "filter-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+    }
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", !searchQuery);
+      if (!searchQuery.trim()) {
+        selectedStudentId = null;
+        renderSpotlight(null);
+      }
+      renderTable();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      selectedStudentId = null;
+      renderSpotlight(null);
+      renderTable();
+      searchInput.focus();
+    });
+
+    filterGroup.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      updateFilterButtons();
+      renderTable();
+    });
+
+    rosterBody.addEventListener("click", (e) => {
+      const row = e.target.closest("tr[data-student-id]");
+      if (!row) return;
+      const sid = row.dataset.studentId;
+      const student = ROSTER_DATA.find((s) => s.id === sid);
+      if (student) {
+        selectedStudentId = sid;
+        renderSpotlight(student);
+        renderTable();
+        spotlightCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    closeSpotlightBtn.addEventListener("click", () => {
+      selectedStudentId = null;
+      renderSpotlight(null);
+      renderTable();
+    });
+
+    inspectOutRosterBtn.addEventListener("click", () => {
+      selectedStudentId = OUT_OF_ROSTER.id;
+      renderSpotlight(OUT_OF_ROSTER);
+      renderTable();
+      spotlightCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    printBtn.addEventListener("click", () => {
+      window.print();
+    });
+
+    updateKpis();
+    renderTable();
+  </script>
+</body>
+</html>
