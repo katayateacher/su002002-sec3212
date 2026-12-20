@@ -425,4 +425,630 @@
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button type="button" class="btn btn-primary btn-sm" onclick="playCoachPreview('en-US')">Listen All (US)</button>
             <button type="button" class="btn btn-soft btn-sm" onclick="playCoachPreview('en-GB')">Listen All (UK)</button>
-            <button type="button" class="btn btn-outline btn
+            <button type="button" class="btn btn-outline btn-sm" onclick="stopSpeech()">Stop</button>
+          </div>
+        </div>
+        <div id="liveCoachContainer"></div>
+      </div>
+
+      <div class="integrity-box">
+        <strong>Natural Speaking Tip:</strong> ใช้ Cue Card เป็นแนวทางจำประเด็น สลับกันถาม-ตอบด้วยน้ำเสียงเป็นธรรมชาติอย่างน้อย 3 นาที หลีกเลี่ยงการอ่านสคริปต์แข็งทื่อ
+      </div>
+    </section>
+
+    <section class="card" id="stage5">
+      <div class="stage-header">
+        <div>
+          <span class="stage-badge">Stage 5 • Part D Speaking Submission</span>
+          <h2>Pair Speaking Recording Studio (3+ Minutes)</h2>
+          <p class="stage-sub">อัดเสียงสนทนาสดบนหน้าเว็บนี้ หรืออัปโหลดไฟล์เสียงจากมือถือ พร้อมแนบลิงก์วิดีโอเพิ่มเติมได้</p>
+        </div>
+        <span class="points-badge">10 Points (Teacher Graded)</span>
+      </div>
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab active" id="tabRecord" onclick="switchAudioMode('record')">Record Live Audio (อัดเสียงสด)</button>
+        <button type="button" class="mode-tab" id="tabUpload" onclick="switchAudioMode('upload')">Upload Audio File (.mp3 / .m4a / .wav)</button>
+      </div>
+      <div id="panelRecord" class="recorder-box">
+        <div style="font-size:.84rem;color:#94a3b8;font-weight:700;letter-spacing:1px">PAIR CONVERSATION STUDIO • GOAL: 03:00+</div>
+        <div class="timer-big" id="recTimer">00:00</div>
+        <div class="goal-bar-wrap"><div class="goal-bar-fill" id="goalBarFill"></div></div>
+        <div class="goal-status" id="goalStatus">Press "Start Recording" and speak naturally together for at least 3 minutes.</div>
+        <canvas id="waveCanvas" width="560" height="64"></canvas>
+        <details class="studio-cue-drawer">
+          <summary>Open Speaking Prompts &amp; Vocab While Recording (เปิดดูแนวคำถามระหว่างอัด)</summary>
+          <ul class="studio-cue-list" id="studioCueList"></ul>
+        </details>
+        <div class="rec-controls">
+          <button type="button" class="btn btn-danger" id="btnStartRec" onclick="startRecording()">Start Recording</button>
+          <button type="button" class="btn btn-accent" id="btnPauseRec" onclick="togglePauseRecording()" disabled>Pause</button>
+          <button type="button" class="btn btn-outline" id="btnStopRec" onclick="stopRecording()" disabled>Stop &amp; Save Take</button>
+        </div>
+        <div class="audio-preview-box" id="recPreviewBox">
+          <div style="font-size:.86rem;font-weight:700;margin-bottom:8px;color:#5eead4">Recorded Audio Ready! (ฟังทวนเสียงก่อนกดส่งงาน)</div>
+          <audio id="recAudioPlayer" controls></audio>
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+            <a id="btnDownloadAudio" class="btn btn-soft btn-sm" download="SU002002_Unit2-2_PairSpeaking.webm">Download Backup Audio</a>
+            <button type="button" class="btn btn-outline btn-sm" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)" onclick="clearRecordedAudio()">Re-record</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="panelUpload" class="upload-dropzone" style="display:none">
+        <div style="font-weight:800;font-size:1rem;margin-bottom:6px">Upload Your Pair Audio File</div>
+        <div style="font-size:.86rem;color:var(--muted);margin-bottom:14px">รองรับ .mp3, .m4a, .wav, .webm, .ogg (ขนาดไม่เกิน 15 MB)</div>
+        <input type="file" id="audioFileInput" accept="audio/*,.m4a,.mp3,.wav,.webm,.ogg" class="form-control" style="max-width:420px;margin:0 auto" onchange="handleFileUpload(event)" />
+        <div id="uploadFileInfo" style="margin-top:12px;font-size:.88rem;font-weight:700;color:var(--primary-d)"></div>
+        <audio id="uploadAudioPlayer" controls style="display:none;width:100%;max-width:440px;margin:12px auto 0"></audio>
+      </div>
+
+      <div class="form-group" style="margin-top:18px">
+        <label for="videoLink">Optional: Video Recording Link (ไม่บังคับ — ลิงก์ Google Drive หรือ YouTube Unlisted)</label>
+        <input type="url" id="videoLink" class="form-control" placeholder="https://drive.google.com/file/d/..." />
+      </div>
+
+      <details style="margin-top:14px">
+        <summary style="cursor:pointer;font-weight:800;color:var(--primary-d);font-size:.94rem">View Pair Speaking Scoring Rubric (เกณฑ์การให้คะแนน 10 คะแนน)</summary>
+        <table class="rubric-table">
+          <thead><tr><th>Criterion</th><th>Pts</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Lesson Vocabulary</strong></td><td>3</td><td>Uses 5-6+ Unit 2.2 expressions naturally (iconic landmark, breathtaking, bucket list, itinerary).</td></tr>
+            <tr><td><strong>2. Sentence Structures</strong></td><td>3</td><td>Uses key frames accurately (Have you ever been to...?, What was it like...?, One of the highlights was...).</td></tr>
+            <tr><td><strong>3. Fluency &amp; Interaction</strong></td><td>2</td><td>Balanced turn-taking between Partner A and B with natural reactions.</td></tr>
+            <tr><td><strong>4. Pronunciation &amp; Duration</strong></td><td>2</td><td>Clear pronunciation, expressive tone, accurate facts, and 3+ minutes length.</td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <div class="submit-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+          <div>
+            <h3 style="margin:0 0 4px;font-size:1.1rem">Ready to Submit Pair Work?</h3>
+            <div style="font-size:.88rem;color:var(--muted)">ระบบจะส่งข้อมูลคู่สนทนา คะแนนฝึกหัด (เต็ม 15) แผนพูด และไฟล์เสียงเข้า Google Sheet และ Google Drive ทันที</div>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnSubmitWork" onclick="submitPairWork()" style="padding:13px 24px;font-size:1rem">Submit Pair Work &amp; Audio</button>
+        </div>
+        <div class="status-banner" id="submitStatus"></div>
+      </div>
+    </section>
+
+    <footer>SU002002 English for International Communication (Section 3212) • Week4 Session1 Unit 2.2 Speaking Skill</footer>
+  </main>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzuzNRtq_yflkf6iDQRE8qGPE4X1dbkApQNUHZesIsiHAnVBdYL7Kh_2sygpt0LgCYLXg/exec";
+
+    const WONDER_NAMES = [
+      "The Hanging Gardens of Babylon","The Colosseum","The Great Pyramid of Giza",
+      "The Statue of Zeus at Olympia","The Temple of Artemis at Ephesus",
+      "Chichen Itza","The Lighthouse of Alexandria","Petra"
+    ];
+    const COUNTRIES = ["Egypt","Greece","Iraq","Italy","Jordan","Mexico","Turkey"];
+    const WONDERS_DATA = [
+      {id:1,icon:"🌿",bg:"linear-gradient(135deg,#047857,#0f766e)",promptLabel:"Reason of Construction",clue:"Terraced brick gardens of ancient Mesopotamia. Legend says a king built them to comfort his homesick wife.",answerName:"The Hanging Gardens of Babylon",answerEra:"Ancient",answerCountry:"Iraq",fact:"Reason of Construction: Traditionally attributed to King Nebuchadnezzar II for his wife Amytis, who missed the green hills of her homeland."},
+      {id:2,icon:"🏛️",bg:"linear-gradient(135deg,#b45309,#d97706)",promptLabel:"Best Time to Visit",clue:"Iconic oval amphitheater in the heart of Rome where gladiatorial contests and public spectacles took place.",answerName:"The Colosseum",answerEra:"New",answerCountry:"Italy",fact:"Best Time to Visit: Spring (April-May) or Autumn (September-October) for pleasant weather and smaller crowds."},
+      {id:3,icon:"🔺",bg:"linear-gradient(135deg,#92400e,#ca8a04)",promptLabel:"Time of Being Constructed",clue:"The oldest and only surviving Ancient Wonder, built as a monumental royal tomb near the Nile River.",answerName:"The Great Pyramid of Giza",answerEra:"Ancient",answerCountry:"Egypt",fact:"Time of Being Constructed: Built around 2570-2550 BCE during the Fourth Dynasty for Pharaoh Khufu."},
+      {id:4,icon:"⚡",bg:"linear-gradient(135deg,#1d4ed8,#4338ca)",promptLabel:"Builder of Statue",clue:"A giant seated ivory-and-gold sculpture dedicated to the king of the Greek gods inside a sanctuary in Olympia.",answerName:"The Statue of Zeus at Olympia",answerEra:"Ancient",answerCountry:"Greece",fact:"Builder of Statue: Sculpted by the renowned Greek master Phidias around 435 BCE."},
+      {id:5,icon:"🏺",bg:"linear-gradient(135deg,#7c2d12,#be123c)",promptLabel:"Year of Designation as World Heritage Site",clue:"A grand marble temple in an ancient Anatolian city, dedicated to the goddess of the hunt and wilderness.",answerName:"The Temple of Artemis at Ephesus",answerEra:"Ancient",answerCountry:"Turkey",fact:"UNESCO Designation: The ancient city of Ephesus was inscribed as a World Heritage Site in 2015."},
+      {id:6,icon:"🗿",bg:"linear-gradient(135deg,#15803d,#0d9488)",promptLabel:"Number of Steps",clue:"A famous stepped Maya pyramid (El Castillo) engineered with astronomical precision on the Yucatan Peninsula.",answerName:"Chichen Itza",answerEra:"New",answerCountry:"Mexico",fact:"Number of Steps: 365 steps in total (91 on each side plus 1 top platform), representing the solar year."},
+      {id:7,icon:"🗼",bg:"linear-gradient(135deg,#0369a1,#1e40af)",promptLabel:"Cause of Destruction",clue:"A towering coastal beacon built on the island of Pharos to guide ships safely into a Mediterranean harbor.",answerName:"The Lighthouse of Alexandria",answerEra:"Ancient",answerCountry:"Egypt",fact:"Cause of Destruction: Severely damaged and eventually collapsed due to major earthquakes between the 10th and 14th centuries CE."},
+      {id:8,icon:"🏜️",bg:"linear-gradient(135deg,#9f1239,#c2410c)",promptLabel:"Color of Sandstone",clue:"An ancient Nabataean trading city famous for facades like Al-Khazneh carved directly into desert canyon cliffs.",answerName:"Petra",answerEra:"New",answerCountry:"Jordan",fact:"Color of Sandstone: Famous for its rose-red / pink sandstone cliffs, earning it the nickname 'The Rose City'."}
+    ];
+
+    const PART_A_GUIDE = [
+      {q:"Q1: Do you know the old and the new seven wonders of the world?",frame:"Yes, I know a few of them! For the Ancient Wonders, I know the Great Pyramid of Giza in Egypt. For the New Wonders, I've heard about Petra and the Colosseum.",tip:"แนวทาง: เริ่มด้วย Yes, I know a few... แล้วยกตัวอย่างยุคโบราณ 1 แห่ง และยุคใหม่ 1-2 แห่ง"},
+      {q:"Q2: Have you ever heard about the update of the 2023 edition?",frame:"Actually, I haven't heard all the details yet, but I read that travel magazines sometimes introduce new global wonders like modern architectural sites. Have you heard about it?",tip:"แนวทาง: หากยังไม่ทราบทั้งหมด ให้ตอบอย่างเป็นธรรมชาติแล้วโยนคำถามกลับให้คู่สนทนา"},
+      {q:"Q3: Which of these places will you choose to spend your holiday?",frame:"If I had the chance, I would definitely choose Petra in Jordan because I want to see the rose-red sandstone cliffs in person. What about you?",tip:"แนวทาง: ใช้ If I had the chance, I would choose [สถานที่] because [เหตุผล] แล้วถามกลับด้วย What about you?"}
+    ];
+
+    const VOCAB_DATA = [
+      {word:"iconic landmark",ipa:"/aɪˈkɒn.ɪk ˈlænd.mɑːrk/",th:"สถานที่สำคัญอันเป็นสัญลักษณ์",ex:"The Colosseum is one of the most iconic landmarks in Italy."},
+      {word:"live up to its reputation",ipa:"/lɪv ʌp tuː ɪts ˌrep.jʊˈteɪ.ʃən/",th:"ดีสมคำร่ำลือ",ex:"Petra is famous worldwide, and it truly lives up to its reputation."},
+      {word:"breathtaking",ipa:"/ˈbreθˌteɪ.kɪŋ/",th:"สวยงามจนแทบลืมหายใจ",ex:"The sunrise view over the ancient ruins was breathtaking."},
+      {word:"surreal experience",ipa:"/səˈrɪəl ɪkˈspɪə.ri.əns/",th:"ประสบการณ์มหัศจรรย์ราวกับฝัน",ex:"Walking along the ancient stone pathway was a surreal experience."},
+      {word:"itinerary",ipa:"/aɪˈtɪn.ə.rər.i/",th:"กำหนดการเดินทาง / แผนเที่ยว",ex:"That sounds like a perfect itinerary for a three-day trip."},
+      {word:"panoramic views",ipa:"/ˌpæn.əˈræm.ɪk vjuːz/",th:"ทิวทัศน์มุมกว้างแบบพาโนรามา",ex:"From the top of the tower, you can enjoy panoramic views of the mountains."},
+      {word:"peaceful and serene",ipa:"/ˈpiːs.fəl ænd səˈriːn/",th:"เงียบสงบและผ่อนคลาย",ex:"Visiting early in the morning allows for a more peaceful and serene experience."},
+      {word:"unique perspective",ipa:"/juːˈniːk pəˈspek.tɪv/",th:"มุมมองที่แปลกใหม่ไม่เหมือนใคร",ex:"Each section of the historical site offers a unique perspective."},
+      {word:"bucket list",ipa:"/ˈbʌk.ɪt lɪst/",th:"รายการสิ่งที่อยากทำสักครั้งในชีวิต",ex:"I am definitely adding Chichen Itza to my bucket list now."},
+      {word:"must-visit destination",ipa:"/mʌst ˈvɪz.ɪt ˌdes.tɪˈneɪ.ʃən/",th:"จุดหมายปลายทางที่ต้องไปเยือน",ex:"It is a must-visit destination for anyone who loves history."},
+      {word:"unforgettable",ipa:"/ˌʌn.fəˈɡet.ə.bəl/",th:"น่าจดจำไม่รู้ลืม",ex:"Seeing the pyramids at sunset made it an unforgettable trip."},
+      {word:"remarkable experience",ipa:"/rɪˈmɑː.kə.bəl ɪkˈspɪə.ri.əns/",th:"ประสบการณ์ที่ยอดเยี่ยมโดดเด่น",ex:"Exploring the ancient canyon was truly a remarkable experience."}
+    ];
+
+    const VOCAB_QUIZ = [
+      {q:"1. Everyone says Petra is magical, and when we arrived, it really _____.",options:["lived up to its reputation","planned an itinerary","added a bucket list","looked accessible"],answer:0},
+      {q:"2. From the top of the watchtower, visitors can take in _____ of the surrounding mountains.",options:["bucket lists","panoramic views","stone pathways","itineraries"],answer:1},
+      {q:"3. We chose a less crowded section of the site so we could enjoy a more _____ atmosphere.",options:["unforgettable and loud","iconic and busy","peaceful and serene","remarkable and rushed"],answer:2},
+      {q:"4. After hearing your stories about Mexico, I am definitely adding Chichen Itza to my _____!",options:["unique perspective","accessible section","reputation","bucket list"],answer:3}
+    ];
+
+    const DIALOGUE_LINES = [
+      {speaker:"Jane",text:"Have you ever been to the Great Wall of China? I've heard it's absolutely incredible.",html:`<span class="hl">Have you ever been to</span> the Great Wall of China? I've heard it's absolutely incredible.`},
+      {speaker:"Susie",text:"Yes, I had the opportunity to visit it last year. It was truly a remarkable experience. The Great Wall of China is one of the most iconic landmarks in the world, and it definitely lives up to its reputation.",html:`Yes, <span class="hl">I had the opportunity to visit it</span> last year. It was truly a <span class="hl">remarkable experience</span>. The Great Wall of China is <span class="hl">one of the most iconic landmarks</span> in the world, and it definitely <span class="hl">lives up to its reputation</span>.`},
+      {speaker:"Jane",text:"That's amazing! What was it like being there in person?",html:`That's amazing! <span class="hl">What was it like being there in person?</span>`},
+      {speaker:"Susie",text:"It was breathtaking. The size and scale of the wall is really inspiring. Walking along the ancient stone pathway, surrounded by the beautiful landscapes, was a surreal experience.",html:`It was <span class="hl">breathtaking</span>. The size and scale of the wall is really inspiring. <span class="hl">Walking along</span> the ancient stone pathway, surrounded by the beautiful landscapes, was a <span class="hl">surreal experience</span>.`},
+      {speaker:"Jane",text:"I can only imagine. How long did you spend there?",html:`I can only imagine. <span class="hl">How long did you spend there?</span>`},
+      {speaker:"Susie",text:"I spent a whole day exploring different sections of the wall. There are several accessible sections for tourists, and each one offers a unique perspective. I also visited the less crowded Mutianyu section, which allowed for a more peaceful and serene experience.",html:`<span class="hl">I spent</span> a whole day <span class="hl">exploring</span> different sections of the wall. There are several accessible sections for tourists, and each one offers a <span class="hl">unique perspective</span>. I also visited the less crowded Mutianyu section, <span class="hl">which allowed for a more peaceful and serene experience</span>.`},
+      {speaker:"Jane",text:"That sounds like a perfect itinerary. Were there any particular highlights or memorable moments for you?",html:`That sounds like a perfect <span class="hl">itinerary</span>. <span class="hl">Were there any particular highlights or memorable moments for you?</span>`},
+      {speaker:"Susie",text:"Definitely. One of the highlights was standing on top of the watchtowers and taking in the panoramic views of the surrounding mountains. It was truly breathtaking.",html:`Definitely. <span class="hl">One of the highlights was</span> standing on top of the watchtowers and taking in the <span class="hl">panoramic views</span> of the surrounding mountains. It was truly breathtaking.`},
+      {speaker:"Jane",text:"It sounds like an unforgettable trip. I'm definitely adding the Great Wall of China to my bucket list now.",html:`It sounds like an <span class="hl">unforgettable</span> trip. <span class="hl">I'm definitely adding</span> the Great Wall of China <span class="hl">to my bucket list now</span>.`},
+      {speaker:"Susie",text:"I highly recommend it. It's a must-visit destination for anyone seeking a truly remarkable travel experience.",html:`<span class="hl">I highly recommend it.</span> It's a <span class="hl">must-visit destination</span> for anyone seeking a truly remarkable travel experience.`}
+    ];
+
+    const STRUCTURES_DATA = [
+      {tag:"1. Opening Question",pattern:"Have you ever been to [Place]? I've heard it's absolutely incredible.",th:"เปิดบทสนทนาถามประสบการณ์ท่องเที่ยว"},
+      {tag:"2. Superlative Impression",pattern:"[Place] is one of the most iconic landmarks in the world, and it lives up to its reputation.",th:"บอกความประทับใจด้วยขั้นสูงสุด"},
+      {tag:"3. Atmosphere Question",pattern:"What was it like being there in person?",th:"ถามความรู้สึกเมื่อได้ไปสัมผัสจริง"},
+      {tag:"4. Gerund Experience",pattern:"Walking along / Exploring [Feature] was a surreal experience.",th:"ใช้ V-ing ขึ้นต้นประโยคเล่าบรรยากาศ"},
+      {tag:"5. Duration & Result",pattern:"I spent [Time] exploring [Place], which allowed for a more [Adj] experience.",th:"บอกระยะเวลา กิจกรรม และผลลัพธ์"},
+      {tag:"6. Sharing Highlights",pattern:"One of the highlights was [V-ing] and taking in the panoramic views.",th:"เล่าช่วงเวลาประทับใจที่สุดของทริป"},
+      {tag:"7. Closing & Bucket List",pattern:"I'm definitely adding [Place] to my bucket list! / I highly recommend it.",th:"ปิดบทสนทนาอย่างกระตือรือร้น"}
+    ];
+
+    const STRUCTURE_QUIZ = [
+      {q:"1. Which sentence asks naturally about a friend's firsthand feeling at a landmark?",options:["What was it like being there in person?","How was it look being there in person?","What did it like to be there person?","Where was it like being there in person?"],answer:0},
+      {q:"2. Complete grammatically: 'One of the highlights was _____ on top of the hill and taking in the panoramic views.'",options:["stand","standing","stood","stands"],answer:1},
+      {q:"3. Choose the most natural response using the duration structure from the lesson:",options:["I spend two days explore Petra, who allowed for a serene experience.","I spent two days to explore Petra, what allowed for a serene experience.","I spent two days exploring Petra, which allowed for a more peaceful and serene experience.","I was spending two days explored Petra, which allowing for serene experience."],answer:2}
+    ];
+
+    const DESTINATIONS = ["Petra, Jordan","The Colosseum, Italy","Chichen Itza, Mexico","The Great Pyramid of Giza, Egypt","Machu Picchu, Peru","Taj Mahal, India","Angkor Wat, Cambodia","Santorini, Greece","Mount Fuji, Japan","The Great Wall of China"];
+    const MISSION_ITEMS = ["Have you ever been to...?","iconic landmark","lives up to its reputation","What was it like being there?","breathtaking","surreal experience","I spent [time] exploring...","itinerary","peaceful and serene","One of the highlights was...","panoramic views","bucket list","must-visit destination","I highly recommend it"];
+    const REACTION_PHRASES = [
+      {en:"That's amazing!",th:"สุดยอดไปเลย"},{en:"No way! Really?",th:"จริงเหรอเนี่ย"},
+      {en:"I can only imagine!",th:"จินตนาการตามยังทึ่ง"},{en:"What a fascinating fact!",th:"เกร็ดความรู้น่าทึ่งมาก"},
+      {en:"That sounds like a perfect itinerary!",th:"แผนเที่ยวลงตัวมาก"},{en:"Tell me more about that!",th:"เล่าเพิ่มอีกหน่อยสิ"},
+      {en:"It definitely lives up to its reputation!",th:"ดีสมคำร่ำลือจริง ๆ"},{en:"Count me in! Let's plan a trip!",th:"ไปด้วยคน มาวางแผนกัน"}
+    ];
+
+    let scores = {s1:0,s2:0,s3:0}, mutedRole = null, dialogueTimers = [], selectedChips = new Set(), currentCoachTurns = [];
+    let currentAudioMode = "record", mediaRecorder = null, audioChunks = [], recordedBlob = null, uploadedFile = null;
+    let recTimerInterval = null, recElapsedSec = 0, isPaused = false, audioCtx = null, analyser = null, animFrameId = null, micStream = null;
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderPartAGuide(); renderStage1(); renderStage2(); renderStage3(); renderStage4(); renderReactions();
+      updateSpeakingCoach(); setupValidationListeners(); drawIdleWave();
+      ["destInput","bestTimeInput","highlightInput","factInput"].forEach(id => {
+        const el = document.getElementById(id); if (el) el.addEventListener("input", updateSpeakingCoach);
+      });
+    });
+
+    function setupValidationListeners() {
+      const th = /[\u0E00-\u0E7F]/;
+      ["nameA","nameB"].forEach(id => {
+        const inp = document.getElementById(id), err = document.getElementById(id==="nameA"?"errNameA":"errNameB");
+        inp.addEventListener("input", () => { err.style.display = th.test(inp.value.trim()) ? "block" : "none"; });
+      });
+    }
+
+    function updateTotalScoreUI() {
+      const total = scores.s1 + scores.s2 + scores.s3;
+      document.getElementById("liveScorePill").textContent = `Practice Score: ${total} / 15`;
+      document.getElementById("badgeS1").textContent = `${scores.s1} / 8 Points`;
+      document.getElementById("badgeS2").textContent = `${scores.s2} / 4 Points`;
+      document.getElementById("badgeS3").textContent = `${scores.s3} / 3 Points`;
+    }
+
+    function renderPartAGuide() {
+      document.getElementById("partAGuideList").innerHTML = PART_A_GUIDE.map((item, i) => `
+        <div class="parta-item">
+          <div class="parta-q">${item.q}</div>
+          <div class="parta-frame">"${item.frame}"</div>
+          <div class="parta-tip">${item.tip}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="btn btn-soft btn-sm" onclick="speakRaw(PART_A_GUIDE[${i}].frame,'en-US')">Listen (US)</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="speakRaw(PART_A_GUIDE[${i}].frame,'en-GB')">Listen (UK)</button>
+          </div>
+        </div>`).join("");
+    }
+
+    function renderStage1() {
+      const nameOpts = `<option value="">-- Select Wonder Name --</option>` + WONDER_NAMES.map(n=>`<option value="${n}">${n}</option>`).join("");
+      const countryOpts = `<option value="">-- Country --</option>` + COUNTRIES.map(c=>`<option value="${c}">${c}</option>`).join("");
+      document.getElementById("wondersGrid").innerHTML = WONDERS_DATA.map(w => `
+        <div class="wonder-card" id="wcard-${w.id}">
+          <div class="wonder-banner" style="background:${w.bg}">
+            <div>
+              <div style="font-size:.76rem;font-weight:800;opacity:.88">WONDER #${w.id}</div>
+              <div style="font-size:.95rem;font-weight:800">${w.promptLabel}</div>
+            </div>
+            <div class="wonder-icon">${w.icon}</div>
+          </div>
+          <div>
+            <div class="wonder-clue-title">Clue (คำใบ้)</div>
+            <div class="wonder-clue-text">${w.clue}</div>
+          </div>
+          <select class="form-control" id="w-name-${w.id}">${nameOpts}</select>
+          <div class="wonder-row-2">
+            <select class="form-control" id="w-era-${w.id}">
+              <option value="">-- Era --</option>
+              <option value="Ancient">Ancient Wonder</option>
+              <option value="New">New Wonder</option>
+            </select>
+            <select class="form-control" id="w-country-${w.id}">${countryOpts}</select>
+          </div>
+          <div class="wonder-feedback" id="w-fb-${w.id}"></div>
+        </div>`).join("");
+    }
+
+    function checkStage1() {
+      let pts = 0;
+      WONDERS_DATA.forEach(w => {
+        const card = document.getElementById(`wcard-${w.id}`), fb = document.getElementById(`w-fb-${w.id}`);
+        const okN = document.getElementById(`w-name-${w.id}`).value === w.answerName;
+        const okE = document.getElementById(`w-era-${w.id}`).value === w.answerEra;
+        const okC = document.getElementById(`w-country-${w.id}`).value === w.answerCountry;
+        card.classList.remove("correct","partial","wrong"); fb.style.display = "block";
+        if (okN && okE && okC) {
+          pts++; card.classList.add("correct"); fb.style.background = "#dcfce7"; fb.style.color = "#14532d";
+          fb.innerHTML = `<strong>Correct!</strong> ${w.answerName} (${w.answerEra}, ${w.answerCountry})<br>${w.fact}`;
+        } else if (okN || okE || okC) {
+          card.classList.add("partial"); fb.style.background = "#fef3c7"; fb.style.color = "#92400e";
+          fb.innerHTML = `<strong>Almost!</strong> Name: ${okN?"OK":"Check"} | Era: ${okE?"OK":"Check"} | Country: ${okC?"OK":"Check"}`;
+        } else {
+          card.classList.add("wrong"); fb.style.background = "#ffe4e6"; fb.style.color = "#881337";
+          fb.innerHTML = `<strong>Try again!</strong> Re-read the clue and match the Wonder, Era, and Country.`;
+        }
+      });
+      scores.s1 = pts; updateTotalScoreUI();
+      document.getElementById("resStage1").textContent = `You scored ${pts} / 8 points!`;
+    }
+
+    function resetStage1() {
+      WONDERS_DATA.forEach(w => {
+        document.getElementById(`w-name-${w.id}`).value = "";
+        document.getElementById(`w-era-${w.id}`).value = "";
+        document.getElementById(`w-country-${w.id}`).value = "";
+        document.getElementById(`wcard-${w.id}`).classList.remove("correct","partial","wrong");
+        document.getElementById(`w-fb-${w.id}`).style.display = "none";
+      });
+      scores.s1 = 0; updateTotalScoreUI(); document.getElementById("resStage1").textContent = "";
+    }
+
+    function renderStage2() {
+      document.getElementById("vocabGrid").innerHTML = VOCAB_DATA.map((v, i) => `
+        <div class="vocab-card">
+          <div class="vocab-word">${v.word}</div>
+          <div class="vocab-ipa">${v.ipa}</div>
+          <div class="vocab-th">${v.th}</div>
+          <div class="vocab-ex">"${v.ex}"</div>
+          <div class="vocab-btns">
+            <button type="button" class="btn btn-soft btn-sm" onclick="speakText(${i},'en-US','word')">US</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="speakText(${i},'en-GB','word')">UK</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="speakText(${i},'en-US','ex')">Sentence</button>
+          </div>
+        </div>`).join("");
+      document.getElementById("vocabQuizContainer").innerHTML = VOCAB_QUIZ.map((q, i) => `
+        <div class="quiz-item">
+          <div class="quiz-q">${q.q}</div>
+          <div class="quiz-options">${q.options.map((opt, oi) => `
+            <label class="opt-label" id="vq-${i}-${oi}"><input type="radio" name="vq_${i}" value="${oi}"> <span>${opt}</span></label>`).join("")}
+          </div>
+        </div>`).join("");
+    }
+
+    function getTTSRate() { const c = document.querySelector('input[name="ttsRate"]:checked'); return c ? parseFloat(c.value) : 1.0; }
+    function speakRaw(text, lang, onEnd) {
+      if (!("speechSynthesis" in window)) { alert("Browser does not support text-to-speech."); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = getTTSRate();
+      const match = window.speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith(lang.toLowerCase()));
+      if (match) u.voice = match;
+      if (onEnd) u.onend = onEnd;
+      window.speechSynthesis.speak(u);
+    }
+    function speakText(i, lang, mode) { speakRaw(mode === "ex" ? VOCAB_DATA[i].ex : VOCAB_DATA[i].word, lang); }
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      dialogueTimers.forEach(t => clearTimeout(t)); dialogueTimers = [];
+      document.querySelectorAll(".bubble").forEach(b => b.classList.remove("speaking-now"));
+      document.querySelectorAll(".coach-turn").forEach(c => c.style.boxShadow = "none");
+    }
+
+    function checkStage2() {
+      let pts = 0;
+      VOCAB_QUIZ.forEach((q, i) => {
+        q.options.forEach((_, oi) => document.getElementById(`vq-${i}-${oi}`).classList.remove("is-correct","is-wrong"));
+        const ch = document.querySelector(`input[name="vq_${i}"]:checked`);
+        if (ch) {
+          const val = parseInt(ch.value, 10);
+          if (val === q.answer) { pts++; document.getElementById(`vq-${i}-${val}`).classList.add("is-correct"); }
+          else { document.getElementById(`vq-${i}-${val}`).classList.add("is-wrong"); document.getElementById(`vq-${i}-${q.answer}`).classList.add("is-correct"); }
+        }
+      });
+      scores.s2 = pts; updateTotalScoreUI();
+      document.getElementById("resStage2").textContent = `You scored ${pts} / 4 points!`;
+    }
+
+    function renderStage3() {
+      document.getElementById("dialogueBox").innerHTML = DIALOGUE_LINES.map((l, i) => {
+        const cls = l.speaker.toLowerCase();
+        return `<div class="bubble-row ${cls}">
+          <div class="avatar ${cls}">${l.speaker[0]}</div>
+          <div class="bubble ${cls}" id="bubble-${i}">
+            <div class="speaker-name"><span>${l.speaker}</span>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:.74rem" onclick="speakDialogueLine(${i},'en-US')">Listen</button>
+            </div>
+            <div>${l.html}</div>
+          </div>
+        </div>`;
+      }).join("");
+      document.getElementById("structureGrid").innerHTML = STRUCTURES_DATA.map(s => `
+        <div class="structure-card">
+          <div class="structure-tag">${s.tag}</div>
+          <div class="structure-pattern">${s.pattern}</div>
+          <div class="structure-th">${s.th}</div>
+        </div>`).join("");
+      document.getElementById("structureQuizContainer").innerHTML = STRUCTURE_QUIZ.map((q, i) => `
+        <div class="quiz-item">
+          <div class="quiz-q">${q.q}</div>
+          <div class="quiz-options">${q.options.map((opt, oi) => `
+            <label class="opt-label" id="sq-${i}-${oi}"><input type="radio" name="sq_${i}" value="${oi}"> <span>${opt}</span></label>`).join("")}
+          </div>
+        </div>`).join("");
+    }
+
+    function toggleMuteRole(role) {
+      mutedRole = mutedRole === role ? null : role;
+      document.getElementById("btnMuteJane").className = mutedRole === "Jane" ? "btn btn-danger btn-sm" : "btn btn-outline btn-sm";
+      document.getElementById("btnMuteSusie").className = mutedRole === "Susie" ? "btn btn-danger btn-sm" : "btn btn-outline btn-sm";
+      DIALOGUE_LINES.forEach((l, i) => document.getElementById(`bubble-${i}`).classList.toggle("muted-role", mutedRole === l.speaker));
+    }
+    function speakDialogueLine(i, lang) {
+      stopSpeech(); const el = document.getElementById(`bubble-${i}`); el.classList.add("speaking-now");
+      speakRaw(DIALOGUE_LINES[i].text, lang, () => el.classList.remove("speaking-now"));
+    }
+    function playFullDialogue(lang) {
+      stopSpeech(); let i = 0;
+      function next() {
+        if (i >= DIALOGUE_LINES.length) return;
+        const l = DIALOGUE_LINES[i], el = document.getElementById(`bubble-${i}`);
+        document.querySelectorAll(".bubble").forEach(b => b.classList.remove("speaking-now"));
+        el.classList.add("speaking-now"); el.scrollIntoView({behavior:"smooth",block:"nearest"});
+        if (mutedRole === l.speaker) {
+          dialogueTimers.push(setTimeout(() => { el.classList.remove("speaking-now"); i++; next(); }, Math.max(4000, l.text.split(" ").length * 360)));
+        } else {
+          speakRaw(l.text, lang, () => { el.classList.remove("speaking-now"); i++; dialogueTimers.push(setTimeout(next, 350)); });
+        }
+      }
+      next();
+    }
+    function checkStage3() {
+      let pts = 0;
+      STRUCTURE_QUIZ.forEach((q, i) => {
+        q.options.forEach((_, oi) => document.getElementById(`sq-${i}-${oi}`).classList.remove("is-correct","is-wrong"));
+        const ch = document.querySelector(`input[name="sq_${i}"]:checked`);
+        if (ch) {
+          const val = parseInt(ch.value, 10);
+          if (val === q.answer) { pts++; document.getElementById(`sq-${i}-${val}`).classList.add("is-correct"); }
+          else { document.getElementById(`sq-${i}-${val}`).classList.add("is-wrong"); document.getElementById(`sq-${i}-${q.answer}`).classList.add("is-correct"); }
+        }
+      });
+      scores.s3 = pts; updateTotalScoreUI();
+      document.getElementById("resStage3").textContent = `You scored ${pts} / 3 points!`;
+    }
+
+    function renderStage4() {
+      document.getElementById("missionChips").innerHTML = MISSION_ITEMS.map((item, i) =>
+        `<span class="chip" id="chip-${i}" onclick="toggleChip(${i})">${item}</span>`).join("");
+    }
+    function renderReactions() {
+      document.getElementById("reactionBar").innerHTML = REACTION_PHRASES.map((r, i) =>
+        `<button type="button" class="react-btn" onclick="speakRaw(REACTION_PHRASES[${i}].en,'en-US')"><span>${r.en}</span><span style="font-weight:500;opacity:.82;font-size:.76rem">(${r.th})</span></button>`).join("");
+    }
+    function spinDestination() {
+      const disp = document.getElementById("spinnerDisplay"); let c = 0;
+      const iv = setInterval(() => {
+        const p = DESTINATIONS[Math.floor(Math.random() * DESTINATIONS.length)]; disp.textContent = p;
+        if (++c >= 12) { clearInterval(iv); document.getElementById("destInput").value = p; updateSpeakingCoach(); }
+      }, 80);
+    }
+    function toggleChip(i) {
+      const el = document.getElementById(`chip-${i}`), lbl = MISSION_ITEMS[i];
+      if (selectedChips.has(lbl)) { selectedChips.delete(lbl); el.classList.remove("active"); }
+      else { selectedChips.add(lbl); el.classList.add("active"); }
+      document.getElementById("chipCount").textContent = `${selectedChips.size} selected`;
+    }
+
+    function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function updateSpeakingCoach() {
+      const dR = (document.getElementById("destInput")?.value || "").trim() || "Petra in Jordan";
+      const tR = (document.getElementById("bestTimeInput")?.value || "").trim() || "three days in April";
+      const hR = (document.getElementById("highlightInput")?.value || "").trim() || "walking through the Siq canyon to see Al-Khazneh";
+      const fR = (document.getElementById("factInput")?.value || "").trim() || "it was carved directly into rose-red sandstone cliffs";
+      const d = esc(dR), t = esc(tR), h = esc(hR), f = esc(fR);
+      currentCoachTurns = [
+        {role:"A",step:"1. Opening",enHtml:`Hey! <span class="s-hl">Have you ever been to</span> <strong>${d}</strong>? I've heard it's absolutely incredible.`,enText:`Hey! Have you ever been to ${dR}? I've heard it's absolutely incredible.`,tip:"เริ่มด้วย Present Perfect ชวนเพื่อนคุยถึงจุดหมายปลายทาง"},
+        {role:"B",step:"1. First Impression",enHtml:`Yes! <strong>${d}</strong> is <span class="s-hl">one of the most</span> <span class="v-hl">iconic landmarks</span> in the world, and it definitely <span class="v-hl">lives up to its reputation</span>.`,enText:`Yes! ${dR} is one of the most iconic landmarks in the world, and it definitely lives up to its reputation.`,tip:"ใช้ขั้นสูงสุด + สำนวน lives up to its reputation"},
+        {role:"A",step:"2. Atmosphere",enHtml:`That's amazing! <span class="s-hl">What was it like being there in person?</span>`,enText:`That's amazing! What was it like being there in person?`,tip:"รับมุขด้วย That's amazing! แล้วถามความรู้สึกจริง"},
+        {role:"B",step:"2. Describing Feeling",enHtml:`It was completely <span class="v-hl">breathtaking</span>! <span class="s-hl">Exploring</span> <strong>${d}</strong> <span class="s-hl">was a</span> <span class="v-hl">surreal experience</span>. Did you know that <strong>${f}</strong>?`,enText:`It was completely breathtaking! Exploring ${dR} was a surreal experience. Did you know that ${fR}?`,tip:"ใช้ Gerund ขึ้นต้นประโยคและสอดแทรกเกร็ดความรู้ที่ค้นคว้ามา"},
+        {role:"A",step:"3. Itinerary",enHtml:`What a fascinating fact! <span class="s-hl">How long did you spend</span> there, and what's a good <span class="v-hl">itinerary</span>?`,enText:`What a fascinating fact! How long did you spend there, and what's a good itinerary?`,tip:"ชมเกร็ดความรู้แล้วถามระยะเวลาและแผนเที่ยว"},
+        {role:"B",step:"3. Duration & Tip",enHtml:`<span class="s-hl">I spent</span> <strong>${t}</strong> <span class="s-hl">exploring</span> different areas, <span class="s-hl">which allowed for a more</span> <span class="v-hl">peaceful and serene</span> experience with a <span class="v-hl">unique perspective</span>.`,enText:`I spent ${tR} exploring different areas, which allowed for a more peaceful and serene experience with a unique perspective.`,tip:"ใช้โครงสร้าง I spent [เวลา] V-ing..., which allowed for..."},
+        {role:"A",step:"4. Highlights",enHtml:`That sounds like a perfect <span class="v-hl">itinerary</span>! <span class="s-hl">Were there any particular highlights</span> for you?`,enText:`That sounds like a perfect itinerary! Were there any particular highlights for you?`,tip:"ถามไฮไลต์ที่ประทับใจที่สุด"},
+        {role:"B",step:"4. Best Moment",enHtml:`Definitely! <span class="s-hl">One of the highlights was</span> <strong>${h}</strong> and taking in the <span class="v-hl">panoramic views</span>. Truly a <span class="v-hl">remarkable experience</span>!`,enText:`Definitely! One of the highlights was ${hR} and taking in the panoramic views. Truly a remarkable experience!`,tip:"ตอบด้วย One of the highlights was + V-ing"},
+        {role:"A",step:"5. Bucket List",enHtml:`It sounds like an <span class="v-hl">unforgettable</span> trip! <span class="s-hl">I'm definitely adding</span> <strong>${d}</strong> <span class="s-hl">to my</span> <span class="v-hl">bucket list</span> now.`,enText:`It sounds like an unforgettable trip! I'm definitely adding ${dR} to my bucket list now.`,tip:"ปิดท้ายด้วย unforgettable และ bucket list"},
+        {role:"B",step:"5. Closing",enHtml:`<span class="s-hl">I highly recommend it.</span> It's a <span class="v-hl">must-visit destination</span>! Let's plan a trip together someday.`,enText:`I highly recommend it. It's a must-visit destination! Let's plan a trip together someday.`,tip:"แนะนำปิดท้ายด้วย must-visit destination"}
+      ];
+      document.getElementById("liveCoachContainer").innerHTML = currentCoachTurns.map((x, i) => `
+        <div class="coach-turn ${x.role==="B"?"role-b":""}" id="coach-turn-${i}">
+          <div class="coach-turn-head">
+            <span class="coach-role-tag">Partner ${x.role} • ${x.step}</span>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn btn-soft btn-sm" style="padding:3px 9px;font-size:.75rem" onclick="speakCoachTurn(${i},'en-US')">US</button>
+              <button type="button" class="btn btn-outline btn-sm" style="padding:3px 9px;font-size:.75rem" onclick="speakCoachTurn(${i},'en-GB')">UK</button>
+            </div>
+          </div>
+          <div class="coach-en">${x.enHtml}</div>
+          <div class="coach-thai-tip">${x.tip}</div>
+        </div>`).join("");
+      document.getElementById("studioCueList").innerHTML = `
+        <li><strong>Destination:</strong> ${d} | <strong>Time:</strong> ${t}</li>
+        <li><strong>Highlight:</strong> ${h}</li>
+        <li><strong>Fact:</strong> ${f}</li>
+        <li><strong>Key Frames:</strong> Have you ever been to...? • What was it like...? • I spent [time] exploring... • One of the highlights was... • bucket list • must-visit destination</li>`;
+    }
+    function speakCoachTurn(i, lang) {
+      stopSpeech(); const el = document.getElementById(`coach-turn-${i}`);
+      if (el) el.style.boxShadow = "0 0 0 3px #0f766e";
+      speakRaw(currentCoachTurns[i].enText, lang, () => { if (el) el.style.boxShadow = "none"; });
+    }
+    function playCoachPreview(lang) {
+      stopSpeech(); let i = 0;
+      function next() {
+        if (i >= currentCoachTurns.length) return;
+        document.querySelectorAll(".coach-turn").forEach(c => c.style.boxShadow = "none");
+        const el = document.getElementById(`coach-turn-${i}`);
+        if (el) { el.style.boxShadow = "0 0 0 3px #0f766e"; el.scrollIntoView({behavior:"smooth",block:"nearest"}); }
+        speakRaw(currentCoachTurns[i].enText, lang, () => { if (el) el.style.boxShadow = "none"; i++; dialogueTimers.push(setTimeout(next, 350)); });
+      }
+      next();
+    }
+
+    function switchAudioMode(mode) {
+      currentAudioMode = mode;
+      document.getElementById("tabRecord").classList.toggle("active", mode==="record");
+      document.getElementById("tabUpload").classList.toggle("active", mode==="upload");
+      document.getElementById("panelRecord").style.display = mode==="record" ? "block" : "none";
+      document.getElementById("panelUpload").style.display = mode==="upload" ? "block" : "none";
+    }
+    function formatTime(sec) { return `${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`; }
+    function updateTimerUI() {
+      document.getElementById("recTimer").textContent = formatTime(recElapsedSec);
+      document.getElementById("goalBarFill").style.width = `${Math.min(100,(recElapsedSec/180)*100)}%`;
+      const st = document.getElementById("goalStatus");
+      if (recElapsedSec >= 180) { st.textContent = "3-Minute Goal Reached! Wrap up naturally and press Stop."; st.classList.add("reached"); }
+      else { st.textContent = `Recording... ${formatTime(180 - recElapsedSec)} remaining to reach the 3:00 goal.`; st.classList.remove("reached"); }
+    }
+    function drawIdleWave() {
+      const c = document.getElementById("waveCanvas"), x = c.getContext("2d");
+      x.clearRect(0,0,c.width,c.height); x.strokeStyle="rgba(94,234,212,.4)"; x.lineWidth=2;
+      x.beginPath(); x.moveTo(0,c.height/2); x.lineTo(c.width,c.height/2); x.stroke();
+    }
+    function drawLiveWave() {
+      if (!analyser) return;
+      const c = document.getElementById("waveCanvas"), x = c.getContext("2d"), len = analyser.frequencyBinCount, arr = new Uint8Array(len);
+      (function frame() {
+        animFrameId = requestAnimationFrame(frame); analyser.getByteTimeDomainData(arr);
+        x.clearRect(0,0,c.width,c.height); x.lineWidth=2.5; x.strokeStyle="#2dd4bf"; x.beginPath();
+        let px = 0, sw = c.width / len;
+        for (let i=0;i<len;i++) { const y = (arr[i]/128)*c.height/2; i===0 ? x.moveTo(px,y) : x.lineTo(px,y); px += sw; }
+        x.lineTo(c.width,c.height/2); x.stroke();
+      })();
+    }
+
+    async function startRecording() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { alert("เบราว์เซอร์ไม่รองรับการอัดเสียงสด กรุณาใช้แท็บ Upload Audio File แทนครับ"); return; }
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({audio:true});
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        analyser = audioCtx.createAnalyser(); analyser.fftSize = 1024;
+        audioCtx.createMediaStreamSource(micStream).connect(analyser); drawLiveWave();
+        const mimes = ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"];
+        const chosen = mimes.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || "";
+        mediaRecorder = new MediaRecorder(micStream, chosen ? {mimeType:chosen,audioBitsPerSecond:64000} : {});
+        audioChunks = []; recordedBlob = null; recElapsedSec = 0; isPaused = false;
+        mediaRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          const fm = mediaRecorder.mimeType || "audio/webm";
+          recordedBlob = new Blob(audioChunks, {type:fm});
+          const url = URL.createObjectURL(recordedBlob);
+          document.getElementById("recAudioPlayer").src = url;
+          const dl = document.getElementById("btnDownloadAudio");
+          dl.href = url; dl.download = `SU002002_Unit2-2_${document.getElementById("idA").value.trim()||"Pair"}.${fm.includes("mp4")?"m4a":"webm"}`;
+          document.getElementById("recPreviewBox").style.display = "block";
+        };
+        mediaRecorder.start(1000); updateTimerUI();
+        recTimerInterval = setInterval(() => { if (!isPaused) { recElapsedSec++; updateTimerUI(); } }, 1000);
+        document.getElementById("btnStartRec").disabled = true;
+        document.getElementById("btnPauseRec").disabled = false;
+        document.getElementById("btnStopRec").disabled = false;
+        document.getElementById("recPreviewBox").style.display = "none";
+      } catch (e) { alert("ไม่สามารถเข้าถึงไมโครโฟนได้: " + e.message); }
+    }
+    function togglePauseRecording() {
+      if (!mediaRecorder) return;
+      const b = document.getElementById("btnPauseRec");
+      if (!isPaused) { if (mediaRecorder.state==="recording") mediaRecorder.pause(); isPaused = true; b.textContent = "Resume"; }
+      else { if (mediaRecorder.state==="paused") mediaRecorder.resume(); isPaused = false; b.textContent = "Pause"; }
+    }
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
+      clearInterval(recTimerInterval); cancelAnimationFrame(animFrameId);
+      if (micStream) micStream.getTracks().forEach(t => t.stop());
+      if (audioCtx) { audioCtx.close().catch(()=>{}); audioCtx = null; }
+      drawIdleWave();
+      document.getElementById("btnStartRec").disabled = false;
+      document.getElementById("btnPauseRec").disabled = true; document.getElementById("btnPauseRec").textContent = "Pause";
+      document.getElementById("btnStopRec").disabled = true;
+    }
+    function clearRecordedAudio() {
+      recordedBlob = null; recElapsedSec = 0; updateTimerUI();
+      document.getElementById("recPreviewBox").style.display = "none";
+      document.getElementById("recAudioPlayer").removeAttribute("src");
+    }
+    function handleFileUpload(ev) {
+      const f = ev.target.files[0], info = document.getElementById("uploadFileInfo"), pl = document.getElementById("uploadAudioPlayer");
+      if (!f) { uploadedFile = null; info.textContent = ""; pl.style.display = "none"; return; }
+      const mb = f.size / (1024*1024);
+      if (mb > 18) { alert("ไฟล์เสียงมีขนาดเกิน 18 MB กรุณาบีบอัดหรือวางลิงก์แทน"); ev.target.value = ""; uploadedFile = null; return; }
+      uploadedFile = f; info.textContent = `Selected: ${f.name} (${mb.toFixed(2)} MB)`;
+      pl.src = URL.createObjectURL(f); pl.style.display = "block";
+    }
+    function blobToBase64(blob) {
+      return new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onloadend = () => res((r.result || "").split(",")[1] || "");
+        r.onerror = rej; r.readAsDataURL(blob);
+      });
+    }
+
+    async function submitPairWork() {
+      const box = document.getElementById("submitStatus"), btn = document.getElementById("btnSubmitWork");
+      const show = (t, m) => { box.className = `status-banner ${t}`; box.innerHTML = m; box.style.display = "block"; };
+      const nameA = document.getElementById("nameA").value.trim(), idA = document.getElementById("idA").value.trim();
+      const nameB = document.getElementById("nameB").value.trim(), idB = document.getElementById("idB").value.trim();
+      const dest = document.getElementById("destInput").value.trim(), videoLink = document.getElementById("videoLink").value.trim();
+      const th = /[\u0E00-\u0E7F]/, idRe = /^[0-9]{8,10}$/;
+      if (!nameA || th.test(nameA) || !nameB || th.test(nameB)) { show("error","กรุณากรอกชื่อ-นามสกุลภาษาอังกฤษของทั้ง 2 คนให้ครบถ้วน"); return; }
+      if (!idRe.test(idA) || !idRe.test(idB) || idA === idB) { show("error","กรุณากรอกรหัสนักศึกษา 8-10 หลักให้ถูกต้องและไม่ซ้ำกัน"); return; }
+      if (!dest) { show("error","กรุณาระบุ Chosen Destination ใน Stage 4"); return; }
+      const blob = currentAudioMode === "record" ? recordedBlob : uploadedFile;
+      if (!blob && !videoLink) { show("error","กรุณาอัดเสียง แนบไฟล์เสียง หรือวางลิงก์วิดีโอก่อนกดส่งงาน"); return; }
+      if (currentAudioMode === "record" && recordedBlob && recElapsedSec < 180) {
+        if (!confirm(`เวลาอัดเสียงคือ ${formatTime(recElapsedSec)} (ยังไม่ครบ 3:00) ต้องการส่งเลยหรือไม่?`)) return;
+      }
+      btn.disabled = true; btn.textContent = "Uploading & Submitting...";
+      show("info","กำลังอัปโหลดไฟล์เสียงและบันทึกคะแนนเข้าสู่ระบบ กรุณาอย่าปิดหน้าต่างนี้...");
+      try {
+        let audioBase64 = "", audioMime = "", audioExt = "";
+        if (blob) {
+          audioBase64 = await blobToBase64(blob); audioMime = blob.type || "audio/webm";
+          if (currentAudioMode === "upload" && uploadedFile?.name.includes(".")) audioExt = uploadedFile.name.split(".").pop().toLowerCase();
+          else audioExt = audioMime.includes("mp4") ? "m4a" : (audioMime.includes("mpeg") ? "mp3" : "webm");
+        }
+        const payload = {
+          course:"SU002002-Sec3212", unit:"Week4 Session1 Unit 2.2 Speaking Skill",
+          studentA_Name:nameA, studentA_ID:idA, studentB_Name:nameB, studentB_ID:idB,
+          destination:dest, bestTime:document.getElementById("bestTimeInput").value.trim(),
+          highlight:document.getElementById("highlightInput").value.trim(),
+          coolFact:document.getElementById("factInput").value.trim(),
+          targetChipsUsed:Array.from(selectedChips).join(", "), targetChipCount:selectedChips.size,
+          stage1Score:scores.s1, stage2Score:scores.s2, stage3Score:scores.s3,
+          autoTotalScore:scores.s1 + scores.s2 + scores.s3,
+          audioMode:currentAudioMode, durationFormatted:currentAudioMode==="record"?formatTime(recElapsedSec):"Uploaded File",
+          videoLink, audioBase64, audioMime, audioExt
+        };
+        const resp = await fetch(SCRIPT_URL, {method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+        const res = await resp.json();
+        if (res.status === "success") {
+          show("success",`ส่งงานสำเร็จแล้ว! คู่สนทนา: <strong>${nameA} (${idA})</strong> &amp; <strong>${nameB} (${idB})</strong><br>คะแนนฝึกหัดอัตโนมัติ: <strong>${payload.autoTotalScore} / 15</strong>` + (res.audioUrl ? `<br><a href="${res.audioUrl}" target="_blank" rel="noopener">เปิดฟังไฟล์เสียงที่ส่ง</a>` : ""));
+          btn.textContent = "Submitted Successfully";
+        } else throw new Error(res.message || "Server error");
+      } catch (err) {
+        show("error",`เกิดข้อผิดพลาดในการส่งงาน: ${err.message}<br>แนะนำ: กด Download Backup Audio เก็บไว้แล้วลองส่งอีกครั้ง`);
+        btn.disabled = false; btn.textContent = "Retry Submit Pair Work";
+      }
+    }
+  </script>
+</body>
+</html>
